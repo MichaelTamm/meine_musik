@@ -161,9 +161,7 @@ void main() {
 
   testWidgets('song with empty title uses filename', (tester) async {
     when(() => nativeMethods.findAll()).thenAnswer(
-          (_) async => [
-        anAudioFile(id: 10, title: '', artist: 'Artist', album: 'Album', path: '/storage/emulated/0/Music/my_song.mp3'),
-      ],
+      (_) async => [anAudioFile(id: 10, title: '', artist: 'Artist', album: 'Album', path: '/storage/emulated/0/Music/my_song.mp3')],
     );
     await tester.startApp();
     final children = await sut.getChildren('Playlist: Alle Lieder');

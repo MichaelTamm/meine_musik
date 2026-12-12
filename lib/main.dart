@@ -49,7 +49,7 @@ Future<void> main() async {
     db = Database(SqfliteQueryExecutor(path: '${applicationDocumentsDirectory.path}/database.sqlite', logStatements: kDebugDrift));
     await sessionConfigureFuture;
     await initSentry(
-      // ignore: missing_provider_scope
+      // ignore: riverpod_lint/missing_provider_scope
       appRunner: () => runApp(
         SentryWidget(
           child: MeineMusikApp(

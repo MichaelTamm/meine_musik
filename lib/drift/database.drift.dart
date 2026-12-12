@@ -1341,10 +1341,12 @@ abstract class _$Database extends GeneratedDatabase {
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
-typedef $$FavoritesTableCreateCompanionBuilder =
-    FavoritesCompanion Function({Value<int> songId});
-typedef $$FavoritesTableUpdateCompanionBuilder =
-    FavoritesCompanion Function({Value<int> songId});
+typedef $$FavoritesTableCreateCompanionBuilder = FavoritesCompanion Function({
+  Value<int> songId,
+});
+typedef $$FavoritesTableUpdateCompanionBuilder = FavoritesCompanion Function({
+  Value<int> songId,
+});
 
 class $$FavoritesTableFilterComposer
     extends Composer<_$Database, $FavoritesTable> {
@@ -1415,14 +1417,23 @@ class $$FavoritesTableTableManager
               $$FavoritesTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$FavoritesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({Value<int> songId = const Value.absent()}) =>
-                  FavoritesCompanion(songId: songId),
-          createCompanionCallback:
-              ({Value<int> songId = const Value.absent()}) =>
-                  FavoritesCompanion.insert(songId: songId),
+          updateCompanionCallback: ({
+            Value<int> songId = const Value.absent(),
+          }) => FavoritesCompanion(songId: songId),
+          createCompanionCallback: ({
+            Value<int> songId = const Value.absent(),
+          }) => FavoritesCompanion.insert(songId: songId),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$FavoritesTable, Favorite>(table),
+                  BaseReferences<_$Database, $FavoritesTable, Favorite>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1443,10 +1454,14 @@ typedef $$FavoritesTableProcessedTableManager =
       Favorite,
       PrefetchHooks Function()
     >;
-typedef $$PlaylistsTableCreateCompanionBuilder =
-    PlaylistsCompanion Function({Value<int> id, required String name});
-typedef $$PlaylistsTableUpdateCompanionBuilder =
-    PlaylistsCompanion Function({Value<int> id, Value<String> name});
+typedef $$PlaylistsTableCreateCompanionBuilder = PlaylistsCompanion Function({
+  Value<int> id,
+  required String name,
+});
+typedef $$PlaylistsTableUpdateCompanionBuilder = PlaylistsCompanion Function({
+  Value<int> id,
+  Value<String> name,
+});
 
 final class $$PlaylistsTableReferences
     extends BaseReferences<_$Database, $PlaylistsTable, Playlist> {
@@ -1455,10 +1470,7 @@ final class $$PlaylistsTableReferences
   static MultiTypedResultKey<$PlaylistItemsTable, List<PlaylistItem>>
   _playlistItemsRefsTable(_$Database db) => MultiTypedResultKey.fromTable(
     db.playlistItems,
-    aliasName: $_aliasNameGenerator(
-      db.playlists.id,
-      db.playlistItems.playlistId,
-    ),
+    aliasName: 'playlists__id__playlist_items__playlist_id',
   );
 
   $$PlaylistItemsTableProcessedTableManager get playlistItemsRefs {
@@ -1606,18 +1618,18 @@ class $$PlaylistsTableTableManager
               $$PlaylistsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$PlaylistsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> id = const Value.absent(),
-                Value<String> name = const Value.absent(),
-              }) => PlaylistsCompanion(id: id, name: name),
-          createCompanionCallback:
-              ({Value<int> id = const Value.absent(), required String name}) =>
-                  PlaylistsCompanion.insert(id: id, name: name),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> name = const Value.absent(),
+          }) => PlaylistsCompanion(id: id, name: name),
+          createCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            required String name,
+          }) => PlaylistsCompanion.insert(id: id, name: name),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PlaylistsTable, Playlist>(table),
                   $$PlaylistsTableReferences(db, table, e),
                 ),
               )
@@ -1632,10 +1644,11 @@ class $$PlaylistsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (playlistItemsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       Playlist,
                       $PlaylistsTable,
-                      PlaylistItem
+                      PlaylistItem,
+                      $PlaylistItemsTable
                     >(
                       currentTable: table,
                       referencedTable: $$PlaylistsTableReferences
@@ -1646,8 +1659,8 @@ class $$PlaylistsTableTableManager
                             table,
                             p0,
                           ).playlistItemsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.playlistId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'playlist_id',
                       typedResults: items,
                     ),
                 ];
@@ -1694,9 +1707,7 @@ final class $$PlaylistItemsTableReferences
   );
 
   static $PlaylistsTable _playlistIdTable(_$Database db) =>
-      db.playlists.createAlias(
-        $_aliasNameGenerator(db.playlistItems.playlistId, db.playlists.id),
-      );
+      db.playlists.createAlias('playlist_items__playlist_id__playlists__id');
 
   $$PlaylistsTableProcessedTableManager get playlistId {
     final $_column = $_itemColumn<int>('playlist_id')!;
@@ -1874,7 +1885,7 @@ class $$PlaylistItemsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PlaylistItemsTable, PlaylistItem>(table),
                   $$PlaylistItemsTableReferences(db, table, e),
                 ),
               )
@@ -1900,17 +1911,15 @@ class $$PlaylistItemsTableTableManager
                     >
                   >(state) {
                     if (playlistId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.playlistId,
-                                referencedTable: $$PlaylistItemsTableReferences
-                                    ._playlistIdTable(db),
-                                referencedColumn: $$PlaylistItemsTableReferences
-                                    ._playlistIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.playlistId,
+                        referencedTable: $$PlaylistItemsTableReferences
+                            ._playlistIdTable(db),
+                        referencedColumn: $$PlaylistItemsTableReferences
+                            ._playlistIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -2069,7 +2078,18 @@ class $$ArtistSearchResultsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ArtistSearchResultsTable, ArtistSearchResult>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$Database,
+                    $ArtistSearchResultsTable,
+                    ArtistSearchResult
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2244,7 +2264,18 @@ class $$MusicBrainzArtistsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$MusicBrainzArtistsTable, MusicBrainzArtist>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$Database,
+                    $MusicBrainzArtistsTable,
+                    MusicBrainzArtist
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -2420,7 +2451,18 @@ class $$MusicBrainzReleasesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$MusicBrainzReleasesTable, MusicBrainzRelease>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$Database,
+                    $MusicBrainzReleasesTable,
+                    MusicBrainzRelease
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

@@ -26,8 +26,7 @@ format:
 
 lint: init
 	dart format --output none --set-exit-if-changed lib/ pigeons/ test/
-	flutter analyze
-	dart run custom_lint
+	dart analyze
 
 test: init
 	flutter test
@@ -44,7 +43,7 @@ lib/services/MeineMusikPigeonApi.dart android/app/src/main/java/de/michaeltamm/m
 	dart format lib/services/MeineMusikPigeonApi.dart
 
 lib/drift/database.drift.dart $(RIVERPOD_GENERATOR_OUTPUT) &: build.yaml lib/drift/database.dart $(RIVERPOD_GENERATOR_INPUT)
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 	dart format lib/drift/database.drift.dart
 	dart format lib/riverpod/*.g.dart
 

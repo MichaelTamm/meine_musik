@@ -14,7 +14,7 @@ part of 'media.dart';
 /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
 
 @ProviderFor(CanAccessAudioFiles)
-const canAccessAudioFilesProvider = CanAccessAudioFilesProvider._();
+final canAccessAudioFilesProvider = CanAccessAudioFilesProvider._();
 
 /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
 /// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
@@ -25,7 +25,7 @@ final class CanAccessAudioFilesProvider extends $NotifierProvider<CanAccessAudio
   /// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
   /// system permission dialog if needed. On Android Auto there is no Activity, so
   /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
-  const CanAccessAudioFilesProvider._()
+  CanAccessAudioFilesProvider._()
     : super(
         from: null,
         argument: null,
@@ -60,20 +60,19 @@ abstract class _$CanAccessAudioFiles extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<bool, bool>, bool, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(songById)
-const songByIdProvider = SongByIdFamily._();
+final songByIdProvider = SongByIdFamily._();
 
 final class SongByIdProvider extends $FunctionalProvider<AsyncValue<Song>, Song, FutureOr<Song>>
     with $FutureModifier<Song>, $FutureProvider<Song> {
-  const SongByIdProvider._({required SongByIdFamily super.from, required int super.argument})
+  SongByIdProvider._({required SongByIdFamily super.from, required int super.argument})
     : super(retry: null, name: r'songByIdProvider', isAutoDispose: true, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -110,7 +109,7 @@ final class SongByIdProvider extends $FunctionalProvider<AsyncValue<Song>, Song,
 String _$songByIdHash() => r'5a45d582252c03e0dd38096fa1b08d5ec3a544fb';
 
 final class SongByIdFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Song>, int> {
-  const SongByIdFamily._()
+  SongByIdFamily._()
     : super(retry: null, name: r'songByIdProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: true);
 
   SongByIdProvider call(int songId) => SongByIdProvider._(argument: songId, from: this);
@@ -120,11 +119,11 @@ final class SongByIdFamily extends $Family with $FunctionalFamilyOverride<Future
 }
 
 @ProviderFor(localAudioFiles)
-const localAudioFilesProvider = LocalAudioFilesProvider._();
+final localAudioFilesProvider = LocalAudioFilesProvider._();
 
 final class LocalAudioFilesProvider extends $FunctionalProvider<AsyncValue<List<AudioFile>>, List<AudioFile>, FutureOr<List<AudioFile>>>
     with $FutureModifier<List<AudioFile>>, $FutureProvider<List<AudioFile>> {
-  const LocalAudioFilesProvider._()
+  LocalAudioFilesProvider._()
     : super(
         from: null,
         argument: null,
@@ -151,12 +150,12 @@ final class LocalAudioFilesProvider extends $FunctionalProvider<AsyncValue<List<
 String _$localAudioFilesHash() => r'af2e09d52a7643d02d0c2b447eede53c45ad4ea4';
 
 @ProviderFor(localAudioFilesById)
-const localAudioFilesByIdProvider = LocalAudioFilesByIdProvider._();
+final localAudioFilesByIdProvider = LocalAudioFilesByIdProvider._();
 
 final class LocalAudioFilesByIdProvider
     extends $FunctionalProvider<AsyncValue<Map<int, AudioFile>>, Map<int, AudioFile>, FutureOr<Map<int, AudioFile>>>
     with $FutureModifier<Map<int, AudioFile>>, $FutureProvider<Map<int, AudioFile>> {
-  const LocalAudioFilesByIdProvider._()
+  LocalAudioFilesByIdProvider._()
     : super(
         from: null,
         argument: null,
@@ -183,11 +182,11 @@ final class LocalAudioFilesByIdProvider
 String _$localAudioFilesByIdHash() => r'6a70f0c9295dfdbe01bf120198665caf06d26b7b';
 
 @ProviderFor(artist)
-const artistProvider = ArtistFamily._();
+final artistProvider = ArtistFamily._();
 
 final class ArtistProvider extends $FunctionalProvider<AsyncValue<MusicBrainzArtist?>, MusicBrainzArtist?, FutureOr<MusicBrainzArtist?>>
     with $FutureModifier<MusicBrainzArtist?>, $FutureProvider<MusicBrainzArtist?> {
-  const ArtistProvider._({required ArtistFamily super.from, required KuenstlerSongs super.argument})
+  ArtistProvider._({required ArtistFamily super.from, required KuenstlerSongs super.argument})
     : super(retry: null, name: r'artistProvider', isAutoDispose: false, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -224,7 +223,7 @@ final class ArtistProvider extends $FunctionalProvider<AsyncValue<MusicBrainzArt
 String _$artistHash() => r'01a313c6f76fe501f16a305c6a4c16b595060d13';
 
 final class ArtistFamily extends $Family with $FunctionalFamilyOverride<FutureOr<MusicBrainzArtist?>, KuenstlerSongs> {
-  const ArtistFamily._()
+  ArtistFamily._()
     : super(retry: null, name: r'artistProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: false);
 
   ArtistProvider call(KuenstlerSongs kuenstlerSongs) => ArtistProvider._(argument: kuenstlerSongs, from: this);
@@ -234,11 +233,11 @@ final class ArtistFamily extends $Family with $FunctionalFamilyOverride<FutureOr
 }
 
 @ProviderFor(songThumbnail)
-const songThumbnailProvider = SongThumbnailFamily._();
+final songThumbnailProvider = SongThumbnailFamily._();
 
 final class SongThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8List?>, Uint8List?, FutureOr<Uint8List?>>
     with $FutureModifier<Uint8List?>, $FutureProvider<Uint8List?> {
-  const SongThumbnailProvider._({required SongThumbnailFamily super.from, required Song super.argument})
+  SongThumbnailProvider._({required SongThumbnailFamily super.from, required Song super.argument})
     : super(retry: null, name: r'songThumbnailProvider', isAutoDispose: true, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -275,7 +274,7 @@ final class SongThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8Li
 String _$songThumbnailHash() => r'431c4ce52b64b089510ce0feff7528a93476a953';
 
 final class SongThumbnailFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Uint8List?>, Song> {
-  const SongThumbnailFamily._()
+  SongThumbnailFamily._()
     : super(retry: null, name: r'songThumbnailProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: true);
 
   SongThumbnailProvider call(Song song) => SongThumbnailProvider._(argument: song, from: this);
@@ -285,11 +284,11 @@ final class SongThumbnailFamily extends $Family with $FunctionalFamilyOverride<F
 }
 
 @ProviderFor(albumCoverThumbnail)
-const albumCoverThumbnailProvider = AlbumCoverThumbnailFamily._();
+final albumCoverThumbnailProvider = AlbumCoverThumbnailFamily._();
 
 final class AlbumCoverThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8List?>, Uint8List?, FutureOr<Uint8List?>>
     with $FutureModifier<Uint8List?>, $FutureProvider<Uint8List?> {
-  const AlbumCoverThumbnailProvider._({required AlbumCoverThumbnailFamily super.from, required Album super.argument})
+  AlbumCoverThumbnailProvider._({required AlbumCoverThumbnailFamily super.from, required Album super.argument})
     : super(retry: null, name: r'albumCoverThumbnailProvider', isAutoDispose: true, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -326,7 +325,7 @@ final class AlbumCoverThumbnailProvider extends $FunctionalProvider<AsyncValue<U
 String _$albumCoverThumbnailHash() => r'0d7d6c7ce4b60b78f2e203bfc57bf34dae565e9e';
 
 final class AlbumCoverThumbnailFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Uint8List?>, Album> {
-  const AlbumCoverThumbnailFamily._()
+  AlbumCoverThumbnailFamily._()
     : super(retry: null, name: r'albumCoverThumbnailProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: true);
 
   AlbumCoverThumbnailProvider call(Album album) => AlbumCoverThumbnailProvider._(argument: album, from: this);
@@ -336,11 +335,11 @@ final class AlbumCoverThumbnailFamily extends $Family with $FunctionalFamilyOver
 }
 
 @ProviderFor(artistThumbnail)
-const artistThumbnailProvider = ArtistThumbnailFamily._();
+final artistThumbnailProvider = ArtistThumbnailFamily._();
 
 final class ArtistThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8List?>, Uint8List?, FutureOr<Uint8List?>>
     with $FutureModifier<Uint8List?>, $FutureProvider<Uint8List?> {
-  const ArtistThumbnailProvider._({required ArtistThumbnailFamily super.from, required KuenstlerSongs super.argument})
+  ArtistThumbnailProvider._({required ArtistThumbnailFamily super.from, required KuenstlerSongs super.argument})
     : super(retry: null, name: r'artistThumbnailProvider', isAutoDispose: true, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -377,7 +376,7 @@ final class ArtistThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8
 String _$artistThumbnailHash() => r'0ff72c1745f409e31a1fbaf736ac1095ee1a2ba3';
 
 final class ArtistThumbnailFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Uint8List?>, KuenstlerSongs> {
-  const ArtistThumbnailFamily._()
+  ArtistThumbnailFamily._()
     : super(retry: null, name: r'artistThumbnailProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: true);
 
   ArtistThumbnailProvider call(KuenstlerSongs kuenstlerSongs) => ArtistThumbnailProvider._(argument: kuenstlerSongs, from: this);
@@ -387,11 +386,11 @@ final class ArtistThumbnailFamily extends $Family with $FunctionalFamilyOverride
 }
 
 @ProviderFor(artistIcon)
-const artistIconProvider = ArtistIconFamily._();
+final artistIconProvider = ArtistIconFamily._();
 
 final class ArtistIconProvider extends $FunctionalProvider<AsyncValue<IconData>, IconData, FutureOr<IconData>>
     with $FutureModifier<IconData>, $FutureProvider<IconData> {
-  const ArtistIconProvider._({required ArtistIconFamily super.from, required KuenstlerSongs super.argument})
+  ArtistIconProvider._({required ArtistIconFamily super.from, required KuenstlerSongs super.argument})
     : super(retry: null, name: r'artistIconProvider', isAutoDispose: false, dependencies: null, $allTransitiveDependencies: null);
 
   @override
@@ -428,7 +427,7 @@ final class ArtistIconProvider extends $FunctionalProvider<AsyncValue<IconData>,
 String _$artistIconHash() => r'17a1c9035b32561e8435f230f26a74a472071f3a';
 
 final class ArtistIconFamily extends $Family with $FunctionalFamilyOverride<FutureOr<IconData>, KuenstlerSongs> {
-  const ArtistIconFamily._()
+  ArtistIconFamily._()
     : super(retry: null, name: r'artistIconProvider', dependencies: null, $allTransitiveDependencies: null, isAutoDispose: false);
 
   ArtistIconProvider call(KuenstlerSongs kuenstlerSongs) => ArtistIconProvider._(argument: kuenstlerSongs, from: this);

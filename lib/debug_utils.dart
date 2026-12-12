@@ -53,31 +53,34 @@ class Log {
 
 final Log log = Log();
 
-Future<void> initSentry({required FutureOr<void> Function() appRunner}) => SentryFlutter.init((options) {
-  options
-    ..beforeSend = _beforeSend
-    ..dsn = kDebugMode ? '' : 'https://c2b883d29f4630d569cf94e5533e66b4@o4510056611971072.ingest.de.sentry.io/4510056624619600'
-    ..privacy.maskAllText = false
-    ..privacy.maskAllImages = false
-    ..privacy.maskAssetImages = false
-    ..replay.onErrorSampleRate = 1.0
-    ..sampleRate = 1.0
-    ..sendDefaultPii = true
-    ..tracesSampleRate = 1.0;
-  [
-    _IgnoreFastTransactions(),
-    _IgnoreAbortedTransactions(),
-    _LogSentryEvents(),
-    _OnlyReportUnexpectedErrors(),
-    _RespectReportRateLimit(),
-  ].forEach(options.addEventProcessor);
-}, appRunner: () {
-  _debugPrint = debugPrint;
-  debugPrint = (message, {int? wrapWidth}) {
-    addBreadcrumb(message ?? '', level: Level.debug);
-  };
-  return appRunner();
-});
+Future<void> initSentry({required FutureOr<void> Function() appRunner}) => SentryFlutter.init(
+  (options) {
+    options
+      ..beforeSend = _beforeSend
+      ..dsn = kDebugMode ? '' : 'https://c2b883d29f4630d569cf94e5533e66b4@o4510056611971072.ingest.de.sentry.io/4510056624619600'
+      ..privacy.maskAllText = false
+      ..privacy.maskAllImages = false
+      ..privacy.maskAssetImages = false
+      ..replay.onErrorSampleRate = 1.0
+      ..sampleRate = 1.0
+      ..sendDefaultPii = true
+      ..tracesSampleRate = 1.0;
+    [
+      _IgnoreFastTransactions(),
+      _IgnoreAbortedTransactions(),
+      _LogSentryEvents(),
+      _OnlyReportUnexpectedErrors(),
+      _RespectReportRateLimit(),
+    ].forEach(options.addEventProcessor);
+  },
+  appRunner: () {
+    _debugPrint = debugPrint;
+    debugPrint = (message, {int? wrapWidth}) {
+      addBreadcrumb(message ?? '', level: Level.debug);
+    };
+    return appRunner();
+  },
+);
 
 late DebugPrintCallback _debugPrint;
 

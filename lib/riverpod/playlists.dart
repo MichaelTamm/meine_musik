@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,12 +72,15 @@ Future<List<int>> manuallyCreatedPlaylistIds(Ref ref) async {
 }
 
 @Riverpod(keepAlive: true)
-Future<ManuallyCreatedPlaylist> manuallyCreatedPlaylist(Ref ref, int playlistId) async {
+Future<ManuallyCreatedPlaylist?> manuallyCreatedPlaylist(Ref ref, int playlistId) async {
   final (localAudioFilesById, playlistRecord, playlistItemsRecords) = await Futures.tuple3(
     ref.watch(localAudioFilesByIdProvider.future),
-    ref.watch(playlistsDatabaseRecordsProvider.selectAsync((it) => it.firstWhere((it) => it.id == playlistId))),
+    ref.watch(playlistsDatabaseRecordsProvider.selectAsync((it) => it.firstWhereOrNull((it) => it.id == playlistId))),
     ref.watch(playlistItemsDatabaseRecordsProvider(playlistId).future),
   );
+  if (playlistRecord == null) {
+    return null;
+  }
   final songs = <Song>[];
   for (final playlistItem in playlistItemsRecords) {
     final song = localAudioFilesById[playlistItem.songId];
@@ -117,7 +121,7 @@ Future<List<ManuallyCreatedPlaylist>> manuallyCreatedPlaylists(Ref ref) async {
   final playlistIds = ref.watch(manuallyCreatedPlaylistIdsProvider).value ?? [];
   final futures = playlistIds.map((playlistId) => ref.watch(manuallyCreatedPlaylistProvider(playlistId).future));
   final playlists = await Future.wait(futures);
-  return playlists;
+  return playlists.nonNulls.toList();
 }
 
 @Riverpod(keepAlive: true)
@@ -189,11 +193,12 @@ class CurrentBookmarkTargetId extends _$CurrentBookmarkTargetId {
 }
 
 @Riverpod()
-Future<Playlist> currentBookmarkTarget(Ref ref) {
+Future<Playlist> currentBookmarkTarget(Ref ref) async {
   final currentBookmarkTargetId = ref.watch(currentBookmarkTargetIdProvider);
   if (currentBookmarkTargetId == null) {
     return ref.watch(favoritenProvider.future);
   } else {
-    return ref.watch(manuallyCreatedPlaylistProvider(currentBookmarkTargetId).future);
+    final playlist = await ref.watch(manuallyCreatedPlaylistProvider(currentBookmarkTargetId).future);
+    return playlist ?? await ref.watch(favoritenProvider.future);
   }
 }

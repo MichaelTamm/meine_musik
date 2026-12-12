@@ -124,15 +124,24 @@ extension ListUtils<E> on List<E> {
 
 extension StringUtils on String {
   String normalize() {
-    var s = StringNormalizer.normalize(this);
-    s = s.replaceAll('...', '…');
-    s = s.replaceAll('“', '"');
-    s = s.replaceAll('”', '"');
-    s = s.replaceAll("´", "'");
-    s = s.replaceAll("`", "'");
-    s = s.replaceAll("’", "'");
-    s = s.replaceAll("‘", "'");
-    return s;
+    return StringNormalizer.normalize(
+          toLowerCase()
+              .replaceAll('a\u0308', 'ae')
+              .replaceAll('o\u0308', 'oe')
+              .replaceAll('u\u0308', 'ue')
+              .replaceAll('ä', 'ae')
+              .replaceAll('ö', 'oe')
+              .replaceAll('ü', 'ue')
+              .replaceAll('ß', 'ss')
+              .replaceAll('ł', 'l'),
+        )
+        .replaceAll('...', '…')
+        .replaceAll('“', '"')
+        .replaceAll('”', '"')
+        .replaceAll("´", "'")
+        .replaceAll("`", "'")
+        .replaceAll("’", "'")
+        .replaceAll("‘", "'");
   }
 }
 
@@ -197,10 +206,26 @@ String? determineFilenameExtension(Uint8List data) {
   if (data.length >= 3 && data[0] == 0xFF && data[1] == 0xD8 && data[2] == 0xFF) {
     return 'jpg';
   }
-  if (data.length >= 8 && data[0] == 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47 && data[4] == 0x0D && data[5] == 0x0A && data[6] == 0x1A && data[7] == 0x0A) {
+  if (data.length >= 8 &&
+      data[0] == 0x89 &&
+      data[1] == 0x50 &&
+      data[2] == 0x4E &&
+      data[3] == 0x47 &&
+      data[4] == 0x0D &&
+      data[5] == 0x0A &&
+      data[6] == 0x1A &&
+      data[7] == 0x0A) {
     return 'png';
   }
-  if (data.length >= 12 && data[0] == 0x52 && data[1] == 0x49 && data[2] == 0x46 && data[3] == 0x46 && data[8] == 0x57 && data[9] == 0x45 && data[10] == 0x42 && data[11] == 0x50) {
+  if (data.length >= 12 &&
+      data[0] == 0x52 &&
+      data[1] == 0x49 &&
+      data[2] == 0x46 &&
+      data[3] == 0x46 &&
+      data[8] == 0x57 &&
+      data[9] == 0x45 &&
+      data[10] == 0x42 &&
+      data[11] == 0x50) {
     return 'webp';
   }
   return null;

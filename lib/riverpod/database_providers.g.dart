@@ -10,11 +10,11 @@ part of 'database_providers.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(playlistsDatabaseRecords)
-const playlistsDatabaseRecordsProvider = PlaylistsDatabaseRecordsProvider._();
+final playlistsDatabaseRecordsProvider = PlaylistsDatabaseRecordsProvider._();
 
 final class PlaylistsDatabaseRecordsProvider extends $FunctionalProvider<AsyncValue<List<Playlist>>, List<Playlist>, Stream<List<Playlist>>>
     with $FutureModifier<List<Playlist>>, $StreamProvider<List<Playlist>> {
-  const PlaylistsDatabaseRecordsProvider._()
+  PlaylistsDatabaseRecordsProvider._()
     : super(
         from: null,
         argument: null,
@@ -41,12 +41,12 @@ final class PlaylistsDatabaseRecordsProvider extends $FunctionalProvider<AsyncVa
 String _$playlistsDatabaseRecordsHash() => r'0558d8fc3403e08311f59f44a086e2f6c494bc55';
 
 @ProviderFor(playlistItemsDatabaseRecords)
-const playlistItemsDatabaseRecordsProvider = PlaylistItemsDatabaseRecordsFamily._();
+final playlistItemsDatabaseRecordsProvider = PlaylistItemsDatabaseRecordsFamily._();
 
 final class PlaylistItemsDatabaseRecordsProvider
     extends $FunctionalProvider<AsyncValue<List<PlaylistItem>>, List<PlaylistItem>, Stream<List<PlaylistItem>>>
     with $FutureModifier<List<PlaylistItem>>, $StreamProvider<List<PlaylistItem>> {
-  const PlaylistItemsDatabaseRecordsProvider._({required PlaylistItemsDatabaseRecordsFamily super.from, required int super.argument})
+  PlaylistItemsDatabaseRecordsProvider._({required PlaylistItemsDatabaseRecordsFamily super.from, required int super.argument})
     : super(
         retry: null,
         name: r'playlistItemsDatabaseRecordsProvider',
@@ -89,7 +89,7 @@ final class PlaylistItemsDatabaseRecordsProvider
 String _$playlistItemsDatabaseRecordsHash() => r'4d6a688566ab4ed777f1bc0319554984ffa33645';
 
 final class PlaylistItemsDatabaseRecordsFamily extends $Family with $FunctionalFamilyOverride<Stream<List<PlaylistItem>>, int> {
-  const PlaylistItemsDatabaseRecordsFamily._()
+  PlaylistItemsDatabaseRecordsFamily._()
     : super(
         retry: null,
         name: r'playlistItemsDatabaseRecordsProvider',
@@ -105,11 +105,11 @@ final class PlaylistItemsDatabaseRecordsFamily extends $Family with $FunctionalF
 }
 
 @ProviderFor(favoritesDatabaseRecords)
-const favoritesDatabaseRecordsProvider = FavoritesDatabaseRecordsProvider._();
+final favoritesDatabaseRecordsProvider = FavoritesDatabaseRecordsProvider._();
 
 final class FavoritesDatabaseRecordsProvider extends $FunctionalProvider<AsyncValue<List<Favorite>>, List<Favorite>, Stream<List<Favorite>>>
     with $FutureModifier<List<Favorite>>, $StreamProvider<List<Favorite>> {
-  const FavoritesDatabaseRecordsProvider._()
+  FavoritesDatabaseRecordsProvider._()
     : super(
         from: null,
         argument: null,

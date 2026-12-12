@@ -38,13 +38,13 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
       }
       playbackState.add(playbackState.value.copyWith(updatePosition: Duration.zero));
       var mediaItem_ = MediaItem(
-          id: currentSong.id.toString(),
-          title: title,
-          album: currentSong.album,
-          artist: currentSong.artist,
-          duration: Duration(milliseconds: currentSong.durationInMilliseconds),
-          artUri: _musicNoteIconArtUri,
-        );
+        id: currentSong.id.toString(),
+        title: title,
+        album: currentSong.album,
+        artist: currentSong.artist,
+        duration: Duration(milliseconds: currentSong.durationInMilliseconds),
+        artUri: _musicNoteIconArtUri,
+      );
       mediaItem.add(mediaItem_);
       final artUri = await currentSong.getArtUri();
       if (artUri != null) {
@@ -72,13 +72,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
     // 1. Ebene ...
     if (parentMediaId == AudioService.browsableRootId) {
       return [
-        MediaItem(
-          id: 'Playlists',
-          title: 'Playlists',
-          playable: false,
-          artUri: _libraryMusicIconArtUri,
-          extras: {'browsable': true},
-        ),
+        MediaItem(id: 'Playlists', title: 'Playlists', playable: false, artUri: _libraryMusicIconArtUri, extras: {'browsable': true}),
         MediaItem(
           id: 'Alben',
           title: 'Alben',
@@ -90,13 +84,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
             'android.media.browse.CONTENT_STYLE_PLAYABLE_HINT': 2,
           },
         ),
-        MediaItem(
-          id: 'Künstler',
-          title: 'Künstler',
-          playable: false,
-          artUri: _groupIconArtUri,
-          extras: {'browsable': true},
-        ),
+        MediaItem(id: 'Künstler', title: 'Künstler', playable: false, artUri: _groupIconArtUri, extras: {'browsable': true}),
       ];
     }
 

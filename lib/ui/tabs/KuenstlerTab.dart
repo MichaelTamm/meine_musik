@@ -161,8 +161,8 @@ class _KuenstlerListTile extends ConsumerWidget {
     final backgroundColor = isFullySelected
         ? fullySelectedPlaylistBackground
         : isPartiallySelected
-            ? partiallySelectedPlaylistBackground
-            : Colors.transparent;
+        ? partiallySelectedPlaylistBackground
+        : Colors.transparent;
     return Material(
       color: backgroundColor,
       child: ListTile(

@@ -38,9 +38,8 @@ void main() {
   });
 
   testWidgets('A selected artist is restored when user switches tabs', (tester) async {
-    when(
-      () => nativeMethods.findAll(),
-    ).thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
+    when(() => nativeMethods.findAll())
+        .thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
     await tester.startApp();
     // Switch to 'Künstler' tab ...
     await act.tapAndSettle(spot<TabBar>().spotText('Künstler'));
@@ -61,9 +60,8 @@ void main() {
   });
 
   testWidgets('Go back to overview by tapping on the (<) icon button', (tester) async {
-    when(
-      () => nativeMethods.findAll(),
-    ).thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
+    when(() => nativeMethods.findAll())
+        .thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
     await tester.startApp();
     // Switch to 'Künstler' tab ...
     await act.tapAndSettle(spot<TabBar>().spotText('Künstler'));
@@ -80,9 +78,8 @@ void main() {
   });
 
   testWidgets('Go back to overview by pressing the back button', (tester) async {
-    when(
-      () => nativeMethods.findAll(),
-    ).thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
+    when(() => nativeMethods.findAll())
+        .thenAnswer((_) async => [anAudioFile(artist: 'Test Artist 1'), anAudioFile(artist: 'Test Artist 2')]);
     await tester.startApp();
     // Switch to 'Künstler' tab ...
     await act.tapAndSettle(spot<TabBar>().spotText('Künstler'));

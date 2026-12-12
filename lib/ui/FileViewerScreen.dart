@@ -91,8 +91,7 @@ extension on File {
       try {
         final first4096Bytes = raf.readSync(4096);
         bool headerMatches(int from, List<int> bytes) =>
-            first4096Bytes.length >= from + bytes.length &&
-            bytes.indexed.every((it) => first4096Bytes[from + it.$1] == it.$2);
+            first4096Bytes.length >= from + bytes.length && bytes.indexed.every((it) => first4096Bytes[from + it.$1] == it.$2);
         if (headerMatches(0, [0xFF, 0xD8, 0xFF])) return 'image/jpeg';
         if (headerMatches(0, [0x89, 0x50, 0x4E, 0x47])) return 'image/png';
         if (headerMatches(0, [0x47, 0x49, 0x46])) return 'image/gif';

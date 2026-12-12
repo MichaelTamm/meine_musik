@@ -28,7 +28,10 @@ class MeineMusikApp extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    useEffect(() { unawaited(init?.call()); return null; }, []);
+    useEffect(() {
+      unawaited(init?.call());
+      return null;
+    }, []);
     return ProviderScope(
       overrides: riverpodOverrides,
       observers: [riverpodObserver],

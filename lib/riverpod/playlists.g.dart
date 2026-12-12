@@ -10,11 +10,11 @@ part of 'playlists.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(playlists)
-const playlistsProvider = PlaylistsProvider._();
+final playlistsProvider = PlaylistsProvider._();
 
 final class PlaylistsProvider extends $FunctionalProvider<AsyncValue<List<Playlist>>, List<Playlist>, FutureOr<List<Playlist>>>
     with $FutureModifier<List<Playlist>>, $FutureProvider<List<Playlist>> {
-  const PlaylistsProvider._()
+  PlaylistsProvider._()
     : super(
         from: null,
         argument: null,
@@ -41,11 +41,11 @@ final class PlaylistsProvider extends $FunctionalProvider<AsyncValue<List<Playli
 String _$playlistsHash() => r'12766938c42e41d515671961e979353bae171c54';
 
 @ProviderFor(alleLieder)
-const alleLiederProvider = AlleLiederProvider._();
+final alleLiederProvider = AlleLiederProvider._();
 
 final class AlleLiederProvider extends $FunctionalProvider<AsyncValue<AlleLieder>, AlleLieder, FutureOr<AlleLieder>>
     with $FutureModifier<AlleLieder>, $FutureProvider<AlleLieder> {
-  const AlleLiederProvider._()
+  AlleLiederProvider._()
     : super(
         from: null,
         argument: null,
@@ -72,11 +72,11 @@ final class AlleLiederProvider extends $FunctionalProvider<AsyncValue<AlleLieder
 String _$alleLiederHash() => r'4ea3cefb784bf34cf8e10f073c66254a1c90c1cc';
 
 @ProviderFor(favoriten)
-const favoritenProvider = FavoritenProvider._();
+final favoritenProvider = FavoritenProvider._();
 
 final class FavoritenProvider extends $FunctionalProvider<AsyncValue<Favoriten>, Favoriten, FutureOr<Favoriten>>
     with $FutureModifier<Favoriten>, $FutureProvider<Favoriten> {
-  const FavoritenProvider._()
+  FavoritenProvider._()
     : super(
         from: null,
         argument: null,
@@ -103,11 +103,11 @@ final class FavoritenProvider extends $FunctionalProvider<AsyncValue<Favoriten>,
 String _$favoritenHash() => r'070df12961913aa3484b40820b0917ef7a5813b9';
 
 @ProviderFor(manuallyCreatedPlaylistIds)
-const manuallyCreatedPlaylistIdsProvider = ManuallyCreatedPlaylistIdsProvider._();
+final manuallyCreatedPlaylistIdsProvider = ManuallyCreatedPlaylistIdsProvider._();
 
 final class ManuallyCreatedPlaylistIdsProvider extends $FunctionalProvider<AsyncValue<List<int>>, List<int>, FutureOr<List<int>>>
     with $FutureModifier<List<int>>, $FutureProvider<List<int>> {
-  const ManuallyCreatedPlaylistIdsProvider._()
+  ManuallyCreatedPlaylistIdsProvider._()
     : super(
         from: null,
         argument: null,
@@ -134,12 +134,12 @@ final class ManuallyCreatedPlaylistIdsProvider extends $FunctionalProvider<Async
 String _$manuallyCreatedPlaylistIdsHash() => r'bde284e8f449a6bea41974c20b9f1abd26369c17';
 
 @ProviderFor(manuallyCreatedPlaylist)
-const manuallyCreatedPlaylistProvider = ManuallyCreatedPlaylistFamily._();
+final manuallyCreatedPlaylistProvider = ManuallyCreatedPlaylistFamily._();
 
 final class ManuallyCreatedPlaylistProvider
-    extends $FunctionalProvider<AsyncValue<ManuallyCreatedPlaylist>, ManuallyCreatedPlaylist, FutureOr<ManuallyCreatedPlaylist>>
-    with $FutureModifier<ManuallyCreatedPlaylist>, $FutureProvider<ManuallyCreatedPlaylist> {
-  const ManuallyCreatedPlaylistProvider._({required ManuallyCreatedPlaylistFamily super.from, required int super.argument})
+    extends $FunctionalProvider<AsyncValue<ManuallyCreatedPlaylist?>, ManuallyCreatedPlaylist?, FutureOr<ManuallyCreatedPlaylist?>>
+    with $FutureModifier<ManuallyCreatedPlaylist?>, $FutureProvider<ManuallyCreatedPlaylist?> {
+  ManuallyCreatedPlaylistProvider._({required ManuallyCreatedPlaylistFamily super.from, required int super.argument})
     : super(
         retry: null,
         name: r'manuallyCreatedPlaylistProvider',
@@ -160,10 +160,10 @@ final class ManuallyCreatedPlaylistProvider
 
   @$internal
   @override
-  $FutureProviderElement<ManuallyCreatedPlaylist> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+  $FutureProviderElement<ManuallyCreatedPlaylist?> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<ManuallyCreatedPlaylist> create(Ref ref) {
+  FutureOr<ManuallyCreatedPlaylist?> create(Ref ref) {
     final argument = this.argument as int;
     return manuallyCreatedPlaylist(ref, argument);
   }
@@ -179,10 +179,10 @@ final class ManuallyCreatedPlaylistProvider
   }
 }
 
-String _$manuallyCreatedPlaylistHash() => r'2710f879d0e575ba7b419b9f069880912ebc4093';
+String _$manuallyCreatedPlaylistHash() => r'73f28734933fd8ff8185210e7757379977d7140b';
 
-final class ManuallyCreatedPlaylistFamily extends $Family with $FunctionalFamilyOverride<FutureOr<ManuallyCreatedPlaylist>, int> {
-  const ManuallyCreatedPlaylistFamily._()
+final class ManuallyCreatedPlaylistFamily extends $Family with $FunctionalFamilyOverride<FutureOr<ManuallyCreatedPlaylist?>, int> {
+  ManuallyCreatedPlaylistFamily._()
     : super(
         retry: null,
         name: r'manuallyCreatedPlaylistProvider',
@@ -198,7 +198,7 @@ final class ManuallyCreatedPlaylistFamily extends $Family with $FunctionalFamily
 }
 
 @ProviderFor(manuallyCreatedPlaylists)
-const manuallyCreatedPlaylistsProvider = ManuallyCreatedPlaylistsProvider._();
+final manuallyCreatedPlaylistsProvider = ManuallyCreatedPlaylistsProvider._();
 
 final class ManuallyCreatedPlaylistsProvider
     extends
@@ -208,7 +208,7 @@ final class ManuallyCreatedPlaylistsProvider
           FutureOr<List<ManuallyCreatedPlaylist>>
         >
     with $FutureModifier<List<ManuallyCreatedPlaylist>>, $FutureProvider<List<ManuallyCreatedPlaylist>> {
-  const ManuallyCreatedPlaylistsProvider._()
+  ManuallyCreatedPlaylistsProvider._()
     : super(
         from: null,
         argument: null,
@@ -232,14 +232,14 @@ final class ManuallyCreatedPlaylistsProvider
   }
 }
 
-String _$manuallyCreatedPlaylistsHash() => r'0eb39ecccfa38e44a8c002e2b3e4156f29f315f0';
+String _$manuallyCreatedPlaylistsHash() => r'51d9bece8e2c22f525af444a03fbe2aef1eebe16';
 
 @ProviderFor(isSongPredicate)
-const isSongPredicateProvider = IsSongPredicateProvider._();
+final isSongPredicateProvider = IsSongPredicateProvider._();
 
 final class IsSongPredicateProvider extends $FunctionalProvider<AsyncValue<IsSongPredicate>, IsSongPredicate, FutureOr<IsSongPredicate>>
     with $FutureModifier<IsSongPredicate>, $FutureProvider<IsSongPredicate> {
-  const IsSongPredicateProvider._()
+  IsSongPredicateProvider._()
     : super(
         from: null,
         argument: null,
@@ -270,7 +270,7 @@ String _$isSongPredicateHash() => r'63e4d113d6b882133f2bfdd52f656e3ed850e09c';
 /// Initial value: null
 
 @ProviderFor(CurrentBookmarkTargetId)
-const currentBookmarkTargetIdProvider = CurrentBookmarkTargetIdProvider._();
+final currentBookmarkTargetIdProvider = CurrentBookmarkTargetIdProvider._();
 
 /// The id of the manually created playlist, to which a song is added, when the bookmark button is pressed.
 /// If id == null the bookmark target is the Favoriten playlist.
@@ -279,7 +279,7 @@ final class CurrentBookmarkTargetIdProvider extends $NotifierProvider<CurrentBoo
   /// The id of the manually created playlist, to which a song is added, when the bookmark button is pressed.
   /// If id == null the bookmark target is the Favoriten playlist.
   /// Initial value: null
-  const CurrentBookmarkTargetIdProvider._()
+  CurrentBookmarkTargetIdProvider._()
     : super(
         from: null,
         argument: null,
@@ -313,20 +313,19 @@ abstract class _$CurrentBookmarkTargetId extends $Notifier<int?> {
   int? build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<int?, int?>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<int?, int?>, int?, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(currentBookmarkTarget)
-const currentBookmarkTargetProvider = CurrentBookmarkTargetProvider._();
+final currentBookmarkTargetProvider = CurrentBookmarkTargetProvider._();
 
 final class CurrentBookmarkTargetProvider extends $FunctionalProvider<AsyncValue<Playlist>, Playlist, FutureOr<Playlist>>
     with $FutureModifier<Playlist>, $FutureProvider<Playlist> {
-  const CurrentBookmarkTargetProvider._()
+  CurrentBookmarkTargetProvider._()
     : super(
         from: null,
         argument: null,
@@ -350,4 +349,4 @@ final class CurrentBookmarkTargetProvider extends $FunctionalProvider<AsyncValue
   }
 }
 
-String _$currentBookmarkTargetHash() => r'f7e89566ac5348d2490c8ba4d9591076be88fd93';
+String _$currentBookmarkTargetHash() => r'd5dba8df7492db9743f733592ab76b05673d9788';

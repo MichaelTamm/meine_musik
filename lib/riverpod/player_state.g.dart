@@ -13,7 +13,7 @@ part of 'player_state.dart';
 /// Updated by: [AudioPlayerWrapper] methods
 
 @ProviderFor(CurrentPlaylist)
-const currentPlaylistProvider = CurrentPlaylistProvider._();
+final currentPlaylistProvider = CurrentPlaylistProvider._();
 
 /// The playlist, which is currently being played.
 /// Initial value: an empty playlist
@@ -22,7 +22,7 @@ final class CurrentPlaylistProvider extends $NotifierProvider<CurrentPlaylist, W
   /// The playlist, which is currently being played.
   /// Initial value: an empty playlist
   /// Updated by: [AudioPlayerWrapper] methods
-  const CurrentPlaylistProvider._()
+  CurrentPlaylistProvider._()
     : super(
         from: null,
         argument: null,
@@ -56,11 +56,10 @@ abstract class _$CurrentPlaylist extends $Notifier<Wiedergabeliste> {
   Wiedergabeliste build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Wiedergabeliste, Wiedergabeliste>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<Wiedergabeliste, Wiedergabeliste>, Wiedergabeliste, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -69,7 +68,7 @@ abstract class _$CurrentPlaylist extends $Notifier<Wiedergabeliste> {
 /// Updated by: [AudioPlayerWrapper] methods
 
 @ProviderFor(CurrentSong)
-const currentSongProvider = CurrentSongProvider._();
+final currentSongProvider = CurrentSongProvider._();
 
 /// The song currently being played.
 /// Initial value: [_noSong]
@@ -78,7 +77,7 @@ final class CurrentSongProvider extends $NotifierProvider<CurrentSong, Song> {
   /// The song currently being played.
   /// Initial value: [_noSong]
   /// Updated by: [AudioPlayerWrapper] methods
-  const CurrentSongProvider._()
+  CurrentSongProvider._()
     : super(
         from: null,
         argument: null,
@@ -112,11 +111,10 @@ abstract class _$CurrentSong extends $Notifier<Song> {
   Song build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Song, Song>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<Song, Song>, Song, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -125,7 +123,7 @@ abstract class _$CurrentSong extends $Notifier<Song> {
 /// Updated by: [CurrentSong._set]
 
 @ProviderFor(CurrentSongLabel)
-const currentSongLabelProvider = CurrentSongLabelProvider._();
+final currentSongLabelProvider = CurrentSongLabelProvider._();
 
 /// The label to be displayed for the current song.
 /// Initial value: ''
@@ -134,7 +132,7 @@ final class CurrentSongLabelProvider extends $NotifierProvider<CurrentSongLabel,
   /// The label to be displayed for the current song.
   /// Initial value: ''
   /// Updated by: [CurrentSong._set]
-  const CurrentSongLabelProvider._()
+  CurrentSongLabelProvider._()
     : super(
         from: null,
         argument: null,
@@ -168,19 +166,18 @@ abstract class _$CurrentSongLabel extends $Notifier<String> {
   String build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String, String>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<String, String>, String, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(CurrentSongPosition)
-const currentSongPositionProvider = CurrentSongPositionProvider._();
+final currentSongPositionProvider = CurrentSongPositionProvider._();
 
 final class CurrentSongPositionProvider extends $NotifierProvider<CurrentSongPosition, Duration> {
-  const CurrentSongPositionProvider._()
+  CurrentSongPositionProvider._()
     : super(
         from: null,
         argument: null,
@@ -210,19 +207,18 @@ abstract class _$CurrentSongPosition extends $Notifier<Duration> {
   Duration build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Duration, Duration>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<Duration, Duration>, Duration, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(IsPlayingPausedOrCompleted)
-const isPlayingPausedOrCompletedProvider = IsPlayingPausedOrCompletedProvider._();
+final isPlayingPausedOrCompletedProvider = IsPlayingPausedOrCompletedProvider._();
 
 final class IsPlayingPausedOrCompletedProvider extends $NotifierProvider<IsPlayingPausedOrCompleted, PlayingPausedOrCompleted> {
-  const IsPlayingPausedOrCompletedProvider._()
+  IsPlayingPausedOrCompletedProvider._()
     : super(
         from: null,
         argument: null,
@@ -252,8 +248,7 @@ abstract class _$IsPlayingPausedOrCompleted extends $Notifier<PlayingPausedOrCom
   PlayingPausedOrCompleted build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PlayingPausedOrCompleted, PlayingPausedOrCompleted>;
     final element =
         ref.element
@@ -263,15 +258,15 @@ abstract class _$IsPlayingPausedOrCompleted extends $Notifier<PlayingPausedOrCom
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(CurrentRepeatMode)
-const currentRepeatModeProvider = CurrentRepeatModeProvider._();
+final currentRepeatModeProvider = CurrentRepeatModeProvider._();
 
 final class CurrentRepeatModeProvider extends $NotifierProvider<CurrentRepeatMode, RepeatMode> {
-  const CurrentRepeatModeProvider._()
+  CurrentRepeatModeProvider._()
     : super(
         from: null,
         argument: null,
@@ -301,19 +296,18 @@ abstract class _$CurrentRepeatMode extends $Notifier<RepeatMode> {
   RepeatMode build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<RepeatMode, RepeatMode>;
     final element = ref.element as $ClassProviderElement<AnyNotifier<RepeatMode, RepeatMode>, RepeatMode, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
 
 @ProviderFor(Player)
-const playerProvider = PlayerProvider._();
+final playerProvider = PlayerProvider._();
 
 final class PlayerProvider extends $NotifierProvider<Player, AudioPlayerWrapper> {
-  const PlayerProvider._()
+  PlayerProvider._()
     : super(
         from: null,
         argument: null,
@@ -343,11 +337,10 @@ abstract class _$Player extends $Notifier<AudioPlayerWrapper> {
   AudioPlayerWrapper build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AudioPlayerWrapper, AudioPlayerWrapper>;
     final element =
         ref.element as $ClassProviderElement<AnyNotifier<AudioPlayerWrapper, AudioPlayerWrapper>, AudioPlayerWrapper, Object?, Object?>;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }
