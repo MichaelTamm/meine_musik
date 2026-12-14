@@ -29,6 +29,7 @@ lint: init
 	dart analyze
 
 test: init
+	cd android && ./gradlew :app:testDebugUnitTest
 	flutter test
 
 build: init build/app/outputs/bundle/release/app-release.aab
