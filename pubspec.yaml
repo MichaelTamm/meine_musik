@@ -4,8 +4,7 @@ description: "Meine Musik App - Ein einfacher MP3-Player ohne Werbung"
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none'
 
-version: 2.0.1-dev
-
+version: 2.0.2-dev
 environment:
   flutter: 3.47.9
   sdk: 3.13.7
