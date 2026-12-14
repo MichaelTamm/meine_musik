@@ -24,6 +24,11 @@ public class MeineMusikNativeMethodsImpl implements MeineMusikPigeonApi.MeineMus
   }
 
   @Override
+  public void getBuildNumber(@NonNull MeineMusikPigeonApi.Result<Long> result) {
+    result.success((long) BuildConfig.VERSION_CODE);
+  }
+
+  @Override
   public void getApiLevel(@NonNull MeineMusikPigeonApi.Result<Long> result) {
     result.success((long) Build.VERSION.SDK_INT);
   }

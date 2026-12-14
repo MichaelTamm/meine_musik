@@ -230,3 +230,13 @@ String? determineFilenameExtension(Uint8List data) {
   }
   return null;
 }
+
+String formatAppVersion(String version, int buildNumber, {String commitCount = const String.fromEnvironment('COMMIT_COUNT')}) {
+  if (version.endsWith('-dev')) {
+    return version;
+  }
+  if (commitCount.isNotEmpty) {
+    return '$version+$commitCount';
+  }
+  return '$version+$buildNumber';
+}

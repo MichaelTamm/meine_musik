@@ -10,46 +10,122 @@
 #     https://docs.fastlane.tools/plugins/available-plugins
 #
 
+require 'json'
+
 default_platform(:android)
 
 platform :android do
-  desc "Deploy a new version to the Google Play"
-  lane :deploy do
+  desc "Upload a new version to Shorebird, Google Play, and Sentry"
+  lane :release do
     # Fail fast if any required env variable is missing ...
     required_env = %w[
-        MEINE_MUSIK_KEYSTORE_PATH
-        MEINE_MUSIK_KEYSTORE_PASSWORD
-        MEINE_MUSIK_UPLOAD_KEY_ALIAS
-        MEINE_MUSIK_UPLOAD_KEY_PASSWORD
-        MEINE_MUSIK_FASTLANE_ACCOUNT_JSON_PATH
-        MEINE_MUSIK_SENTRY_AUTH_TOKEN
+      MEINE_MUSIK_KEYSTORE_PATH
+      MEINE_MUSIK_KEYSTORE_PASSWORD
+      MEINE_MUSIK_UPLOAD_KEY_ALIAS
+      MEINE_MUSIK_UPLOAD_KEY_PASSWORD
+      MEINE_MUSIK_FASTLANE_ACCOUNT_JSON_PATH
+      MEINE_MUSIK_SENTRY_AUTH_TOKEN
     ]
     missing_env = required_env.select { |k| ENV[k].to_s.strip.empty? }
     UI.user_error!("Missing required env variables: #{missing_env.join(', ')}") unless missing_env.empty?
     # Fail fast if sentry-cli is not installed ...
     sentry_check_cli_installed()
-    Dir.chdir("../..") do
-      sh "make build"
+
+    project_root = File.expand_path("../..", __dir__)
+    pubspec_path = File.join(project_root, "pubspec.yaml")
+    pubspec_content = File.read(pubspec_path)
+    version_match = pubspec_content.match(/^version:\s*(\d+)\.(\d+)\.(\d+)-dev\s*$/)
+    UI.user_error!("Expected version in pubspec.yaml to match MAJOR.MINOR.PATCH-dev") unless version_match
+
+    major, minor, patch = version_match.captures
+    version_name = "#{major}.#{minor}.#{patch}"
+    next_dev_version = "#{major}.#{minor}.#{patch.to_i + 1}-dev"
+
+    build_number = nil
+    commit = nil
+    Dir.chdir(project_root) do
+      current_branch = sh("git rev-parse --abbrev-ref HEAD", log: false).strip
+      UI.user_error!("Releases must be created from 'trunk' (current branch: '#{current_branch}')") unless current_branch == "trunk"
+      uncommitted = sh("git status --porcelain --untracked-files=no", log: false).strip
+      UI.user_error!("Working tree has uncommitted changes:\n#{uncommitted}") unless uncommitted.empty?
+      untracked_files = sh("git ls-files --others --exclude-standard -- android lib", log: false).strip
+      UI.user_error!("Found untracked files in android/ or lib/:\n#{untracked_files}") unless untracked_files.empty?
+
+      build_number = sh("git rev-list --count trunk", log: false).strip.to_i
+      commit = last_git_commit()
+      sh("make init")
+      shorebird_release(
+        platform: "android",
+        args: "--build-name=#{version_name} --build-number=#{build_number}"
+      )
     end
-    build_number = number_of_commits()
-    commit = last_git_commit()
+
+    aab_path = File.join(project_root, "build/app/outputs/bundle/release/app-release.aab")
     upload_to_play_store(
-        aab: "../build/app/outputs/bundle/release/app-release.aab",
-        version_name: "2.0." + build_number.to_s,
-        version_code: build_number,
-        track: "internal",
-        release_status: "draft",
+      aab: aab_path,
+      version_name: version_name,
+      version_code: build_number,
+      track: "internal",
+      release_status: "draft",
     )
     sentry_upload_build(
-        auth_token: ENV["MEINE_MUSIK_SENTRY_AUTH_TOKEN"],
-        org_slug: "michaeltamm",
-        project_slug: "meine-musik",
-        aab_path: "../build/app/outputs/bundle/release/app-release.aab",
-        vcs_provider: "github",
-        head_sha: commit[:commit_hash],
-        head_repo_name: "MichaelTamm/meine_musik",
-        head_ref: commit[:branch],
-        build_configuration: 'Release'
+      auth_token: ENV["MEINE_MUSIK_SENTRY_AUTH_TOKEN"],
+      org_slug: "michaeltamm",
+      project_slug: "meine-musik",
+      aab_path: aab_path,
+      vcs_provider: "github",
+      head_sha: commit[:commit_hash],
+      head_repo_name: "MichaelTamm/meine_musik",
+      head_ref: commit[:branch],
+      build_configuration: 'Release'
     )
+
+    updated_pubspec = pubspec_content.sub(/^version:\s*\d+\.\d+\.\d+-dev\s*$/, "version: #{next_dev_version}")
+    File.write(pubspec_path, updated_pubspec)
+    Dir.chdir(project_root) do
+      sh("git", "commit", "-m", "Bump version to #{next_dev_version}", "--", "pubspec.yaml")
+    end
+  end
+
+  desc "Deploy a Shorebird OTA patch for the last release"
+  lane :patch do |options|
+    required_env = %w[
+      MEINE_MUSIK_KEYSTORE_PATH
+      MEINE_MUSIK_KEYSTORE_PASSWORD
+      MEINE_MUSIK_UPLOAD_KEY_ALIAS
+      MEINE_MUSIK_UPLOAD_KEY_PASSWORD
+    ]
+    missing_env = required_env.select { |k| ENV[k].to_s.strip.empty? }
+    UI.user_error!("Missing required env variables: #{missing_env.join(', ')}") unless missing_env.empty?
+
+    project_root = File.expand_path("../..", __dir__)
+    track = options[:track] || "stable"
+    release_version = options[:release_version]
+
+    Dir.chdir(project_root) do
+      if release_version.nil? || release_version.empty?
+        output = sh("shorebird releases list --platform android --json", log: false)
+        json_line = output.lines.find { |line| line.lstrip.start_with?("{") }
+        UI.user_error!("Failed to parse output from 'shorebird releases list --platform android --json'") unless json_line
+        releases_json = JSON.parse(json_line)
+        releases = releases_json.dig("data", "releases") || []
+        latest_release = releases
+          .select { |r| r["version"].to_s.match?(/^\d+\.\d+\.\d+\+\d+$/) }
+          .max_by { |r| r["created_at"].to_s }
+        UI.user_error!("No Android release matching MAJOR.MINOR.PATCH+BUILD found in Shorebird.") unless latest_release
+        release_version = latest_release["version"]
+      end
+
+      version_match = release_version.match(/^(\d+\.\d+\.\d+)\+(\d+)$/)
+      UI.user_error!("Invalid release_version '#{release_version}', expected MAJOR.MINOR.PATCH+BUILD") unless version_match
+      build_name, build_number = version_match.captures
+
+      patch_commit_count = sh("git rev-list --count trunk", log: false).strip.to_i
+      sh("make init")
+      shorebird_patch(
+        platform: "android",
+        args: "--release-version=#{release_version} --build-name=#{build_name} --build-number=#{build_number} --track=#{track} --dart-define=COMMIT_COUNT=#{patch_commit_count} --allow-build-flag-diffs"
+      )
+    end
   end
 end

@@ -17,6 +17,9 @@ abstract class MeineMusikNativeMethods {
   String getAppVersion();
 
   @async
+  int getBuildNumber();
+
+  @async
   int getApiLevel();
 
   @async

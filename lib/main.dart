@@ -19,6 +19,7 @@ import 'services/MeineMusikPigeonApi.dart';
 import 'services/MusicBrainz.dart';
 import 'services/TheAudioDB.dart';
 import 'ui/MeineMusikApp.dart';
+import 'utils.dart';
 
 Future<void> main() async {
   try {
@@ -48,6 +49,12 @@ Future<void> main() async {
     applicationCacheDirectory = await getApplicationCacheDirectoryFuture;
     db = Database(SqfliteQueryExecutor(path: '${applicationDocumentsDirectory.path}/database.sqlite', logStatements: kDebugDrift));
     await sessionConfigureFuture;
+    try {
+      final (version, buildNumber) = await Futures.tuple2(nativeMethods.getAppVersion(), nativeMethods.getBuildNumber());
+      appVersion = formatAppVersion(version, buildNumber);
+    } catch (error, stack) {
+      debugPrintStack(label: 'Failed to determine app version: $error', stackTrace: stack);
+    }
     await initSentry(
       // ignore: riverpod_lint/missing_provider_scope
       appRunner: () => runApp(
@@ -57,18 +64,11 @@ Future<void> main() async {
               Sentry.configureScope((scope) {
                 scope.setTag('timezone', DateTime.now().timeZoneName);
                 scope.setTag('locale', Platform.localeName);
+                if (appVersion != '???') {
+                  scope.setTag('appVersion', appVersion);
+                }
               });
               WidgetsBinding.instance.addObserver(_WidgetsBindingObserver());
-              try {
-                appVersion = await nativeMethods.getAppVersion();
-              } catch (error, stack) {
-                debugPrintStack(label: 'nativeMethods.getAppVersion() failed: $error', stackTrace: stack);
-              }
-              if (appVersion != '???') {
-                Sentry.configureScope((scope) {
-                  scope.setTag('appVersion', appVersion);
-                });
-              }
               addBreadcrumb('Meine Musik app (version: $appVersion) started.');
             },
           ),

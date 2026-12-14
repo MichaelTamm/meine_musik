@@ -4,14 +4,13 @@ description: "Meine Musik App - Ein einfacher MP3-Player ohne Werbung"
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none'
 
-version: 2.0.0-dev
+version: 2.0.1-dev
 
 environment:
   flutter: 3.47.9
   sdk: 3.13.7
 
 dependencies:
-  sentry_flutter: 9.22.0
   audio_service: 0.18.19
   audio_session: 0.2.4
   audioplayers: 6.8.1
@@ -21,6 +20,7 @@ dependencies:
   delightful_toast: 1.1.0
   drift: 2.36.0
   drift_db_viewer: 2.1.0
+  drift_sqflite: 2.0.1
   flutter:
     sdk: flutter
   flutter_hooks: 0.21.4
@@ -32,9 +32,9 @@ dependencies:
   musicbrainz_api_client: 0.2.3
   path: 1.9.1
   path_provider: 2.1.6
-  permission_handler: 13.1.1
+  permission_handler: 12.0.3
   riverpod_annotation: 4.0.8
-  drift_sqflite: 2.0.1
+  sentry_flutter: 10.8.0
   string_normalizer: 0.4.0
 
 dev_dependencies:

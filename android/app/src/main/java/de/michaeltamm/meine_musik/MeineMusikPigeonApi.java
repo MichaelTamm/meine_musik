@@ -515,6 +515,8 @@ public class MeineMusikPigeonApi {
 
     void getAppVersion(@NonNull Result<String> result);
 
+    void getBuildNumber(@NonNull Result<Long> result);
+
     void getApiLevel(@NonNull Result<Long> result);
 
     void findAll(@NonNull Result<List<AudioFile>> result);
@@ -553,6 +555,33 @@ public class MeineMusikPigeonApi {
                     };
 
                 api.getAppVersion(resultCallback);
+              });
+        } else {
+          channel.setMessageHandler(null);
+        }
+      }
+      {
+        BasicMessageChannel<Object> channel =
+            new BasicMessageChannel<>(
+                binaryMessenger, "dev.flutter.pigeon.meine_musik.MeineMusikNativeMethods.getBuildNumber" + messageChannelSuffix, getCodec());
+        if (api != null) {
+          channel.setMessageHandler(
+              (message, reply) -> {
+                ArrayList<Object> wrapped = new ArrayList<>();
+                Result<Long> resultCallback =
+                    new Result<Long>() {
+                      public void success(Long result) {
+                        wrapped.add(0, result);
+                        reply.reply(wrapped);
+                      }
+
+                      public void error(Throwable error) {
+                        ArrayList<Object> wrappedError = wrapError(error);
+                        reply.reply(wrappedError);
+                      }
+                    };
+
+                api.getBuildNumber(resultCallback);
               });
         } else {
           channel.setMessageHandler(null);
