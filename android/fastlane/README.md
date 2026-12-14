@@ -15,13 +15,21 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 ## Android
 
-### android deploy
+### android release
 
 ```sh
-[bundle exec] fastlane android deploy
+[bundle exec] fastlane android release
 ```
 
-Deploy a new version to the Google Play
+Upload a new version to Shorebird, Google Play, and Sentry
+
+### android patch
+
+```sh
+[bundle exec] fastlane android patch
+```
+
+Deploy a Shorebird OTA patch for the last release
 
 ----
 

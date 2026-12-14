@@ -32,6 +32,7 @@ platform :android do
     sentry_check_cli_installed()
 
     project_root = File.expand_path("../..", __dir__)
+    android_dir = File.join(project_root, "android")
     pubspec_path = File.join(project_root, "pubspec.yaml")
     pubspec_content = File.read(pubspec_path)
     version_match = pubspec_content.match(/^version:\s*(\d+)\.(\d+)\.(\d+)-dev\s*$/)
@@ -42,7 +43,6 @@ platform :android do
     next_dev_version = "#{major}.#{minor}.#{patch.to_i + 1}-dev"
 
     build_number = nil
-    commit = nil
     Dir.chdir(project_root) do
       current_branch = sh("git rev-parse --abbrev-ref HEAD", log: false).strip
       UI.user_error!("Releases must be created from 'trunk' (current branch: '#{current_branch}')") unless current_branch == "trunk"
@@ -52,8 +52,13 @@ platform :android do
       UI.user_error!("Found untracked files in android/ or lib/:\n#{untracked_files}") unless untracked_files.empty?
 
       build_number = sh("git rev-list --count trunk", log: false).strip.to_i
-      commit = last_git_commit()
       sh("make init")
+    end
+
+    commit = last_git_commit()
+
+    # Fastlane actions execute inside `Dir.chdir("..")`, so run Shorebird actions from `android/` to land in project_root.
+    Dir.chdir(android_dir) do
       shorebird_release(
         platform: "android",
         args: "--build-name=#{version_name} --build-number=#{build_number}"
@@ -99,8 +104,12 @@ platform :android do
     UI.user_error!("Missing required env variables: #{missing_env.join(', ')}") unless missing_env.empty?
 
     project_root = File.expand_path("../..", __dir__)
+    android_dir = File.join(project_root, "android")
     track = options[:track] || "stable"
     release_version = options[:release_version]
+    build_name = nil
+    build_number = nil
+    patch_commit_count = nil
 
     Dir.chdir(project_root) do
       if release_version.nil? || release_version.empty?
@@ -122,6 +131,10 @@ platform :android do
 
       patch_commit_count = sh("git rev-list --count trunk", log: false).strip.to_i
       sh("make init")
+    end
+
+    # Fastlane actions execute inside `Dir.chdir("..")`, so run Shorebird actions from `android/` to land in project_root.
+    Dir.chdir(android_dir) do
       shorebird_patch(
         platform: "android",
         args: "--release-version=#{release_version} --build-name=#{build_name} --build-number=#{build_number} --track=#{track} --dart-define=COMMIT_COUNT=#{patch_commit_count} --allow-build-flag-diffs"
