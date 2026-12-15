@@ -219,7 +219,7 @@ class _AudioFolderView extends ConsumerWidget {
           ),
         );
       },
-      // TODO: if permission is not granted, show a meaningful text and a button to request permission
+      // TODO: proper error handling
       error: (error, stack) => Container(),
     );
   }

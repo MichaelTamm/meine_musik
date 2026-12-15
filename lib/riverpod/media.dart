@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:meine_musik/debug_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -16,43 +17,73 @@ import '../utils.dart';
 
 part 'media.g.dart';
 
+@Riverpod(keepAlive: true)
+Future<int> apiLevel(Ref ref) => nativeMethods.getApiLevel();
+
 /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
-/// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
-/// system permission dialog if needed. On Android Auto there is no Activity, so
+/// When resumed (i.e. Activity is visible on the phone), also calls .request() once to show
+/// the system permission dialog if needed. On Android Auto there is no Activity, so
 /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
 @Riverpod(keepAlive: true)
 class CanAccessAudioFiles extends _$CanAccessAudioFiles with WidgetsBindingObserver {
+  Future<bool>? _inFlightCheck;
+  bool _hasRequestedPermission = false;
+
   @override
-  bool build() {
+  bool? build() {
     if (kIsTest) {
       return true;
     }
     WidgetsBinding.instance.addObserver(this);
     ref.onDispose(() => WidgetsBinding.instance.removeObserver(this));
     final isResumed = WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
-    checkPermission(requestIfNeeded: isResumed);
-    return false;
+    unawaited(checkPermission(requestIfNeeded: isResumed));
+    return null;
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      checkPermission(requestIfNeeded: true);
+      unawaited(checkPermission(requestIfNeeded: !_hasRequestedPermission));
     }
   }
 
-  Future<bool> checkPermission({bool requestIfNeeded = false}) async {
+  Future<bool> checkPermission({bool requestIfNeeded = false}) {
     if (kIsTest) {
-      return true;
+      return Future.value(true);
     }
-    final apiLevel = await nativeMethods.getApiLevel();
+    final inFlight = _inFlightCheck;
+    if (inFlight != null) {
+      return inFlight;
+    }
+    final check = _doCheckPermission(requestIfNeeded: requestIfNeeded);
+    _inFlightCheck = check;
+    return check.whenComplete(() {
+      if (identical(_inFlightCheck, check)) {
+        _inFlightCheck = null;
+      }
+    });
+  }
+
+  Future<bool> _doCheckPermission({required bool requestIfNeeded}) async {
+    final apiLevel = await ref.read(apiLevelProvider.future);
     final permission = apiLevel < 33 ? Permission.storage : Permission.audio;
     var granted = await permission.status.isGranted;
     if (!granted && requestIfNeeded) {
-      final result = await permission.request();
-      granted = result.isGranted;
+      _hasRequestedPermission = true;
+      try {
+        final result = await permission.request();
+        granted = result.isGranted;
+      } on PlatformException catch (error, stack) {
+        if (error.code == 'PermissionHandler.PermissionManager' && (error.message?.contains('already running') ?? false)) {
+          addBreadcrumb('Ignored concurrent permission request: ${error.message}', level: Level.warning);
+          granted = await permission.status.isGranted;
+        } else {
+          reportError('permission.request() failed', error, stack);
+        }
+      }
     }
-    if (granted != state) {
+    if (ref.mounted && granted != state) {
       state = granted;
     }
     return granted;
@@ -73,7 +104,7 @@ Future<Song> songById(Ref ref, int songId) async {
 Future<List<AudioFile>> localAudioFiles(Ref ref) async {
   if (!kIsTest) {
     final canAccess = ref.watch(canAccessAudioFilesProvider);
-    if (!canAccess) {
+    if (canAccess != true) {
       return [];
     }
   }

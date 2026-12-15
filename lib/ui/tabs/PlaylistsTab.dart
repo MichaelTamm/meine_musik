@@ -98,7 +98,6 @@ class _AllePlaylistsOverview extends HookConsumerWidget {
 
     if (!playlistsAsync.hasValue) {
       // TODO: proper error handling
-      // TODO: if permission is not granted, show a meaningful text and a button to request permission
       return Container();
     }
 

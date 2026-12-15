@@ -12,8 +12,11 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import '../env.dart';
 import '../hooks.dart';
 import '../navigation.dart';
+import '../riverpod/media.dart';
 import '../riverpod/player_state.dart';
 import '../theme.dart';
+import 'LoadingIndicator.dart';
+import 'PermissionNeededScreen.dart';
 import 'tabs/AlbenTab.dart';
 import 'tabs/DebugTab.dart';
 import 'tabs/KuenstlerTab.dart';
@@ -52,6 +55,7 @@ class _MeineMusikScaffoldWrapper extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final canAccessAudioFiles = ref.watch(canAccessAudioFilesProvider);
     useOnMount(() {
       riverpodContainer = ProviderScope.containerOf(context);
       audioHandler.init(); // ... must be called *after* riverpodContainer was initialized
@@ -67,6 +71,12 @@ class _MeineMusikScaffoldWrapper extends HookConsumerWidget {
       ref.read(KuenstlerTab.viewDataProvider);
       ref.read(OrdnerTab.thisDeviceProvider);
     });
+    if (canAccessAudioFiles == null) {
+      return const Scaffold(body: LoadingIndicator());
+    }
+    if (!canAccessAudioFiles) {
+      return const PermissionNeededScreen();
+    }
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {

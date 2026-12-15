@@ -8,22 +8,54 @@ part of 'media.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+
+@ProviderFor(apiLevel)
+final apiLevelProvider = ApiLevelProvider._();
+
+final class ApiLevelProvider extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  ApiLevelProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'apiLevelProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$apiLevelHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    return apiLevel(ref);
+  }
+}
+
+String _$apiLevelHash() => r'54aed63f55fa8387eac01ed3c669130ebf1ae68a';
+
 /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
-/// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
-/// system permission dialog if needed. On Android Auto there is no Activity, so
+/// When resumed (i.e. Activity is visible on the phone), also calls .request() once to show
+/// the system permission dialog if needed. On Android Auto there is no Activity, so
 /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
 
 @ProviderFor(CanAccessAudioFiles)
 final canAccessAudioFilesProvider = CanAccessAudioFilesProvider._();
 
 /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
-/// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
-/// system permission dialog if needed. On Android Auto there is no Activity, so
+/// When resumed (i.e. Activity is visible on the phone), also calls .request() once to show
+/// the system permission dialog if needed. On Android Auto there is no Activity, so
 /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
-final class CanAccessAudioFilesProvider extends $NotifierProvider<CanAccessAudioFiles, bool> {
+final class CanAccessAudioFilesProvider extends $NotifierProvider<CanAccessAudioFiles, bool?> {
   /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
-  /// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
-  /// system permission dialog if needed. On Android Auto there is no Activity, so
+  /// When resumed (i.e. Activity is visible on the phone), also calls .request() once to show
+  /// the system permission dialog if needed. On Android Auto there is no Activity, so
   /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
   CanAccessAudioFilesProvider._()
     : super(
@@ -44,25 +76,25 @@ final class CanAccessAudioFilesProvider extends $NotifierProvider<CanAccessAudio
   CanAccessAudioFiles create() => CanAccessAudioFiles();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
-    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<bool>(value));
+  Override overrideWithValue(bool? value) {
+    return $ProviderOverride(origin: this, providerOverride: $SyncValueProvider<bool?>(value));
   }
 }
 
-String _$canAccessAudioFilesHash() => r'605b628bfa54d941e15c88402664b168d5438c37';
+String _$canAccessAudioFilesHash() => r'0ccc2a728c2500691c0738146cc4431f3cd730dc';
 
 /// Re-checks the audio/storage permission status whenever the app comes to the foreground.
-/// When resumed (i.e. Activity is visible on the phone), also calls .request() to show the
-/// system permission dialog if needed. On Android Auto there is no Activity, so
+/// When resumed (i.e. Activity is visible on the phone), also calls .request() once to show
+/// the system permission dialog if needed. On Android Auto there is no Activity, so
 /// didChangeAppLifecycleState(resumed) is never fired and .request() is never called.
 
-abstract class _$CanAccessAudioFiles extends $Notifier<bool> {
-  bool build();
+abstract class _$CanAccessAudioFiles extends $Notifier<bool?> {
+  bool? build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<bool, bool>;
-    final element = ref.element as $ClassProviderElement<AnyNotifier<bool, bool>, bool, Object?, Object?>;
+    final ref = this.ref as $Ref<bool?, bool?>;
+    final element = ref.element as $ClassProviderElement<AnyNotifier<bool?, bool?>, bool?, Object?, Object?>;
     return element.handleCreate(ref, build);
   }
 }
@@ -147,7 +179,7 @@ final class LocalAudioFilesProvider extends $FunctionalProvider<AsyncValue<List<
   }
 }
 
-String _$localAudioFilesHash() => r'af2e09d52a7643d02d0c2b447eede53c45ad4ea4';
+String _$localAudioFilesHash() => r'01d0112bc8d44df3e54b7f18c17b1f962b5e17bc';
 
 @ProviderFor(localAudioFilesById)
 final localAudioFilesByIdProvider = LocalAudioFilesByIdProvider._();
