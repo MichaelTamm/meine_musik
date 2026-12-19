@@ -1,4 +1,4 @@
-package de.michaeltamm.meine_musik;
+package de.michaeltamm.meine_musik_native;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;

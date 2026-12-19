@@ -1,6 +1,9 @@
-package de.michaeltamm.meine_musik;
+package de.michaeltamm.meine_musik_native;
 
 import android.content.ContentResolver;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
@@ -14,26 +17,42 @@ import java.util.List;
 
 public class MeineMusikNativeMethodsImpl implements MeineMusikPigeonApi.MeineMusikNativeMethods {
 
-  public MeineMusikNativeMethodsImpl(ContentResolver contentResolver) {
-    this.contentResolver = contentResolver;
+  private final Context applicationContext;
+  private final ContentResolver contentResolver;
+
+  public MeineMusikNativeMethodsImpl(Context applicationContext) {
+    this.applicationContext = applicationContext;
+    this.contentResolver = applicationContext.getContentResolver();
   }
 
   @Override
   public void getAppVersion(@NonNull MeineMusikPigeonApi.Result<String> result) {
-    result.success(BuildConfig.VERSION_NAME);
+    try {
+      final PackageInfo packageInfo = applicationContext.getPackageManager().getPackageInfo(applicationContext.getPackageName(), 0);
+      result.success(packageInfo.versionName != null ? packageInfo.versionName : "");
+    } catch (PackageManager.NameNotFoundException e) {
+      result.error(e);
+    }
   }
 
   @Override
+  @SuppressWarnings("deprecation")
   public void getBuildNumber(@NonNull MeineMusikPigeonApi.Result<Long> result) {
-    result.success((long) BuildConfig.VERSION_CODE);
+    try {
+      final PackageInfo packageInfo = applicationContext.getPackageManager().getPackageInfo(applicationContext.getPackageName(), 0);
+      final long buildNumber = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+        ? packageInfo.getLongVersionCode()
+        : packageInfo.versionCode;
+      result.success(buildNumber);
+    } catch (PackageManager.NameNotFoundException e) {
+      result.error(e);
+    }
   }
 
   @Override
   public void getApiLevel(@NonNull MeineMusikPigeonApi.Result<Long> result) {
     result.success((long) Build.VERSION.SDK_INT);
   }
-
-  private final ContentResolver contentResolver;
 
   private static final String[] _projectionWithoutCdTrackNumber = {
     MediaStore.Audio.Media._ID,

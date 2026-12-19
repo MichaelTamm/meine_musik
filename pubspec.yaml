@@ -27,6 +27,8 @@ dependencies:
   flutter_svg: 2.6.0
   hooks_riverpod: 3.5.0
   http: 1.7.0
+  meine_musik_native:
+    path: packages/meine_musik_native
   meta: 1.19.0
   musicbrainz_api_client: 0.2.3
   path: 1.9.1

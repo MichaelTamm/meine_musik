@@ -48,8 +48,8 @@ platform :android do
       UI.user_error!("Releases must be created from 'trunk' (current branch: '#{current_branch}')") unless current_branch == "trunk"
       uncommitted = sh("git status --porcelain --untracked-files=no", log: false).strip
       UI.user_error!("Working tree has uncommitted changes:\n#{uncommitted}") unless uncommitted.empty?
-      untracked_files = sh("git ls-files --others --exclude-standard -- android lib", log: false).strip
-      UI.user_error!("Found untracked files in android/ or lib/:\n#{untracked_files}") unless untracked_files.empty?
+      untracked_files = sh("git ls-files --others --exclude-standard -- android lib packages", log: false).strip
+      UI.user_error!("Found untracked files in android/, lib/, or packages/:\n#{untracked_files}") unless untracked_files.empty?
 
       build_number = sh("git rev-list --count trunk", log: false).strip.to_i
       sh("make init")

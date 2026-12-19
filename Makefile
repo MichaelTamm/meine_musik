@@ -11,11 +11,11 @@ flutter_pub_get: .dart_tool/package_config.json
 	flutter pub get
 	@touch .dart_tool/package_config.json
 
-generate_code: lib/services/MeineMusikPigeonApi.dart lib/drift/database.drift.dart $(RIVERPOD_GENERATOR_OUTPUT)
+generate_code: lib/services/MeineMusikPigeonApi.dart packages/meine_musik_native/android/src/main/java/de/michaeltamm/meine_musik_native/MeineMusikPigeonApi.java lib/drift/database.drift.dart $(RIVERPOD_GENERATOR_OUTPUT)
 
 clean:
 	rm -rf .dart_tool \
-	       android/app/src/main/java/de/michaeltamm/meine_musik/MeineMusikPigeonApi.java \
+	       packages/meine_musik_native/android/src/main/java/de/michaeltamm/meine_musik_native/MeineMusikPigeonApi.java \
 	       build \
 	       lib/drift/database.drift.dart \
 	       lib/riverpod/*.g.dart \
@@ -29,16 +29,16 @@ lint: init
 	dart analyze
 
 test: init
-	cd android && ./gradlew :app:testDebugUnitTest
+	cd android && ./gradlew :app:testDebugUnitTest :meine_musik_native:testDebugUnitTest
 	flutter test
 
 build: init build/app/outputs/bundle/release/app-release.aab
 
-lib/services/MeineMusikPigeonApi.dart android/app/src/main/java/de/michaeltamm/meine_musik/MeineMusikPigeonApi.java: pigeons/MeineMusikPigeonApi.dart
+lib/services/MeineMusikPigeonApi.dart packages/meine_musik_native/android/src/main/java/de/michaeltamm/meine_musik_native/MeineMusikPigeonApi.java &: pigeons/MeineMusikPigeonApi.dart
 	dart run pigeon \
 	         --input pigeons/MeineMusikPigeonApi.dart \
-	         --java_out android/app/src/main/java/de/michaeltamm/meine_musik/MeineMusikPigeonApi.java \
-	         --java_package "de.michaeltamm.meine_musik" \
+	         --java_out packages/meine_musik_native/android/src/main/java/de/michaeltamm/meine_musik_native/MeineMusikPigeonApi.java \
+	         --java_package "de.michaeltamm.meine_musik_native" \
 	         --dart_out lib/services/MeineMusikPigeonApi.dart \
 	         --package_name meine_musik
 	dart format lib/services/MeineMusikPigeonApi.dart
