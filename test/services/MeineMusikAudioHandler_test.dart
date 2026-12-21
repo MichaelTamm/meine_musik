@@ -1,6 +1,8 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meine_musik/env.dart';
+import 'package:meine_musik/model/PlayingPausedOrCompleted.dart';
+import 'package:meine_musik/riverpod/player_state.dart';
 import 'package:meine_musik/services/MeineMusikAudioHandler.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -167,5 +169,29 @@ void main() {
     final children = await sut.getChildren('Playlist: Alle Lieder');
     expect(children, hasLength(1));
     expect(children[0].title, 'my_song.mp3');
+  });
+
+  testWidgets('$MeineMusikAudioHandler.play() does nothing when no current song is selected', (tester) async {
+    await tester.startApp();
+    expect(riverpodContainer.read(currentSongProvider).id, 0);
+    expect(riverpodContainer.read(isPlayingPausedOrCompletedProvider), PlayingPausedOrCompleted.completed);
+
+    await sut.play();
+    await tester.pumpAndSettle();
+
+    expect(riverpodContainer.read(currentSongProvider).id, 0);
+    expect(riverpodContainer.read(isPlayingPausedOrCompletedProvider), PlayingPausedOrCompleted.completed);
+  });
+
+  testWidgets('AudioPlayerWrapper.playCurrentSongAgain() does nothing when no current song is selected', (tester) async {
+    await tester.startApp();
+    expect(riverpodContainer.read(currentSongProvider).id, 0);
+    expect(riverpodContainer.read(isPlayingPausedOrCompletedProvider), PlayingPausedOrCompleted.completed);
+
+    riverpodContainer.read(playerProvider).playCurrentSongAgain();
+    await tester.pumpAndSettle();
+
+    expect(riverpodContainer.read(currentSongProvider).id, 0);
+    expect(riverpodContainer.read(isPlayingPausedOrCompletedProvider), PlayingPausedOrCompleted.completed);
   });
 }

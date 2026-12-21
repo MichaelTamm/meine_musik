@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:meine_musik/utils.dart';
 import 'package:path/path.dart' show basename;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../debug_utils.dart';
+import '../env.dart';
 import '../model/PlayingPausedOrCompleted.dart';
 import '../model/Playlist.dart';
 import '../model/RepeatMode.dart';
@@ -144,10 +147,7 @@ class AudioPlayerWrapper {
     }
     _seekToPosition = null;
     _ref.read(currentPlaylistProvider.notifier)._set(Wiedergabeliste(playlist));
-    _ref.read(currentSongProvider.notifier)._set(playlist.first);
-    _ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-    _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-    _audioPlayer.play(playlist.first.source);
+    _playAudioFile(_audioPlayer, playlist.first);
   }
 
   void shuffleAndPlay(Playlist playlist) => playPlaylist([...playlist]..shuffle());
@@ -160,10 +160,7 @@ class AudioPlayerWrapper {
       _ref.read(currentPlaylistProvider.notifier)._set(Wiedergabeliste([...currentPlaylist, song]));
       if (_ref.read(isPlayingPausedOrCompletedProvider) == completed) {
         _seekToPosition = null;
-        _ref.read(currentSongProvider.notifier)._set(song);
-        _ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-        _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-        _audioPlayer.play(song.source);
+        _playAudioFile(_audioPlayer, song);
       }
     }
   }
@@ -179,10 +176,7 @@ class AudioPlayerWrapper {
       _ref.read(currentPlaylistProvider.notifier)._set(Wiedergabeliste([...currentPlaylist, ...playlist]));
       if (_ref.read(isPlayingPausedOrCompletedProvider) == completed) {
         _seekToPosition = null;
-        _ref.read(currentSongProvider.notifier)._set(playlist.first);
-        _ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-        _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-        _audioPlayer.play(playlist.first.source);
+        _playAudioFile(_audioPlayer, playlist.first);
       }
     }
   }
@@ -203,10 +197,7 @@ class AudioPlayerWrapper {
     }
     final previousSong = currentPlaylist[index - 1];
     _seekToPosition = null;
-    _ref.read(currentSongProvider.notifier)._set(previousSong);
-    _ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-    _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-    _audioPlayer.play(previousSong.source);
+    _playAudioFile(_audioPlayer, previousSong);
     _ref.read(currentRepeatModeProvider.notifier)._onSongSwitched();
   }
 
@@ -221,18 +212,14 @@ class AudioPlayerWrapper {
     }
     final nextSong = currentPlaylist[index + 1];
     _seekToPosition = null;
-    _ref.read(currentSongProvider.notifier)._set(nextSong);
-    _ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-    _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-    _audioPlayer.play(nextSong.source);
+    _playAudioFile(_audioPlayer, nextSong);
     _ref.read(currentRepeatModeProvider.notifier)._onSongSwitched();
   }
 
   void playCurrentSongAgain() {
     final currentSong = _ref.read(currentSongProvider);
     _seekToPosition = null;
-    _ref.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
-    _audioPlayer.play(currentSong.source);
+    _playAudioFile(_audioPlayer, currentSong);
   }
 
   void pause() {
@@ -333,13 +320,11 @@ class Player extends _$Player {
                 }
               case RepeatMode.repeatSongOnce:
                 debugPrint('Current song completed, repeat it once ...');
-                ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-                audioPlayer.play(currentSong.source);
+                _playAudioFile(audioPlayer, currentSong);
                 ref.read(currentRepeatModeProvider.notifier).set(RepeatMode.none);
               case RepeatMode.repeatSong:
                 debugPrint('Current song completed, repeat it ...');
-                ref.read(currentSongPositionProvider.notifier)._set(Duration.zero);
-                audioPlayer.play(currentSong.source);
+                _playAudioFile(audioPlayer, currentSong);
               case RepeatMode.repeatPlaylist:
                 if (currentSong.id == currentPlaylist.last.id) {
                   debugPrint('Last song completed, repeat current playlist ...');
@@ -370,6 +355,41 @@ class Player extends _$Player {
     try {
       audioPlayer?.dispose();
     } catch (ignored) {}
+  }
+}
+
+void _playAudioFile(AudioPlayer audioPlayer, Song song) {
+  if (song.id == 0 || song.path.isEmpty) {
+    addBreadcrumb('_playAudioFile(...) called with invalid song: $song -- do nothing', level: Level.warning);
+    _onPlaybackFailed(song);
+    return;
+  }
+  riverpodContainer.read(currentSongProvider.notifier)._set(song);
+  riverpodContainer.read(currentSongPositionProvider.notifier)._set(Duration.zero);
+  riverpodContainer.read(isPlayingPausedOrCompletedProvider.notifier).set(playing);
+  unawaited(
+    (() async {
+      try {
+        await audioPlayer.play(song.source);
+      } on PlatformException catch (error, stack) {
+        final message = error.message ?? '';
+        if (message.contains('ENOENT') || message.contains('FileNotFoundException')) {
+          addBreadcrumb('Audio file not found: ${song.path} (${error.message})', level: Level.warning);
+        } else {
+          reportError('Failed to play ${song.path}', error, stack);
+        }
+        _onPlaybackFailed(song);
+      } catch (error, stack) {
+        reportError('Failed to play ${song.path}', error, stack);
+        _onPlaybackFailed(song);
+      }
+    })(),
+  );
+}
+
+void _onPlaybackFailed(Song song) {
+  if (riverpodContainer.read(currentSongProvider) == song && riverpodContainer.read(isPlayingPausedOrCompletedProvider) == playing) {
+    riverpodContainer.read(isPlayingPausedOrCompletedProvider.notifier).set(completed);
   }
 }
 

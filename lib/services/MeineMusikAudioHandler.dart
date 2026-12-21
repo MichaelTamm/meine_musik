@@ -193,6 +193,11 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
           debugPrint('[$MeineMusikAudioHandler.play()] resume playing ...');
           _player.resume();
         case completed:
+          final currentSong = riverpodContainer.read(currentSongProvider);
+          if (currentSong.id == 0 || currentSong.path.isEmpty) {
+            debugPrint('[$MeineMusikAudioHandler.play()] no current song -- do nothing');
+            return;
+          }
           debugPrint('[$MeineMusikAudioHandler.play()] play last song again ...');
           _player.playCurrentSongAgain();
       }

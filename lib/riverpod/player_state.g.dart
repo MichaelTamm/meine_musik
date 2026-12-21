@@ -331,7 +331,7 @@ final class PlayerProvider extends $NotifierProvider<Player, AudioPlayerWrapper>
   }
 }
 
-String _$playerHash() => r'0b469b766c578ad7e3066d95d79d4405621cd8d4';
+String _$playerHash() => r'c2760b4ab58991a18c4ca650e4846539a762189f';
 
 abstract class _$Player extends $Notifier<AudioPlayerWrapper> {
   AudioPlayerWrapper build();
