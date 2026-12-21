@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meine_musik/env.dart';
 import 'package:meine_musik/model/IsSongPredicate.dart';
 import 'package:meine_musik/riverpod/playlists.dart';
 import 'package:meine_musik/ui/MeineMusikApp.dart';
@@ -26,9 +28,11 @@ extension WidgetTesterExtension on WidgetTester {
       ..devicePixelRatio = 1
       ..physicalSize = screenSize;
     await binding.setSurfaceSize(screenSize);
-    await pumpWidget(
-      MeineMusikApp(riverpodOverrides: [isSongPredicateProvider.overrideWith((_) async => IsSongPredicate()), ...riverpodOverrides]),
+    riverpodContainer = ProviderContainer.test(
+      overrides: [isSongPredicateProvider.overrideWith((_) async => IsSongPredicate()), ...riverpodOverrides],
+      observers: [riverpodObserver],
     );
+    await pumpWidget(const MeineMusikApp());
     await loadAppFonts();
     await pumpAndSettle();
   }

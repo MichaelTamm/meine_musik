@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:meine_musik/utils.dart';
 import 'package:path/path.dart';
 
+import '../debug_utils.dart';
 import '../env.dart';
 import '../model/PlayingPausedOrCompleted.dart';
 import '../model/Playlist.dart';
@@ -69,6 +70,19 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
   @override
   Future<List<MediaItem>> getChildren(String parentMediaId, [Map<String, dynamic>? options]) async {
     debugPrint('$MeineMusikAudioHandler.getChildren(${toDartString(parentMediaId)}, ...) called');
+    try {
+      final children = await _getChildren(parentMediaId, options);
+      return children;
+    } catch (error, stack) {
+      // Throwing an error causes audio_service to call Result.sendError() on Android,
+      // which throws UnsupportedOperationException and leaves Android Auto stuck on a loading spinner,
+      // therefore ...
+      reportError('$MeineMusikAudioHandler.getChildren(${toDartString(parentMediaId)}, ...) failed', error, stack);
+      return [MediaItem(id: 'error', title: 'Fehler: $error', playable: false)];
+    }
+  }
+
+  Future<List<MediaItem>> _getChildren(String parentMediaId, Map<String, dynamic>? options) async {
     // 1. Ebene ...
     if (parentMediaId == AudioService.browsableRootId) {
       return [

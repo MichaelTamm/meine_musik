@@ -82,7 +82,7 @@ Future<void> initSentry({required FutureOr<void> Function() appRunner}) => Sentr
   },
 );
 
-late DebugPrintCallback _debugPrint;
+DebugPrintCallback _debugPrint = debugPrint;
 
 /// Will never throw.
 void addBreadcrumb(String message, {Level level = Level.debug, DateTime? t}) {
@@ -343,10 +343,12 @@ Future<void> _reportError(
     if (error != null) {
       errorMessage = '$message -- ${safeErrorToString(error)}';
     }
-    // We add a breadcrumb with the error message here before reporting the error, so that
-    // (a) this error will be visible in later reports too, and
-    // (b) because we cannot pass a message to Sentry.captureException(...) ...
-    addBreadcrumb(data == null ? errorMessage : '$errorMessage -- ${_stringifyMap(data)}', level: Level.error, t: t0);
+    if (_reportErrorDepth == 1) {
+      // We add a breadcrumb with the error message here before reporting the error, so that
+      // (a) this error will be visible in later reports too, and
+      // (b) because we cannot pass a message to Sentry.captureException(...) ...
+      addBreadcrumb(data == null ? errorMessage : '$errorMessage -- ${_stringifyMap(data)}', level: Level.error, t: t0);
+    }
     await Sentry.captureException(
       error ?? Exception(message),
       stackTrace: stack,

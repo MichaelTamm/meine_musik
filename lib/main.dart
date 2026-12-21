@@ -5,6 +5,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:drift_sqflite/drift_sqflite.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -28,14 +29,6 @@ Future<void> main() async {
     final getApplicationDocumentsDirectoryFuture = getApplicationDocumentsDirectory();
     final getApplicationSupportDirectoryFuture = getApplicationSupportDirectory();
     final getApplicationCacheDirectoryFuture = getApplicationCacheDirectory();
-    audioHandler = await audio_service.AudioService.init(
-      builder: () => MeineMusikAudioHandler(),
-      config: const audio_service.AudioServiceConfig(
-        androidNotificationChannelId: 'de.michaeltamm.meine_musik.audio',
-        androidNotificationChannelName: 'Meine Musik',
-        androidNotificationOngoing: true,
-      ),
-    );
     final session = await AudioSession.instance;
     final sessionConfigureFuture = session.configure(AudioSessionConfiguration.music());
     nativeMethods = MeineMusikNativeMethods();
@@ -48,7 +41,17 @@ Future<void> main() async {
     applicationSupportDirectory = await getApplicationSupportDirectoryFuture;
     applicationCacheDirectory = await getApplicationCacheDirectoryFuture;
     db = Database(SqfliteQueryExecutor(path: '${applicationDocumentsDirectory.path}/database.sqlite', logStatements: kDebugDrift));
+    riverpodContainer = ProviderContainer(observers: [riverpodObserver]);
     await sessionConfigureFuture;
+    audioHandler = await audio_service.AudioService.init(
+      builder: () => MeineMusikAudioHandler(),
+      config: const audio_service.AudioServiceConfig(
+        androidNotificationChannelId: 'de.michaeltamm.meine_musik.audio',
+        androidNotificationChannelName: 'Meine Musik',
+        androidNotificationOngoing: true,
+      ),
+    );
+    audioHandler.init();
     try {
       final (version, buildNumber) = await Futures.tuple2(nativeMethods.getAppVersion(), nativeMethods.getBuildNumber());
       appVersion = formatAppVersion(version, buildNumber);

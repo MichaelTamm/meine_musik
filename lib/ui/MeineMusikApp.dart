@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_riverpod/misc.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:meine_musik/ui/player_widget/PlayerWidget.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
@@ -24,9 +23,8 @@ import 'tabs/OrdnerTab.dart';
 import 'tabs/PlaylistsTab.dart';
 
 class MeineMusikApp extends HookWidget {
-  const MeineMusikApp({this.init, this.riverpodOverrides = const []});
+  const MeineMusikApp({this.init});
 
-  final List<Override> riverpodOverrides;
   final Future<void> Function()? init;
 
   @override
@@ -35,9 +33,8 @@ class MeineMusikApp extends HookWidget {
       unawaited(init?.call());
       return null;
     }, []);
-    return ProviderScope(
-      overrides: riverpodOverrides,
-      observers: [riverpodObserver],
+    return UncontrolledProviderScope(
+      container: riverpodContainer,
       child: MaterialApp(
         title: 'Meine Musik',
         theme: themeData,
@@ -57,8 +54,6 @@ class _MeineMusikScaffoldWrapper extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final canAccessAudioFiles = ref.watch(canAccessAudioFilesProvider);
     useOnMount(() {
-      riverpodContainer = ProviderScope.containerOf(context);
-      audioHandler.init(); // ... must be called *after* riverpodContainer was initialized
       SystemChrome.setSystemUIOverlayStyle(
         SystemUiOverlayStyle(
           // Set the status bar color to match the AppBar background color

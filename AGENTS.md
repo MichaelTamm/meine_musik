@@ -46,11 +46,12 @@ for the Pigeon-generated `AudioFile`.
 
 `applicationDocumentsDirectory`, `applicationCacheDirectory`, `audioService`, `coverArtArchive`, `db`, `logic`, `musicBrainz`, `riverpodContainer`, `theAudioDB`
 
-- `riverpodContainer` is a single long-lived instance in production (set once from the sole root `ProviderScope` in `lib/ui/MeineMusikApp.dart` inside `_MeineMusikScaffoldWrapper`'s `useOnMount`, before `audioHandler.init()`), so helpers do not need to guard against it being replaced at runtime. In tests, `test/flutter_test_config.dart` assigns a fresh `ProviderContainer.test()` per test (overwritten when `MeineMusikApp` mounts).
+- `riverpodContainer` is a single long-lived instance in production (created in `lib/main.dart` before `AudioService.init()` and `audioHandler.init()`, and passed to `UncontrolledProviderScope` in `lib/ui/MeineMusikApp.dart`), so helpers do not need to guard against it being replaced at runtime. In tests, `test/flutter_test_config.dart` assigns a fresh `ProviderContainer.test()` per test (replaced by `tester.startApp()` when overrides are needed).
 
 ### Comment style
 
-Use comments sparingly — only to explain *why* something is done, never *what* or *how* (the code expresses that itself).
+- Use comments sparingly — only to explain *why* something is done, never *what* or *how* (the code expresses that itself).
+- Comments for code in the next line(s) end with " ..."
 
 ### Key conventions
 

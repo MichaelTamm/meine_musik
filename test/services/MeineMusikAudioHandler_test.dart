@@ -1,8 +1,10 @@
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meine_musik/env.dart';
 import 'package:meine_musik/model/PlayingPausedOrCompleted.dart';
 import 'package:meine_musik/riverpod/player_state.dart';
+import 'package:meine_musik/riverpod/playlists.dart';
 import 'package:meine_musik/services/MeineMusikAudioHandler.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -193,5 +195,17 @@ void main() {
 
     expect(riverpodContainer.read(currentSongProvider).id, 0);
     expect(riverpodContainer.read(isPlayingPausedOrCompletedProvider), PlayingPausedOrCompleted.completed);
+  });
+
+  test('$MeineMusikAudioHandler.getChildren() returns error media item when loading throws', () async {
+    riverpodContainer = ProviderContainer.test(
+      retry: (_, _) => null,
+      overrides: [playlistsProvider.overrideWith((_) => Future.error(Exception('boom')))],
+    );
+    final children = await sut.getChildren('Playlists');
+    expect(children, hasLength(1));
+    expect(children[0].id, 'error');
+    expect(children[0].title, 'Fehler: Exception: boom');
+    expect(children[0].playable, isFalse);
   });
 }
