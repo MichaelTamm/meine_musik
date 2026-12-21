@@ -1,4 +1,4 @@
-.PHONY: init flutter_pub_get generate_code clean format lint test build
+.PHONY: init flutter_pub_get generate_code clean format lint test
 
 RIVERPOD_GENERATOR_INPUT := $(filter-out %.g.dart,$(wildcard lib/riverpod/*.dart))
 RIVERPOD_GENERATOR_OUTPUT := $(patsubst %.dart,%.g.dart,$(RIVERPOD_GENERATOR_INPUT))
@@ -32,8 +32,6 @@ test: init
 	cd android && ./gradlew :app:testDebugUnitTest :meine_musik_native:testDebugUnitTest
 	flutter test
 
-build: init build/app/outputs/bundle/release/app-release.aab
-
 lib/services/MeineMusikPigeonApi.dart packages/meine_musik_native/android/src/main/java/de/michaeltamm/meine_musik_native/MeineMusikPigeonApi.java &: pigeons/MeineMusikPigeonApi.dart
 	dart run pigeon \
 	         --input pigeons/MeineMusikPigeonApi.dart \
@@ -47,7 +45,3 @@ lib/drift/database.drift.dart $(RIVERPOD_GENERATOR_OUTPUT) &: build.yaml lib/dri
 	dart run build_runner build
 	dart format lib/drift/database.drift.dart
 	dart format lib/riverpod/*.g.dart
-
-build/app/outputs/bundle/release/app-release.aab: .git/refs/heads/trunk
-	$(eval GIT_COMMIT_COUNT := $(shell git rev-list --count HEAD))
-	flutter build appbundle --release --no-pub --build-name=2.0.$(GIT_COMMIT_COUNT) --build-number=$(GIT_COMMIT_COUNT) --no-obfuscate
