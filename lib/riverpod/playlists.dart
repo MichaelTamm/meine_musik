@@ -65,63 +65,54 @@ Future<Favoriten> favoriten(Ref ref) async {
 }
 
 @Riverpod(keepAlive: true)
-Future<List<int>> manuallyCreatedPlaylistIds(Ref ref) async {
-  final playlistsRecords = await ref.watch(playlistsDatabaseRecordsProvider.future);
-  final ids = playlistsRecords.map((it) => it.id).toList();
-  return ids;
-}
-
-@Riverpod(keepAlive: true)
 Future<ManuallyCreatedPlaylist?> manuallyCreatedPlaylist(Ref ref, int playlistId) async {
-  final (localAudioFilesById, playlistRecord, playlistItemsRecords) = await Futures.tuple3(
-    ref.watch(localAudioFilesByIdProvider.future),
-    ref.watch(playlistsDatabaseRecordsProvider.selectAsync((it) => it.firstWhereOrNull((it) => it.id == playlistId))),
-    ref.watch(playlistItemsDatabaseRecordsProvider(playlistId).future),
-  );
-  if (playlistRecord == null) {
-    return null;
-  }
-  final songs = <Song>[];
-  for (final playlistItem in playlistItemsRecords) {
-    final song = localAudioFilesById[playlistItem.songId];
-    if (song != null) {
-      songs.add(song);
-    }
-  }
-  final playlist = ManuallyCreatedPlaylist(
-    playlistId,
-    playlistRecord.name,
-    songs,
-    setName: (String name) async {
-      await (db.playlists.update()..where((t) => t.id.equals(playlistId))).write(PlaylistsCompanion(name: Value(name)));
-      ref.invalidate(playlistsDatabaseRecordsProvider);
-    },
-    addSong: (Song song) async {
-      await db.playlistItems.insertOne(PlaylistItemsCompanion(playlistId: Value(playlistId), songId: Value(song.id)));
-      ref.invalidate(playlistItemsDatabaseRecordsProvider);
-    },
-    removeSong: (Song song) async {
-      await db.playlistItems.deleteOne(PlaylistItemsCompanion(playlistId: Value(playlistId), songId: Value(song.id)));
-      ref.invalidate(playlistItemsDatabaseRecordsProvider);
-    },
-    delete: () async {
-      await db.playlists.deleteWhere((t) => t.id.equals(playlistId));
-      ref.invalidate(playlistsDatabaseRecordsProvider);
-      ref.invalidate(playlistItemsDatabaseRecordsProvider);
-      if (ref.read(currentBookmarkTargetIdProvider) == playlistId) {
-        ref.read(currentBookmarkTargetIdProvider.notifier).reset();
-      }
-    },
-  );
-  return playlist;
+  final playlists = await ref.watch(manuallyCreatedPlaylistsProvider.future);
+  return playlists.firstWhereOrNull((it) => it.id == playlistId);
 }
 
 @Riverpod(keepAlive: true)
 Future<List<ManuallyCreatedPlaylist>> manuallyCreatedPlaylists(Ref ref) async {
-  final playlistIds = ref.watch(manuallyCreatedPlaylistIdsProvider).value ?? [];
-  final futures = playlistIds.map((playlistId) => ref.watch(manuallyCreatedPlaylistProvider(playlistId).future));
-  final playlists = await Future.wait(futures);
-  return playlists.nonNulls.toList();
+  final (localAudioFilesById, playlistRecords, playlistItemsRecords) = await Futures.tuple3(
+    ref.watch(localAudioFilesByIdProvider.future),
+    ref.watch(playlistsDatabaseRecordsProvider.future),
+    ref.watch(playlistItemsDatabaseRecordsProvider.future),
+  );
+  final itemsByPlaylistId = playlistItemsRecords.groupBy((it) => it.playlistId);
+  return playlistRecords.map((playlistRecord) {
+    final playlistId = playlistRecord.id;
+    final songs = <Song>[];
+    for (final playlistItem in itemsByPlaylistId[playlistId] ?? const <PlaylistItem>[]) {
+      final song = localAudioFilesById[playlistItem.songId];
+      if (song != null) {
+        songs.add(song);
+      }
+    }
+    return ManuallyCreatedPlaylist(
+      playlistId,
+      playlistRecord.name,
+      songs,
+      setName: (String name) async {
+        await (db.playlists.update()..where((t) => t.id.equals(playlistId))).write(PlaylistsCompanion(name: Value(name)));
+        ref.invalidate(playlistsDatabaseRecordsProvider);
+      },
+      addSong: (Song song) async {
+        await db.playlistItems.insertOne(PlaylistItemsCompanion(playlistId: Value(playlistId), songId: Value(song.id)));
+        ref.invalidate(playlistItemsDatabaseRecordsProvider);
+      },
+      removeSong: (Song song) async {
+        await db.playlistItems.deleteOne(PlaylistItemsCompanion(playlistId: Value(playlistId), songId: Value(song.id)));
+        ref.invalidate(playlistItemsDatabaseRecordsProvider);
+      },
+      delete: () async {
+        await db.playlists.deleteWhere((t) => t.id.equals(playlistId));
+        ref.invalidate(playlistsDatabaseRecordsProvider);
+        ref.invalidate(playlistItemsDatabaseRecordsProvider);
+        if (ref.read(currentBookmarkTargetIdProvider) == playlistId) {
+          ref.read(currentBookmarkTargetIdProvider.notifier).reset();
+        }
+      },
+    );
+  }).toList();
 }
 
 @Riverpod(keepAlive: true)
@@ -197,8 +188,10 @@ Future<Playlist> currentBookmarkTarget(Ref ref) async {
   final currentBookmarkTargetId = ref.watch(currentBookmarkTargetIdProvider);
   if (currentBookmarkTargetId == null) {
     return ref.watch(favoritenProvider.future);
-  } else {
-    final playlist = await ref.watch(manuallyCreatedPlaylistProvider(currentBookmarkTargetId).future);
-    return playlist ?? await ref.watch(favoritenProvider.future);
   }
+  final (playlist, favoriten) = await Futures.tuple2(
+    ref.watch(manuallyCreatedPlaylistProvider(currentBookmarkTargetId).future),
+    ref.watch(favoritenProvider.future),
+  );
+  return playlist ?? favoriten;
 }

@@ -11,8 +11,8 @@ Stream<List<Playlist>> playlistsDatabaseRecords(Ref _) {
 }
 
 @Riverpod(keepAlive: true)
-Stream<List<PlaylistItem>> playlistItemsDatabaseRecords(Ref _, int playlistId) {
-  return (db.playlistItems.select()..where((t) => t.playlistId.equals(playlistId))).watch();
+Stream<List<PlaylistItem>> playlistItemsDatabaseRecords(Ref _) {
+  return db.playlistItems.select().watch();
 }
 
 @Riverpod(keepAlive: true)

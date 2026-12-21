@@ -102,37 +102,6 @@ final class FavoritenProvider extends $FunctionalProvider<AsyncValue<Favoriten>,
 
 String _$favoritenHash() => r'070df12961913aa3484b40820b0917ef7a5813b9';
 
-@ProviderFor(manuallyCreatedPlaylistIds)
-final manuallyCreatedPlaylistIdsProvider = ManuallyCreatedPlaylistIdsProvider._();
-
-final class ManuallyCreatedPlaylistIdsProvider extends $FunctionalProvider<AsyncValue<List<int>>, List<int>, FutureOr<List<int>>>
-    with $FutureModifier<List<int>>, $FutureProvider<List<int>> {
-  ManuallyCreatedPlaylistIdsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'manuallyCreatedPlaylistIdsProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$manuallyCreatedPlaylistIdsHash();
-
-  @$internal
-  @override
-  $FutureProviderElement<List<int>> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<int>> create(Ref ref) {
-    return manuallyCreatedPlaylistIds(ref);
-  }
-}
-
-String _$manuallyCreatedPlaylistIdsHash() => r'bde284e8f449a6bea41974c20b9f1abd26369c17';
-
 @ProviderFor(manuallyCreatedPlaylist)
 final manuallyCreatedPlaylistProvider = ManuallyCreatedPlaylistFamily._();
 
@@ -179,7 +148,7 @@ final class ManuallyCreatedPlaylistProvider
   }
 }
 
-String _$manuallyCreatedPlaylistHash() => r'73f28734933fd8ff8185210e7757379977d7140b';
+String _$manuallyCreatedPlaylistHash() => r'b8d10abf71cd6dda8e36084054b03a8f434c57d7';
 
 final class ManuallyCreatedPlaylistFamily extends $Family with $FunctionalFamilyOverride<FutureOr<ManuallyCreatedPlaylist?>, int> {
   ManuallyCreatedPlaylistFamily._()
@@ -232,7 +201,7 @@ final class ManuallyCreatedPlaylistsProvider
   }
 }
 
-String _$manuallyCreatedPlaylistsHash() => r'51d9bece8e2c22f525af444a03fbe2aef1eebe16';
+String _$manuallyCreatedPlaylistsHash() => r'4f6e99c124819e9a143d8b2a16c11fc45cd322fb';
 
 @ProviderFor(isSongPredicate)
 final isSongPredicateProvider = IsSongPredicateProvider._();
@@ -349,4 +318,4 @@ final class CurrentBookmarkTargetProvider extends $FunctionalProvider<AsyncValue
   }
 }
 
-String _$currentBookmarkTargetHash() => r'd5dba8df7492db9743f733592ab76b05673d9788';
+String _$currentBookmarkTargetHash() => r'15630a1afeacef518cb6a239478f041dba09eb4c';

@@ -41,13 +41,15 @@ final class PlaylistsDatabaseRecordsProvider extends $FunctionalProvider<AsyncVa
 String _$playlistsDatabaseRecordsHash() => r'0558d8fc3403e08311f59f44a086e2f6c494bc55';
 
 @ProviderFor(playlistItemsDatabaseRecords)
-final playlistItemsDatabaseRecordsProvider = PlaylistItemsDatabaseRecordsFamily._();
+final playlistItemsDatabaseRecordsProvider = PlaylistItemsDatabaseRecordsProvider._();
 
 final class PlaylistItemsDatabaseRecordsProvider
     extends $FunctionalProvider<AsyncValue<List<PlaylistItem>>, List<PlaylistItem>, Stream<List<PlaylistItem>>>
     with $FutureModifier<List<PlaylistItem>>, $StreamProvider<List<PlaylistItem>> {
-  PlaylistItemsDatabaseRecordsProvider._({required PlaylistItemsDatabaseRecordsFamily super.from, required int super.argument})
+  PlaylistItemsDatabaseRecordsProvider._()
     : super(
+        from: null,
+        argument: null,
         retry: null,
         name: r'playlistItemsDatabaseRecordsProvider',
         isAutoDispose: false,
@@ -58,51 +60,17 @@ final class PlaylistItemsDatabaseRecordsProvider
   @override
   String debugGetCreateSourceHash() => _$playlistItemsDatabaseRecordsHash();
 
-  @override
-  String toString() {
-    return r'playlistItemsDatabaseRecordsProvider'
-        ''
-        '($argument)';
-  }
-
   @$internal
   @override
   $StreamProviderElement<List<PlaylistItem>> $createElement($ProviderPointer pointer) => $StreamProviderElement(pointer);
 
   @override
   Stream<List<PlaylistItem>> create(Ref ref) {
-    final argument = this.argument as int;
-    return playlistItemsDatabaseRecords(ref, argument);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is PlaylistItemsDatabaseRecordsProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
+    return playlistItemsDatabaseRecords(ref);
   }
 }
 
-String _$playlistItemsDatabaseRecordsHash() => r'4d6a688566ab4ed777f1bc0319554984ffa33645';
-
-final class PlaylistItemsDatabaseRecordsFamily extends $Family with $FunctionalFamilyOverride<Stream<List<PlaylistItem>>, int> {
-  PlaylistItemsDatabaseRecordsFamily._()
-    : super(
-        retry: null,
-        name: r'playlistItemsDatabaseRecordsProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: false,
-      );
-
-  PlaylistItemsDatabaseRecordsProvider call(int playlistId) => PlaylistItemsDatabaseRecordsProvider._(argument: playlistId, from: this);
-
-  @override
-  String toString() => r'playlistItemsDatabaseRecordsProvider';
-}
+String _$playlistItemsDatabaseRecordsHash() => r'c18c1a641cf2fc96367d9d1b3670b7bdf12b4db4';
 
 @ProviderFor(favoritesDatabaseRecords)
 final favoritesDatabaseRecordsProvider = FavoritesDatabaseRecordsProvider._();

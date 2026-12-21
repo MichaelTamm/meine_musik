@@ -208,4 +208,12 @@ void main() {
     expect(children[0].title, 'Fehler: Exception: boom');
     expect(children[0].playable, isFalse);
   });
+
+  testWidgets("$MeineMusikAudioHandler.getChildren('Playlists') completes without mounted UI", (tester) async {
+    await db.createPlaylist('foo');
+    final future = sut.getChildren('Playlists');
+    await tester.pumpAndSettle();
+    final children = await future.timeout(const Duration(seconds: 2));
+    expect(children.map((it) => it.title), ['Alle Lieder', 'Favoriten', 'foo']);
+  });
 }

@@ -115,7 +115,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
 
     // 2. Ebene: Playlists ...
     if (parentMediaId == 'Playlists') {
-      final playlists = await riverpodContainer.read(playlistsProvider.future);
+      final playlists = await _readPlaylists();
       return playlists.map((it) => it.toMediaItem()).toList();
     }
     // 2. Ebene: Alben ...
@@ -131,7 +131,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
     // 3. Ebene: Lieder einer Playlist ...
     if (parentMediaId.startsWith('Playlist: ')) {
       final playlistName = parentMediaId.substring('Playlist: '.length);
-      final playlists = await riverpodContainer.read(playlistsProvider.future);
+      final playlists = await _readPlaylists();
       final playlist = playlists.firstWhereOrNull((it) => it.name == playlistName);
       if (playlist != null) {
         return Future.wait(playlist.map((song) => song.toMediaItem()));
@@ -162,7 +162,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
     debugPrint('$MeineMusikAudioHandler.playFromMediaId(${toDartString(mediaId)}) called');
     if (mediaId.startsWith('Playlist: ')) {
       final playlistName = mediaId.substring('Playlist: '.length);
-      final playlists = await riverpodContainer.read(playlistsProvider.future);
+      final playlists = await _readPlaylists();
       final playlist = playlists.firstWhereOrNull((it) => it.name == playlistName);
       if (playlist == null) {
         throw Exception('Playlist ${toDartString(playlistName)} not found');
@@ -303,6 +303,17 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
   }
 
   AudioPlayerWrapper get _player => riverpodContainer.read(playerProvider);
+
+  Future<List<Playlist>> _readPlaylists() async {
+    // Keep playlistsProvider active while awaiting so Riverpod 3 doesn't pause
+    // the underlying Drift .watch() StreamProviders before their first event ...
+    final sub = riverpodContainer.listen(playlistsProvider, (_, _) {});
+    try {
+      return await riverpodContainer.read(playlistsProvider.future);
+    } finally {
+      sub.close();
+    }
+  }
 }
 
 extension on Playlist {
