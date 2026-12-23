@@ -1,0 +1,40 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-headers": "Accept-Encoding,Accept-Language,Authorization,Baggage,Cache-Control,Content-Length,Content-Range,DNT,Pragma,Range,Sentry-Trace,X-Requested-With",
+    "access-control-allow-credentials": "true",
+    "connection": "keep-alive",
+    "last-modified": "Sun, 09 Oct 2022 01:01:44 GMT",
+    "accept-ranges": "bytes",
+    "access-control-allow-origin": "*",
+    "date": "Wed, 23 Dec 2026 21:04:25 GMT",
+    "content-length": "820",
+    "etag": "\"63421d78-334\"",
+    "content-type": "application/json",
+    "server": "nginx"
+  },
+  "body": {
+    "images": [
+      {
+        "approved": true,
+        "back": false,
+        "comment": "",
+        "edit": 93231988,
+        "front": true,
+        "id": 33714264997,
+        "image": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997.jpg",
+        "thumbnails": {
+          "1200": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997-1200.jpg",
+          "250": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997-250.jpg",
+          "500": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997-500.jpg",
+          "large": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997-500.jpg",
+          "small": "http://coverartarchive.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65/33714264997-250.jpg"
+        },
+        "types": [
+          "Front"
+        ]
+      }
+    ],
+    "release": "https://musicbrainz.org/release/6ebc997f-9bdd-473e-897c-0bbee5b8cc65"
+  }
+}

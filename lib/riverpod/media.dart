@@ -161,7 +161,11 @@ Future<Uint8List?> albumCoverThumbnail(Ref ref, Album album) async {
     if (release != null) {
       final mbid = release.mbid;
       final thumbnailsDir = Directory('${applicationCacheDirectory.path}/album-thumbnails');
-      albumCover = await _loadOrFetchThumbnail(thumbnailsDir, mbid, fetch: () => coverArtArchive.getAlbumCoverThumbnail(mbid));
+      albumCover = await _loadOrFetchThumbnail(
+        thumbnailsDir,
+        mbid,
+        fetch: () => coverArtArchive.getAlbumCoverThumbnail(mbid, releaseGroupMbid: release.releaseGroupMbid),
+      );
     }
   }
   return albumCover;

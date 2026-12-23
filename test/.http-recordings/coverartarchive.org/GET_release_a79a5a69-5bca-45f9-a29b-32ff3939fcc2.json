@@ -1,0 +1,13 @@
+{
+  "statusCode": 404,
+  "headers": {
+    "connection": "keep-alive",
+    "keep-alive": "timeout=15",
+    "date": "Wed, 23 Dec 2026 21:04:24 GMT",
+    "access-control-allow-origin": "*",
+    "content-length": "154",
+    "content-type": "text/html; charset=utf-8",
+    "x-mb-gateway": "rudi"
+  },
+  "body": "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ZW4+Cjx0aXRsZT40MDQgTm90IEZvdW5kPC90aXRsZT4KPGgxPk5vdCBGb3VuZDwvaDE+CjxwPk5vIGNvdmVyIGFydCBmb3VuZCBmb3IgcmVsZWFzZSBhNzlhNWE2OS01YmNhLTQ1ZjktYTI5Yi0zMmZmMzkzOWZjYzI8L3A+Cg=="
+}
