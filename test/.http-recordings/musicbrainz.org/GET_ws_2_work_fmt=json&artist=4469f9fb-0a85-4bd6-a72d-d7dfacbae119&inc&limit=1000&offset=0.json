@@ -1,0 +1,24 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "x-ratelimit-limit": "1900",
+    "date": "Wed, 23 Dec 2026 21:17:37 GMT",
+    "x-ratelimit-reset": "1798060659",
+    "access-control-allow-origin": "*",
+    "x-ratelimit-remaining": "629",
+    "content-type": "application/json; charset=utf-8",
+    "x-mb-gateway": "rudi",
+    "server": "Plack::Handler::Starlet",
+    "keep-alive": "timeout=15",
+    "content-length": "43",
+    "etag": "\"777fa6b26816905b74cab605d81147ca\"",
+    "x-runtime": "0.036514",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "works": [],
+    "work-offset": 0,
+    "work-count": 0
+  }
+}

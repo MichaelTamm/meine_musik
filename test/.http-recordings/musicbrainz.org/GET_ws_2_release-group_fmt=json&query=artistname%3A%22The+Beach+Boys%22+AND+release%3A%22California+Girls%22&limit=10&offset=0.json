@@ -1,0 +1,479 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "last-modified": "Wed, 23 Dec 2026 21:12:15 GMT",
+    "access-control-allow-origin": "*",
+    "x-ratelimit-limit": "400",
+    "date": "Wed, 23 Dec 2026 21:17:53 GMT",
+    "x-ratelimit-reset": "1798060674",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "338",
+    "content-type": "application/json",
+    "x-xss-protection": "1; mode=block",
+    "x-mb-gateway": "rudi",
+    "keep-alive": "timeout=15",
+    "content-length": "1483",
+    "etag": "\"ZDkyYjZlMDAwMDAwMDAwMFNvbHI=--gzip\"",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';",
+    "x-cache-status": "STALE"
+  },
+  "body": {
+    "created": "2026-12-23T21:12:19.778Z",
+    "count": 3,
+    "offset": 0,
+    "release-groups": [
+      {
+        "id": "124b9d27-e544-32e7-bec7-90c35254dc69",
+        "type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "score": 100,
+        "primary-type-id": "d6038452-8ee0-3f68-affc-2de9a1ede0b9",
+        "artist-credit-id": "51bb09f9-ab33-3db0-9909-4ab290a21b8c",
+        "count": 2,
+        "title": "California Girls",
+        "first-release-date": "1965-07-12",
+        "primary-type": "Single",
+        "artist-credit": [
+          {
+            "name": "The Beach Boys",
+            "artist": {
+              "id": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+              "name": "The Beach Boys",
+              "sort-name": "Beach Boys, The",
+              "disambiguation": "American rock band",
+              "aliases": [
+                {
+                  "sort-name": "ビーチ・ボーイズ",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "ビーチ・ボーイズ",
+                  "locale": "ja",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys, The",
+                  "name": "Beach Boys, The",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys",
+                  "name": "Beach Boys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "beachboys",
+                  "name": "beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "The Beachboys",
+                  "name": "The Beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                }
+              ]
+            }
+          }
+        ],
+        "releases": [
+          {
+            "id": "d487190c-12a8-4c3f-ae9d-4e661737953e",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "California Girls",
+            "status": "Official"
+          },
+          {
+            "id": "4709b96f-d5d5-4d1c-9e43-d1267df626cb",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "California Girls",
+            "status": "Official"
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "rock"
+          },
+          {
+            "count": 1,
+            "name": "pop"
+          }
+        ]
+      },
+      {
+        "id": "31350e53-f7fb-330e-8758-a4d74be6aaca",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+        "score": 100,
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "artist-credit-id": "51bb09f9-ab33-3db0-9909-4ab290a21b8c",
+        "count": 2,
+        "title": "California Girls",
+        "first-release-date": "1997",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "artist-credit": [
+          {
+            "name": "The Beach Boys",
+            "artist": {
+              "id": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+              "name": "The Beach Boys",
+              "sort-name": "Beach Boys, The",
+              "disambiguation": "American rock band",
+              "aliases": [
+                {
+                  "sort-name": "ビーチ・ボーイズ",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "ビーチ・ボーイズ",
+                  "locale": "ja",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys, The",
+                  "name": "Beach Boys, The",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys",
+                  "name": "Beach Boys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "beachboys",
+                  "name": "beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "The Beachboys",
+                  "name": "The Beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                }
+              ]
+            }
+          }
+        ],
+        "releases": [
+          {
+            "id": "7967b364-499c-43ac-8f6f-e21d18eacc09",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "California Girls",
+            "status": "Official"
+          },
+          {
+            "id": "73793cc8-9b19-445f-8c6b-1e52fbe6913f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "California Girls",
+            "status": "Official"
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "rock"
+          },
+          {
+            "count": 1,
+            "name": "pop"
+          },
+          {
+            "count": 1,
+            "name": "surf"
+          }
+        ]
+      },
+      {
+        "id": "51d1dbfa-b621-3eed-a611-2591718eba6a",
+        "type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "score": 66,
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "artist-credit-id": "51bb09f9-ab33-3db0-9909-4ab290a21b8c",
+        "count": 14,
+        "title": "Summer Days (and Summer Nights!!)",
+        "first-release-date": "1965-07-05",
+        "primary-type": "Album",
+        "artist-credit": [
+          {
+            "name": "The Beach Boys",
+            "artist": {
+              "id": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+              "name": "The Beach Boys",
+              "sort-name": "Beach Boys, The",
+              "disambiguation": "American rock band",
+              "aliases": [
+                {
+                  "sort-name": "ビーチ・ボーイズ",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "ビーチ・ボーイズ",
+                  "locale": "ja",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys, The",
+                  "name": "Beach Boys, The",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Beach Boys",
+                  "name": "Beach Boys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "beachboys",
+                  "name": "beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "The Beachboys",
+                  "name": "The Beachboys",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                }
+              ]
+            }
+          }
+        ],
+        "releases": [
+          {
+            "id": "e48499f7-addc-4515-ad4b-25bc13991ebb",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "9cdfe608-807f-45f0-8633-ed084afe3199",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights) (Remastered)",
+            "status": "Official"
+          },
+          {
+            "id": "01831171-f973-4641-86f3-aba6421215cf",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "a2309ae8-a381-47f0-ac23-674a47cab08f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "e56c5ab7-5432-408c-9245-f48fb77b3b71",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "52e3177e-3bba-44c8-825f-b735e4c7fe14",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days",
+            "status": "Official"
+          },
+          {
+            "id": "7dbe36d8-f43f-48c1-926e-a799fc9e2c5f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "19c9fd5e-5962-4516-adae-7a56bec45ead",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "California Girls",
+            "status": "Official"
+          },
+          {
+            "id": "c418a575-109e-445c-a480-3e354a9efcbf",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "ea15f628-8ab7-4075-957c-c7223abd6f5f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "9b44292f-2242-4fb8-ae44-00851576b70f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "53280407-04c0-4b7e-90f4-6ff2fcf543ba",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "d8a95e5d-9840-4db2-b1cf-bb968fa0844c",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          },
+          {
+            "id": "562dfa8c-534e-4bb3-badd-c26a7687faca",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Summer Days (and Summer Nights!!)",
+            "status": "Official"
+          }
+        ],
+        "tags": [
+          {
+            "count": 2,
+            "name": "rock"
+          },
+          {
+            "count": 0,
+            "name": "classical"
+          },
+          {
+            "count": 2,
+            "name": "pop"
+          },
+          {
+            "count": 1,
+            "name": "ambient"
+          },
+          {
+            "count": 0,
+            "name": "jazz"
+          },
+          {
+            "count": 1,
+            "name": "blues"
+          },
+          {
+            "count": 3,
+            "name": "baroque pop"
+          },
+          {
+            "count": 0,
+            "name": "psychedelic pop"
+          },
+          {
+            "count": 3,
+            "name": "pop rock"
+          },
+          {
+            "count": 0,
+            "name": "rock and roll"
+          },
+          {
+            "count": 1,
+            "name": "rhythm and blues"
+          },
+          {
+            "count": 2,
+            "name": "surf rock"
+          },
+          {
+            "count": 2,
+            "name": "surf"
+          },
+          {
+            "count": 4,
+            "name": "sunshine pop"
+          },
+          {
+            "count": 1,
+            "name": "am pop"
+          },
+          {
+            "count": 1,
+            "name": "surf music"
+          },
+          {
+            "count": 1,
+            "name": "rock & roll"
+          },
+          {
+            "count": 1,
+            "name": "pop/rock"
+          },
+          {
+            "count": 0,
+            "name": "contemporary pop/rock"
+          },
+          {
+            "count": 1,
+            "name": "rock/pop"
+          },
+          {
+            "count": 0,
+            "name": "today"
+          },
+          {
+            "count": 1,
+            "name": "folk/country"
+          },
+          {
+            "count": 1,
+            "name": "vocal surf"
+          }
+        ]
+      }
+    ]
+  }
+}

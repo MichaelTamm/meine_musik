@@ -1,0 +1,456 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "last-modified": "Wed, 23 Dec 2026 20:54:01 GMT",
+    "access-control-allow-origin": "*",
+    "x-ratelimit-limit": "400",
+    "date": "Wed, 23 Dec 2026 20:54:44 GMT",
+    "x-ratelimit-reset": "1798059285",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "358",
+    "content-type": "application/json",
+    "x-xss-protection": "1; mode=block",
+    "x-mb-gateway": "rudi",
+    "keep-alive": "timeout=15",
+    "content-length": "1814",
+    "etag": "\"ZTcxOTRlMDAwMDAwMDAwMFNvbHI=--gzip\"",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "created": "2026-12-23T20:54:44.894Z",
+    "count": 1,
+    "offset": 0,
+    "release-groups": [
+      {
+        "id": "8a0b8a6c-d6ff-33d3-83ad-106e39901282",
+        "type-id": "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1",
+        "score": 100,
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "artist-credit-id": "089b4bc6-fb36-3d6c-986a-ea2af8f6d706",
+        "count": 20,
+        "title": "Number Ones",
+        "first-release-date": "2003-11-17",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "artist-credit": [
+          {
+            "name": "Michael Jackson",
+            "artist": {
+              "id": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+              "name": "Michael Jackson",
+              "sort-name": "Jackson, Michael",
+              "disambiguation": "“King of Pop”",
+              "aliases": [
+                {
+                  "sort-name": "Džekson, Majkl",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "Majkl Džekson",
+                  "locale": "sr_Latn",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Џексон, Мајкл",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "Мајкл Џексон",
+                  "locale": "sr_Cyrl",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Jackson, Michael Joe",
+                  "name": "Michael Joe Jackson",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "JACKSON MICHAEL JOE",
+                  "name": "JACKSON MICHAEL JOE",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Jackson, Michael Joseph",
+                  "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+                  "name": "Michael Joseph Jackson",
+                  "locale": null,
+                  "type": "Legal name",
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Michaël Jackson",
+                  "name": "Michaël Jackson",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Michel Jackson",
+                  "name": "Michel Jackson",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Mozart, W.A.",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "W.A. Mozart",
+                  "locale": null,
+                  "type": "Artist name",
+                  "primary": null,
+                  "begin-date": "1997",
+                  "end-date": "1997"
+                },
+                {
+                  "sort-name": "MJ",
+                  "name": "MJ",
+                  "locale": null,
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "迈克尔·杰克逊",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "迈克尔·杰克逊",
+                  "locale": "yue_Hans_CN",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "迈克尔·杰克逊",
+                  "name": "迈克尔·杰克逊",
+                  "locale": "zh_Hans",
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Майкл Джексон",
+                  "name": "Майкл Джексон",
+                  "locale": "ru",
+                  "type": null,
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "マイケル・ジャクソン",
+                  "name": "マイケル・ジャクソン",
+                  "locale": "ja",
+                  "type": null,
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "마이클 잭슨",
+                  "name": "마이클 잭슨",
+                  "locale": "ko",
+                  "type": null,
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Micheal",
+                  "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+                  "name": "Micheal",
+                  "locale": null,
+                  "type": "Search hint",
+                  "primary": null,
+                  "begin-date": null,
+                  "end-date": null
+                },
+                {
+                  "sort-name": "Jackson, Michael",
+                  "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+                  "name": "Michael Jackson",
+                  "locale": "en",
+                  "type": "Artist name",
+                  "primary": true,
+                  "begin-date": null,
+                  "end-date": null
+                }
+              ]
+            }
+          }
+        ],
+        "releases": [
+          {
+            "id": "7837ad18-2968-4766-9938-4107c1f09659",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "693f1940-7107-46a4-acf2-1d487cf46e51",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "340bd9c2-14e5-4dec-b002-6599e953b7c3",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "8f1870b6-e3b8-4d5b-82bb-fa123b51d454",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "3923592d-4d43-4484-afea-dd1041d5f74c",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "bcfb182b-1c9d-4773-b75c-9111aed7d2df",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "5331bed2-c091-4e4a-9f1f-e6633d50bfc6",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "82ffaf05-e6ee-4473-85f5-2f7582b0ced9",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "81280ab0-7221-4f7a-b98b-43fc2238ed9f",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "c9fe8519-dfd8-4489-a2fc-616934f42597",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "6bd0c6f9-c8cf-411d-b9cb-2b7131e92c06",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "ea5f705a-800e-4e4a-9b60-816bf64a5c56",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "796ae116-1b82-4ca5-903b-dbab348856b6",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "487d1bc5-902c-4539-8c2d-559cf9d26d74",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "f9657c51-36d9-41db-a24d-acf0ac2079b8",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "34cd85e2-38c6-435e-b243-76aa203b0aef",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "c7490fa2-f520-3c9c-a33a-24914a280e95",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "724049b1-c305-4968-9faf-3aae776183b1",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "b04bf7d7-470c-30db-bb92-d62cb2fce285",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          },
+          {
+            "id": "82e080d2-fd29-41ac-8163-6f15b6a301b0",
+            "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+            "title": "Number Ones",
+            "status": "Official"
+          }
+        ],
+        "tags": [
+          {
+            "count": 3,
+            "name": "rock"
+          },
+          {
+            "count": 1,
+            "name": "trance"
+          },
+          {
+            "count": 3,
+            "name": "electronic"
+          },
+          {
+            "count": 12,
+            "name": "pop"
+          },
+          {
+            "count": 1,
+            "name": "80s"
+          },
+          {
+            "count": 1,
+            "name": "ambient"
+          },
+          {
+            "count": 1,
+            "name": "jazz"
+          },
+          {
+            "count": 1,
+            "name": "house"
+          },
+          {
+            "count": 1,
+            "name": "blues"
+          },
+          {
+            "count": 1,
+            "name": "hiphop"
+          },
+          {
+            "count": 2,
+            "name": "soul"
+          },
+          {
+            "count": 3,
+            "name": "synth-pop"
+          },
+          {
+            "count": 6,
+            "name": "disco"
+          },
+          {
+            "count": 2,
+            "name": "dance-pop"
+          },
+          {
+            "count": 3,
+            "name": "adult contemporary"
+          },
+          {
+            "count": 5,
+            "name": "pop rock"
+          },
+          {
+            "count": 0,
+            "name": "urban"
+          },
+          {
+            "count": 1,
+            "name": "rhythm and blues"
+          },
+          {
+            "count": 3,
+            "name": "new jack swing"
+          },
+          {
+            "count": 3,
+            "name": "general pop"
+          },
+          {
+            "count": 1,
+            "name": "funk soul"
+          },
+          {
+            "count": 3,
+            "name": "pop soul"
+          },
+          {
+            "count": 0,
+            "name": "r&b"
+          },
+          {
+            "count": 1,
+            "name": "club/dance"
+          },
+          {
+            "count": 1,
+            "name": "contemporary pop/rock"
+          },
+          {
+            "count": 1,
+            "name": "contemporary r&b"
+          },
+          {
+            "count": 2,
+            "name": "synth funk"
+          },
+          {
+            "count": 1,
+            "name": "soul / funk / r&b"
+          },
+          {
+            "count": 1,
+            "name": "offizielle charts"
+          },
+          {
+            "count": 1,
+            "name": "5+ wochen"
+          }
+        ]
+      }
+    ]
+  }
+}

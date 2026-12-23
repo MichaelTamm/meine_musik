@@ -1,0 +1,266 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "last-modified": "Wed, 23 Dec 2026 21:16:53 GMT",
+    "access-control-allow-origin": "*",
+    "x-ratelimit-limit": "400",
+    "date": "Wed, 23 Dec 2026 21:17:37 GMT",
+    "x-ratelimit-reset": "1798060658",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "306",
+    "content-type": "application/json",
+    "x-xss-protection": "1; mode=block",
+    "x-mb-gateway": "rudi",
+    "keep-alive": "timeout=15",
+    "content-length": "1082",
+    "etag": "\"NjZiZTVjMDAwMDAwMDAwMFNvbHI=--gzip\"",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "created": "2026-12-23T21:17:37.373Z",
+    "count": 141877,
+    "offset": 0,
+    "artists": [
+      {
+        "id": "ebfc1398-8d96-47e3-82c3-f782abcdb13d",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "score": 100,
+        "name": "The Beach Boys",
+        "sort-name": "Beach Boys, The",
+        "country": "US",
+        "area": {
+          "id": "489ce91b-6658-3307-9877-795b68554c98",
+          "type": "Country",
+          "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+          "name": "United States",
+          "sort-name": "United States",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "172d7632-c707-4319-9861-929564e77601",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Hawthorne",
+          "sort-name": "Hawthorne",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "disambiguation": "American rock band",
+        "isnis": [
+          "0000000121941107"
+        ],
+        "life-span": {
+          "begin": "1961",
+          "end": "2026-11-28",
+          "ended": true
+        },
+        "aliases": [
+          {
+            "sort-name": "ビーチ・ボーイズ",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "ビーチ・ボーイズ",
+            "locale": "ja",
+            "type": "Artist name",
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Beach Boys, The",
+            "name": "Beach Boys, The",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Beach Boys",
+            "name": "Beach Boys",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "beachboys",
+            "name": "beachboys",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "The Beachboys",
+            "name": "The Beachboys",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 2,
+            "name": "rock"
+          },
+          {
+            "count": 12,
+            "name": "pop"
+          },
+          {
+            "count": 3,
+            "name": "american"
+          },
+          {
+            "count": 0,
+            "name": "usa"
+          },
+          {
+            "count": 0,
+            "name": "psychedelic rock"
+          },
+          {
+            "count": 1,
+            "name": "psychedelic"
+          },
+          {
+            "count": -1,
+            "name": "américain"
+          },
+          {
+            "count": 6,
+            "name": "baroque pop"
+          },
+          {
+            "count": 2,
+            "name": "classic rock"
+          },
+          {
+            "count": 6,
+            "name": "psychedelic pop"
+          },
+          {
+            "count": 7,
+            "name": "pop rock"
+          },
+          {
+            "count": 0,
+            "name": "rock and roll"
+          },
+          {
+            "count": 19,
+            "name": "surf rock"
+          },
+          {
+            "count": 1,
+            "name": "surf"
+          },
+          {
+            "count": 9,
+            "name": "sunshine pop"
+          },
+          {
+            "count": 0,
+            "name": "classic pop and rock"
+          },
+          {
+            "count": 3,
+            "name": "progressive pop"
+          },
+          {
+            "count": -1,
+            "name": "b7005bb9-fcd9-4d06-8c39-c5ef11275ef1"
+          },
+          {
+            "count": 0,
+            "name": "pop/rock"
+          },
+          {
+            "count": 0,
+            "name": "today"
+          },
+          {
+            "count": 1,
+            "name": "bubblegum pop"
+          },
+          {
+            "count": 2,
+            "name": "vocal surf"
+          },
+          {
+            "count": 0,
+            "name": "knebworth"
+          }
+        ]
+      },
+      {
+        "id": "b4535b28-39ba-4b4e-ade6-9366d470cfc0",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "score": 79,
+        "name": "Kalua Beach Boys",
+        "sort-name": "Kalua Beach Boys",
+        "life-span": {
+          "ended": null
+        }
+      },
+      {
+        "id": "4469f9fb-0a85-4bd6-a72d-d7dfacbae119",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "score": 78,
+        "name": "The Beach Boys",
+        "sort-name": "Beach Boys, The",
+        "disambiguation": "Bathing Beauty / On The Beach At Sunset",
+        "life-span": {
+          "ended": null
+        }
+      },
+      {
+        "id": "ba201713-b286-4485-bca8-cb3fe8ad856a",
+        "type": "Group",
+        "type-id": "e431f5f6-b5d2-343d-8b36-72607fffb74b",
+        "score": 77,
+        "name": "Chapala Beach Boys",
+        "sort-name": "Chapala Beach Boys",
+        "life-span": {
+          "ended": null
+        },
+        "aliases": [
+          {
+            "sort-name": "The Unknowns",
+            "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+            "name": "The Unknowns",
+            "locale": null,
+            "type": "Search hint",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ]
+      },
+      {
+        "id": "8d003d7f-053a-40fb-8181-4abd65714445",
+        "score": 75,
+        "name": "Venice Beach Boys",
+        "sort-name": "Venice Beach Boys",
+        "life-span": {
+          "ended": null
+        }
+      }
+    ]
+  }
+}

@@ -200,9 +200,15 @@ class MusicBrainz {
       final data = await _apiClient.releaseGroups.search(query, limit: 10);
       final searchResult = data['release-groups'] as List<dynamic>;
       final normalizedAlbumName = album.name.normalize();
-      final matches = searchResult
+      var matches = searchResult
           .where((it) => (it['score'] as num) == 100 || (it['title'] as String).normalize() == normalizedAlbumName)
           .toList();
+      if (matches.length > 1) {
+        final albumMatches = matches.where((it) => it['primary-type'] == 'Album').toList();
+        if (albumMatches.isNotEmpty) {
+          matches = albumMatches;
+        }
+      }
       if (matches.isEmpty) {
         if (searchResult.isEmpty) {
           debugPrint('Did no find release-group using query ${toDartString(query)} in MusicBrainz database');
@@ -211,15 +217,18 @@ class MusicBrainz {
             'Did no find release-group ${toDartString(album.name)} by $kuenstler in MusicBrainz database -- best candidate: ${jsonEncode({'id': searchResult.first['id'], 'score': searchResult.first['score'], 'title': searchResult.first['title']})}',
           );
         }
-      } else if (matches.length == 1) {
-        final id = matches[0]['id'] as String;
-        debugPrint(
-          'Found release-group ${toDartString(album.name)} by $kuenstler in MusicBrainz database: https://musicbrainz.org/release-group/$id',
-        );
-        return selectRelease(id);
       } else {
-        debugPrint('Found ${matches.length} matches for album ${toDartString(album.name)} by $kuenstler -- TODO: disambiguate');
-        // TODO: ...
+        final id = matches[0]['id'] as String;
+        if (matches.length == 1) {
+          debugPrint(
+            'Found release-group ${toDartString(album.name)} by $kuenstler in MusicBrainz database: https://musicbrainz.org/release-group/$id',
+          );
+        } else {
+          debugPrint(
+            'Found ${matches.length} matches for album ${toDartString(album.name)} by $kuenstler -- using the first one: https://musicbrainz.org/release-group/$id',
+          );
+        }
+        return selectRelease(id);
       }
     } else {
       // Search by album title ...

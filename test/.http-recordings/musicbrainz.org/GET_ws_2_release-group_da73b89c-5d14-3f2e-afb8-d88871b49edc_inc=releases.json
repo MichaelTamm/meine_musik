@@ -1,0 +1,301 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "x-ratelimit-limit": "1900",
+    "transfer-encoding": "chunked",
+    "date": "Wed, 23 Dec 2026 20:54:24 GMT",
+    "x-ratelimit-reset": "1798059264",
+    "access-control-allow-origin": "*",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "596",
+    "content-type": "application/json; charset=utf-8",
+    "x-mb-gateway": "rudi",
+    "server": "Plack::Handler::Starlet",
+    "keep-alive": "timeout=15",
+    "etag": "W/\"e59e7f6834c1013337e6007c695e7c1e\"",
+    "x-runtime": "0.122273",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "id": "da73b89c-5d14-3f2e-afb8-d88871b49edc",
+    "releases": [
+      {
+        "country": "GB",
+        "release-events": [
+          {
+            "area": {
+              "name": "United Kingdom",
+              "disambiguation": "",
+              "type": null,
+              "sort-name": "United Kingdom",
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "type-id": null
+            },
+            "date": "1996-03-01"
+          }
+        ],
+        "barcode": null,
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "date": "1996-03-01",
+        "id": "3cabde57-66c4-4a11-9df2-26482d8c8764",
+        "quality": "normal",
+        "disambiguation": "",
+        "packaging": null,
+        "packaging-id": null,
+        "status": "Official",
+        "title": "Greatest Hits",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe"
+      },
+      {
+        "release-events": [
+          {
+            "area": {
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "disambiguation": "",
+              "name": "United Kingdom",
+              "sort-name": "United Kingdom",
+              "type": null
+            },
+            "date": "1996-03-21"
+          }
+        ],
+        "country": "GB",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "barcode": "743213555829",
+        "id": "a4f1aecf-7bda-4120-a552-9afd8502a9da",
+        "quality": "normal",
+        "date": "1996-03-21",
+        "title": "Greatest Hits",
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "disambiguation": "",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case"
+      },
+      {
+        "date": "1996-04-03",
+        "quality": "normal",
+        "id": "8de244ef-7067-4cbf-a344-cdd288fe8dbf",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case",
+        "disambiguation": "",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "status": "Official",
+        "title": "Greatest Hits",
+        "country": "JP",
+        "release-events": [
+          {
+            "area": {
+              "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+              "iso-3166-1-codes": [
+                "JP"
+              ],
+              "type-id": null,
+              "type": null,
+              "sort-name": "Japan",
+              "name": "Japan",
+              "disambiguation": ""
+            },
+            "date": "1996-04-03"
+          }
+        ],
+        "barcode": "4988017062432",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        }
+      },
+      {
+        "date": "1996",
+        "id": "27f2d5cf-6550-4cd9-890b-3b5c26b997bd",
+        "quality": "normal",
+        "disambiguation": "",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case",
+        "title": "Greatest Hits",
+        "status": "Official",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "country": "AU",
+        "release-events": [
+          {
+            "area": {
+              "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "AU"
+              ],
+              "disambiguation": "",
+              "name": "Australia",
+              "sort-name": "Australia",
+              "type": null
+            },
+            "date": "1996"
+          }
+        ],
+        "barcode": "743213555829",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        }
+      },
+      {
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "status": "Official",
+        "title": "Greatest Hits",
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "disambiguation": "",
+        "quality": "normal",
+        "id": "b1392c0b-13c4-410f-9e6e-7e7d11a1624b",
+        "date": "1996",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "barcode": "9787884751464",
+        "release-events": [
+          {
+            "date": "1996",
+            "area": {
+              "iso-3166-1-codes": [
+                "CN"
+              ],
+              "type-id": null,
+              "id": "7c81bb69-a99b-3487-b6d4-0f76d7a29ca0",
+              "type": null,
+              "sort-name": "China",
+              "name": "China",
+              "disambiguation": ""
+            }
+          }
+        ],
+        "country": "CN"
+      },
+      {
+        "date": "1996",
+        "id": "1251c53a-b11c-437b-bebb-ddcc94df2f37",
+        "quality": "normal",
+        "disambiguation": "",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case",
+        "status": "Official",
+        "title": "Greatest Hits",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "country": "XE",
+        "release-events": [
+          {
+            "area": {
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "disambiguation": "",
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null
+            },
+            "date": "1996"
+          }
+        ],
+        "barcode": "743213555829",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        }
+      },
+      {
+        "barcode": "743213732220",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "country": "XE",
+        "release-events": [
+          {
+            "area": {
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "disambiguation": "",
+              "name": "Europe",
+              "sort-name": "Europe",
+              "type": null
+            },
+            "date": "1996"
+          }
+        ],
+        "disambiguation": "",
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "status": "Official",
+        "title": "Greatest Hits",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "date": "1996",
+        "id": "5cc3da00-d262-4a0d-a74a-cb7019174671",
+        "quality": "normal"
+      },
+      {
+        "release-events": [
+          {
+            "date": "1997",
+            "area": {
+              "type": null,
+              "sort-name": "Russia",
+              "name": "Russia",
+              "disambiguation": "",
+              "id": "1f1fc3a4-9500-39b8-9f10-f0a465557eef",
+              "iso-3166-1-codes": [
+                "RU"
+              ],
+              "type-id": null
+            }
+          }
+        ],
+        "country": "RU",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "barcode": "",
+        "id": "cf907cef-6548-421e-ae61-63fd9b692c10",
+        "quality": "normal",
+        "date": "1997",
+        "title": "Greatest Hits",
+        "status": "Bootleg",
+        "status-id": "1156806e-d06a-38bd-83f0-cf2284a808b9",
+        "disambiguation": "",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case"
+      }
+    ],
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-type-ids": [
+      "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+    ],
+    "title": "Greatest Hits",
+    "primary-type": "Album",
+    "secondary-types": [
+      "Compilation"
+    ],
+    "disambiguation": "",
+    "first-release-date": "1996-03-01"
+  }
+}

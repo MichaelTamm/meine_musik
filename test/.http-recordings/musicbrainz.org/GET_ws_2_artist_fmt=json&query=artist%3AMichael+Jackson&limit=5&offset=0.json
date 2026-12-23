@@ -1,0 +1,861 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "last-modified": "Wed, 23 Dec 2026 20:54:22 GMT",
+    "access-control-allow-origin": "*",
+    "x-ratelimit-limit": "400",
+    "date": "Wed, 23 Dec 2026 20:54:29 GMT",
+    "x-ratelimit-reset": "1798059269",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "193",
+    "content-type": "application/json",
+    "x-xss-protection": "1; mode=block",
+    "x-mb-gateway": "rudi",
+    "keep-alive": "timeout=15",
+    "content-length": "2539",
+    "etag": "\"ZjlkOWRjMDAwMDAwMDAwMFNvbHI=--gzip\"",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "content-security-policy": "default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'self'; font-src 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self';",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "created": "2026-12-23T20:54:29.084Z",
+    "count": 14981,
+    "offset": 0,
+    "artists": [
+      {
+        "id": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+        "score": 100,
+        "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+        "name": "Michael Jackson",
+        "sort-name": "Jackson, Michael",
+        "gender": "male",
+        "country": "US",
+        "area": {
+          "id": "489ce91b-6658-3307-9877-795b68554c98",
+          "type": "Country",
+          "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+          "name": "United States",
+          "sort-name": "United States",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "34357067-8f7f-4c7a-8d5e-99b6e60f7891",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Gary",
+          "sort-name": "Gary",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "end-area": {
+          "id": "1f40c6e1-47ba-4e35-996f-fe6ee5840e62",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Los Angeles",
+          "sort-name": "Los Angeles",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "disambiguation": "“King of Pop”",
+        "ipis": [
+          "00002961801",
+          "00523553664"
+        ],
+        "isnis": [
+          "000000011023081X"
+        ],
+        "life-span": {
+          "begin": "1958-08-29",
+          "end": "2009-06-25",
+          "ended": true
+        },
+        "aliases": [
+          {
+            "sort-name": "Džekson, Majkl",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "Majkl Džekson",
+            "locale": "sr_Latn",
+            "type": "Artist name",
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Џексон, Мајкл",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "Мајкл Џексон",
+            "locale": "sr_Cyrl",
+            "type": "Artist name",
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Michael Joe",
+            "name": "Michael Joe Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "JACKSON MICHAEL JOE",
+            "name": "JACKSON MICHAEL JOE",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Michael Joseph",
+            "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+            "name": "Michael Joseph Jackson",
+            "locale": null,
+            "type": "Legal name",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Michaël Jackson",
+            "name": "Michaël Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Michel Jackson",
+            "name": "Michel Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mozart, W.A.",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "W.A. Mozart",
+            "locale": null,
+            "type": "Artist name",
+            "primary": null,
+            "begin-date": "1997",
+            "end-date": "1997"
+          },
+          {
+            "sort-name": "MJ",
+            "name": "MJ",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "迈克尔·杰克逊",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "迈克尔·杰克逊",
+            "locale": "yue_Hans_CN",
+            "type": "Artist name",
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "迈克尔·杰克逊",
+            "name": "迈克尔·杰克逊",
+            "locale": "zh_Hans",
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Майкл Джексон",
+            "name": "Майкл Джексон",
+            "locale": "ru",
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "マイケル・ジャクソン",
+            "name": "マイケル・ジャクソン",
+            "locale": "ja",
+            "type": null,
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "마이클 잭슨",
+            "name": "마이클 잭슨",
+            "locale": "ko",
+            "type": null,
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Micheal",
+            "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+            "name": "Micheal",
+            "locale": null,
+            "type": "Search hint",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Michael",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "Michael Jackson",
+            "locale": "en",
+            "type": "Artist name",
+            "primary": true,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "rock"
+          },
+          {
+            "count": 36,
+            "name": "pop"
+          },
+          {
+            "count": 2,
+            "name": "dance"
+          },
+          {
+            "count": 1,
+            "name": "american"
+          },
+          {
+            "count": 0,
+            "name": "blues"
+          },
+          {
+            "count": 1,
+            "name": "hip hop"
+          },
+          {
+            "count": -1,
+            "name": "singer"
+          },
+          {
+            "count": -1,
+            "name": "usa"
+          },
+          {
+            "count": 1,
+            "name": "funk"
+          },
+          {
+            "count": 1,
+            "name": "vocal"
+          },
+          {
+            "count": 7,
+            "name": "soul"
+          },
+          {
+            "count": 19,
+            "name": "disco"
+          },
+          {
+            "count": -1,
+            "name": "rnb"
+          },
+          {
+            "count": -1,
+            "name": "composer"
+          },
+          {
+            "count": -1,
+            "name": "américain"
+          },
+          {
+            "count": -1,
+            "name": "lyricist"
+          },
+          {
+            "count": 1,
+            "name": "ballad"
+          },
+          {
+            "count": 20,
+            "name": "dance-pop"
+          },
+          {
+            "count": 3,
+            "name": "pop rock"
+          },
+          {
+            "count": 1,
+            "name": "pop rap"
+          },
+          {
+            "count": 1,
+            "name": "boogie"
+          },
+          {
+            "count": -1,
+            "name": "rhythm and blues"
+          },
+          {
+            "count": 3,
+            "name": "new jack swing"
+          },
+          {
+            "count": 0,
+            "name": "folk pop"
+          },
+          {
+            "count": -1,
+            "name": "parolier"
+          },
+          {
+            "count": -1,
+            "name": "chanteur"
+          },
+          {
+            "count": -1,
+            "name": "compositeur"
+          },
+          {
+            "count": 0,
+            "name": "motown"
+          },
+          {
+            "count": 1,
+            "name": "michael jackson"
+          },
+          {
+            "count": -1,
+            "name": "classic pop and rock"
+          },
+          {
+            "count": -1,
+            "name": "cool"
+          },
+          {
+            "count": -1,
+            "name": "united states"
+          },
+          {
+            "count": 9,
+            "name": "pop soul"
+          },
+          {
+            "count": -1,
+            "name": "michael-jackson"
+          },
+          {
+            "count": -1,
+            "name": "contemporary rnb"
+          },
+          {
+            "count": 3,
+            "name": "post-disco"
+          },
+          {
+            "count": 4,
+            "name": "r&b"
+          },
+          {
+            "count": 17,
+            "name": "contemporary r&b"
+          },
+          {
+            "count": 0,
+            "name": "death by drug overdose"
+          },
+          {
+            "count": 0,
+            "name": "cultural icon"
+          }
+        ]
+      },
+      {
+        "id": "6be2828f-6c0d-4059-99d4-fa18acf1a296",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+        "score": 84,
+        "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+        "name": "Janet Jackson",
+        "sort-name": "Jackson, Janet",
+        "gender": "female",
+        "country": "US",
+        "area": {
+          "id": "489ce91b-6658-3307-9877-795b68554c98",
+          "type": "Country",
+          "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+          "name": "United States",
+          "sort-name": "United States",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "34357067-8f7f-4c7a-8d5e-99b6e60f7891",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Gary",
+          "sort-name": "Gary",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "ipis": [
+          "00079045852",
+          "00079045950"
+        ],
+        "isnis": [
+          "0000000117730817"
+        ],
+        "life-span": {
+          "begin": "1966-05-16",
+          "ended": null
+        },
+        "aliases": [
+          {
+            "sort-name": "Janet",
+            "name": "Janet",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Janet",
+            "name": "Jackson, Janet",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Janet Damita Jo",
+            "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+            "name": "Janet Damita Jo Jackson",
+            "locale": null,
+            "type": "Legal name",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "ジャネット・ジャクソン",
+            "type-id": "894afba6-2816-3c24-8072-eadb66bd04bc",
+            "name": "ジャネット・ジャクソン",
+            "locale": "ja",
+            "type": "Artist name",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 6,
+            "name": "pop"
+          },
+          {
+            "count": 5,
+            "name": "dance"
+          },
+          {
+            "count": 2,
+            "name": "soul"
+          },
+          {
+            "count": 1,
+            "name": "female vocals"
+          },
+          {
+            "count": 1,
+            "name": "quiet storm"
+          },
+          {
+            "count": 0,
+            "name": "pop and chart"
+          },
+          {
+            "count": 0,
+            "name": "the queen"
+          },
+          {
+            "count": 0,
+            "name": "janet-jackson"
+          },
+          {
+            "count": 3,
+            "name": "r&b"
+          },
+          {
+            "count": 2,
+            "name": "contemporary r&b"
+          },
+          {
+            "count": 0,
+            "name": "janet jackson escapade"
+          },
+          {
+            "count": 0,
+            "name": "2008 universal fire victim"
+          }
+        ]
+      },
+      {
+        "id": "1bebb19e-9305-4da8-a3fd-5dd40a6e517e",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+        "score": 83,
+        "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+        "name": "Mahalia Jackson",
+        "sort-name": "Jackson, Mahalia",
+        "gender": "female",
+        "country": "US",
+        "area": {
+          "id": "489ce91b-6658-3307-9877-795b68554c98",
+          "type": "Country",
+          "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+          "name": "United States",
+          "sort-name": "United States",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "3c5a0506-d852-4e96-8d1e-d8126328f3be",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "New Orleans",
+          "sort-name": "New Orleans",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "end-area": {
+          "id": "46b3a6a8-d5a8-4203-bf5c-adc0bf97fcc1",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Evergreen Park",
+          "sort-name": "Evergreen Park",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "ipis": [
+          "00400911605"
+        ],
+        "isnis": [
+          "0000000120991727"
+        ],
+        "life-span": {
+          "begin": "1911-10-26",
+          "end": "1972-01-27",
+          "ended": true
+        },
+        "aliases": [
+          {
+            "sort-name": "Jackson, Mahala",
+            "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+            "name": "Mahala Jackson",
+            "locale": null,
+            "type": "Legal name",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mahalia Jackson & Friends",
+            "name": "Mahalia Jackson & Friends",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mahallia Jackson",
+            "name": "Mahallia Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mahaila Jackson",
+            "name": "Mahaila Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mahilia Jackson",
+            "name": "Mahilia Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, M.",
+            "name": "M. Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Mahalla Jackson",
+            "name": "Mahalla Jackson",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "jazz"
+          },
+          {
+            "count": 1,
+            "name": "blues"
+          },
+          {
+            "count": 1,
+            "name": "gospel"
+          },
+          {
+            "count": 1,
+            "name": "classic pop and rock"
+          }
+        ]
+      },
+      {
+        "id": "550fbe01-42e9-4006-bcd0-6a1854dceb8f",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+        "score": 82,
+        "gender-id": "93452b5a-a947-30c8-934f-6a4056b151c2",
+        "name": "Wanda Jackson",
+        "sort-name": "Jackson, Wanda",
+        "gender": "female",
+        "country": "US",
+        "area": {
+          "id": "489ce91b-6658-3307-9877-795b68554c98",
+          "type": "Country",
+          "type-id": "06dd0ae4-8c74-30bb-b43d-95dcedf961de",
+          "name": "United States",
+          "sort-name": "United States",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "582bc000-d920-4573-933d-1cafad76d1b6",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Maud",
+          "sort-name": "Maud",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "disambiguation": "aka the Female Elvis",
+        "isnis": [
+          "0000000114504638"
+        ],
+        "life-span": {
+          "begin": "1937-10-20",
+          "ended": null
+        },
+        "aliases": [
+          {
+            "sort-name": "Queen of Rockabilly",
+            "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+            "name": "Queen of Rockabilly",
+            "locale": null,
+            "type": "Search hint",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Wanda Lavonne",
+            "type-id": "d4dcd0c0-b341-3612-a332-c0ce797b25cf",
+            "name": "Wanda Lavonne Jackson",
+            "locale": null,
+            "type": "Legal name",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Wanda",
+            "name": "Jackson, Wanda",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "singer-songwriter"
+          },
+          {
+            "count": 2,
+            "name": "rockabilly"
+          },
+          {
+            "count": 2,
+            "name": "country"
+          },
+          {
+            "count": 1,
+            "name": "gospel"
+          },
+          {
+            "count": 1,
+            "name": "whitesnake - is this love"
+          }
+        ]
+      },
+      {
+        "id": "07f6d469-38f3-46da-9cfa-2f532422b84e",
+        "type": "Person",
+        "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+        "score": 81,
+        "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+        "name": "Joe Jackson",
+        "sort-name": "Jackson, Joe",
+        "gender": "male",
+        "area": {
+          "id": "9d5dd675-3cf4-4296-9e39-67865ebee758",
+          "type": "Subdivision",
+          "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+          "name": "England",
+          "sort-name": "England",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "begin-area": {
+          "id": "7605c1eb-f9d4-4c40-bcc6-bb6450505819",
+          "type": "City",
+          "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+          "name": "Burton upon Trent",
+          "sort-name": "Burton upon Trent",
+          "life-span": {
+            "ended": null
+          }
+        },
+        "disambiguation": "English musician",
+        "ipis": [
+          "00079247542"
+        ],
+        "isnis": [
+          "000000010779370X",
+          "0000000131099451"
+        ],
+        "life-span": {
+          "begin": "1954-08-11",
+          "ended": null
+        },
+        "aliases": [
+          {
+            "sort-name": "David Ian Jackson",
+            "type-id": "1937e404-b981-3cb7-8151-4c86ebfc8d8e",
+            "name": "David Ian Jackson",
+            "locale": null,
+            "type": "Search hint",
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          },
+          {
+            "sort-name": "Jackson, Joe",
+            "name": "Jackson, Joe",
+            "locale": null,
+            "type": null,
+            "primary": null,
+            "begin-date": null,
+            "end-date": null
+          }
+        ],
+        "tags": [
+          {
+            "count": 1,
+            "name": "pop"
+          },
+          {
+            "count": 2,
+            "name": "jazz"
+          },
+          {
+            "count": 1,
+            "name": "punk"
+          },
+          {
+            "count": 1,
+            "name": "new wave"
+          },
+          {
+            "count": 1,
+            "name": "piano rock"
+          },
+          {
+            "count": 1,
+            "name": "jazz pop"
+          },
+          {
+            "count": 1,
+            "name": "classic pop and rock"
+          },
+          {
+            "count": 1,
+            "name": "sophisti-pop"
+          },
+          {
+            "count": 1,
+            "name": "2008 universal fire victim"
+          }
+        ]
+      }
+    ]
+  }
+}

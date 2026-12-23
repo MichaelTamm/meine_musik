@@ -1,0 +1,669 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "x-ratelimit-limit": "1900",
+    "transfer-encoding": "chunked",
+    "date": "Wed, 23 Dec 2026 20:54:45 GMT",
+    "x-ratelimit-reset": "1798059286",
+    "access-control-allow-origin": "*",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "400",
+    "content-type": "application/json; charset=utf-8",
+    "x-mb-gateway": "rudi",
+    "server": "Plack::Handler::Starlet",
+    "keep-alive": "timeout=15",
+    "etag": "W/\"cad4306a602dcfe65b92948fc935de3d\"",
+    "x-runtime": "0.064125",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "disambiguation": "",
+    "secondary-types": [
+      "Compilation"
+    ],
+    "id": "8a0b8a6c-d6ff-33d3-83ad-106e39901282",
+    "releases": [
+      {
+        "date": "2003-11-17",
+        "quality": "normal",
+        "country": "XE",
+        "id": "81280ab0-7221-4f7a-b98b-43fc2238ed9f",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "packaging": "Jewel Case",
+        "disambiguation": "Cover: Circa 1987 \"Bad\" Period",
+        "barcode": "5099751380023",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "release-events": [
+          {
+            "area": {
+              "sort-name": "Europe",
+              "name": "Europe",
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "type-id": null,
+              "type": null,
+              "disambiguation": ""
+            },
+            "date": "2003-11-17"
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        }
+      },
+      {
+        "disambiguation": "",
+        "packaging": "Jewel Case",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "id": "34cd85e2-38c6-435e-b243-76aa203b0aef",
+        "country": "XE",
+        "quality": "normal",
+        "date": "2003-11-17",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "area": {
+              "sort-name": "Europe",
+              "name": "Europe",
+              "type-id": null,
+              "id": "89a675c2-3e37-3518-b83c-418bad59a85a",
+              "iso-3166-1-codes": [
+                "XE"
+              ],
+              "type": null,
+              "disambiguation": ""
+            },
+            "date": "2003-11-17"
+          }
+        ],
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "barcode": "5099751380023"
+      },
+      {
+        "date": "2003-11-17",
+        "country": "GB",
+        "quality": "normal",
+        "id": "340bd9c2-14e5-4dec-b002-6599e953b7c3",
+        "packaging-id": "bb14bb17-e8ad-375f-a3c6-b1f82fd2bcc4",
+        "disambiguation": "",
+        "packaging": "Keep Case",
+        "barcode": "5099720225096",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "release-events": [
+          {
+            "area": {
+              "type-id": null,
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "name": "United Kingdom",
+              "sort-name": "United Kingdom",
+              "disambiguation": "",
+              "type": null
+            },
+            "date": "2003-11-17"
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        }
+      },
+      {
+        "release-events": [
+          {
+            "date": "2003-11-17",
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "name": "United Kingdom",
+              "sort-name": "United Kingdom",
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "type-id": null
+            }
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "barcode": "5099751380023",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "id": "b04bf7d7-470c-30db-bb92-d62cb2fce285",
+        "packaging-id": null,
+        "disambiguation": "",
+        "packaging": null,
+        "date": "2003-11-17",
+        "country": "GB",
+        "quality": "normal"
+      },
+      {
+        "status": "Official",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "release-events": [
+          {
+            "area": {
+              "sort-name": "Canada",
+              "name": "Canada",
+              "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+              "iso-3166-1-codes": [
+                "CA"
+              ],
+              "type-id": null,
+              "type": null,
+              "disambiguation": ""
+            },
+            "date": "2003-11-18"
+          }
+        ],
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "barcode": "696998899827",
+        "packaging": "Jewel Case",
+        "disambiguation": "Cover: Circa 1984 “Thriller” Period",
+        "id": "5331bed2-c091-4e4a-9f1f-e6633d50bfc6",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "country": "CA",
+        "date": "2003-11-18"
+      },
+      {
+        "packaging": "Jewel Case",
+        "disambiguation": "",
+        "id": "7837ad18-2968-4766-9938-4107c1f09659",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "quality": "normal",
+        "country": "US",
+        "date": "2003-11-18",
+        "status": "Official",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "release-events": [
+          {
+            "date": "2003-11-18",
+            "area": {
+              "type-id": null,
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "name": "United States",
+              "sort-name": "United States",
+              "disambiguation": "",
+              "type": null
+            }
+          }
+        ],
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "696998899827"
+      },
+      {
+        "barcode": "888880457066",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "release-events": [
+          {
+            "date": "2003-11-18",
+            "area": {
+              "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+              "iso-3166-1-codes": [
+                "XW"
+              ],
+              "type-id": null,
+              "sort-name": "[Worldwide]",
+              "name": "[Worldwide]",
+              "disambiguation": "",
+              "type": null
+            }
+          }
+        ],
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "status": "Official",
+        "date": "2003-11-18",
+        "country": "XW",
+        "quality": "normal",
+        "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+        "id": "ea5f705a-800e-4e4a-9b60-816bf64a5c56",
+        "disambiguation": "",
+        "packaging": "None"
+      },
+      {
+        "quality": "normal",
+        "country": "JP",
+        "date": "2003-11-19",
+        "packaging": null,
+        "disambiguation": "",
+        "packaging-id": null,
+        "id": "3923592d-4d43-4484-afea-dd1041d5f74c",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "barcode": "4547366013658",
+        "text-representation": {
+          "language": null,
+          "script": null
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "date": "2003-11-19",
+            "area": {
+              "name": "Japan",
+              "sort-name": "Japan",
+              "type-id": null,
+              "id": "2db42837-c832-3c27-b4a3-08198f75693c",
+              "iso-3166-1-codes": [
+                "JP"
+              ],
+              "type": null,
+              "disambiguation": ""
+            }
+          }
+        ]
+      },
+      {
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "date": "2003",
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "sort-name": "Argentina",
+              "name": "Argentina",
+              "id": "0df04709-c7d8-3b55-a6ea-f3e5069a947b",
+              "iso-3166-1-codes": [
+                "AR"
+              ],
+              "type-id": null
+            }
+          }
+        ],
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "5099751380023",
+        "packaging": null,
+        "disambiguation": "",
+        "packaging-id": null,
+        "id": "693f1940-7107-46a4-acf2-1d487cf46e51",
+        "quality": "normal",
+        "country": "AR",
+        "date": "2003"
+      },
+      {
+        "quality": "normal",
+        "country": "AU",
+        "date": "2003",
+        "packaging": "Jewel Case",
+        "disambiguation": "Cover: Circa 1995 \"HIStory\" Period",
+        "id": "487d1bc5-902c-4539-8c2d-559cf9d26d74",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "9399700113280",
+        "status": "Official",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "release-events": [
+          {
+            "date": "2003",
+            "area": {
+              "sort-name": "Australia",
+              "name": "Australia",
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "AU"
+              ],
+              "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+              "type": null,
+              "disambiguation": ""
+            }
+          }
+        ]
+      },
+      {
+        "release-events": [
+          {
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "name": "Australia",
+              "sort-name": "Australia",
+              "iso-3166-1-codes": [
+                "AU"
+              ],
+              "id": "106e0bec-b638-3b37-b731-f53d507dc00e",
+              "type-id": null
+            },
+            "date": "2003"
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "script": null,
+          "language": "eng"
+        },
+        "barcode": "9399700113297",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "id": "796ae116-1b82-4ca5-903b-dbab348856b6",
+        "packaging-id": "bb14bb17-e8ad-375f-a3c6-b1f82fd2bcc4",
+        "packaging": "Keep Case",
+        "disambiguation": "",
+        "date": "2003",
+        "quality": "normal",
+        "country": "AU"
+      },
+      {
+        "release-events": [
+          {
+            "date": "2003",
+            "area": {
+              "name": "Brazil",
+              "sort-name": "Brazil",
+              "iso-3166-1-codes": [
+                "BR"
+              ],
+              "id": "f45b47f8-5796-386e-b172-6c31b009a5d8",
+              "type-id": null,
+              "type": null,
+              "disambiguation": ""
+            }
+          }
+        ],
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "status": "Official",
+        "barcode": "5099708899820",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "packaging-id": null,
+        "id": "c7490fa2-f520-3c9c-a33a-24914a280e95",
+        "disambiguation": "",
+        "packaging": null,
+        "date": "2003",
+        "country": "BR",
+        "quality": "normal"
+      },
+      {
+        "country": "CA",
+        "quality": "normal",
+        "date": "2003",
+        "disambiguation": "Cover: Circa 1987 \"Bad\" Period",
+        "packaging": "Jewel Case",
+        "id": "82ffaf05-e6ee-4473-85f5-2f7582b0ced9",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "696998899827",
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "release-events": [
+          {
+            "date": "2003",
+            "area": {
+              "iso-3166-1-codes": [
+                "CA"
+              ],
+              "id": "71bbafaa-e825-3e15-8ca9-017dcad1748b",
+              "type-id": null,
+              "name": "Canada",
+              "sort-name": "Canada",
+              "disambiguation": "",
+              "type": null
+            }
+          }
+        ]
+      },
+      {
+        "text-representation": {
+          "language": "eng",
+          "script": null
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "date": "2003",
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "sort-name": "South Africa",
+              "name": "South Africa",
+              "iso-3166-1-codes": [
+                "ZA"
+              ],
+              "id": "50cc7852-862e-30ae-aa82-385fe7135b7f",
+              "type-id": null
+            }
+          }
+        ],
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "6007689653439",
+        "disambiguation": "",
+        "packaging": null,
+        "packaging-id": null,
+        "id": "c9fe8519-dfd8-4489-a2fc-616934f42597",
+        "country": "ZA",
+        "quality": "normal",
+        "date": "2003"
+      },
+      {
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "barcode": "886970465922",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "date": "2007-02-26",
+            "area": {
+              "sort-name": "United Kingdom",
+              "name": "United Kingdom",
+              "type-id": null,
+              "id": "8a754a16-0027-3a29-b6d7-2b40ea0481ed",
+              "iso-3166-1-codes": [
+                "GB"
+              ],
+              "type": null,
+              "disambiguation": ""
+            }
+          }
+        ],
+        "quality": "normal",
+        "country": "GB",
+        "date": "2007-02-26",
+        "packaging": null,
+        "disambiguation": "",
+        "packaging-id": null,
+        "id": "724049b1-c305-4968-9faf-3aae776183b1"
+      },
+      {
+        "release-events": [
+          {
+            "date": "2008-03-25",
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "name": "United States",
+              "sort-name": "United States",
+              "type-id": null,
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "id": "489ce91b-6658-3307-9877-795b68554c98"
+            }
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "script": "Latn",
+          "language": "eng"
+        },
+        "barcode": "886970456922",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "id": "82e080d2-fd29-41ac-8163-6f15b6a301b0",
+        "packaging-id": "f7101ce3-0384-39ce-9fde-fbbd0044d35f",
+        "disambiguation": "",
+        "packaging": "Cardboard/Paper Sleeve",
+        "date": "2008-03-25",
+        "country": "US",
+        "quality": "normal"
+      },
+      {
+        "id": "f9657c51-36d9-41db-a24d-acf0ac2079b8",
+        "packaging-id": "119eba76-b343-3e02-a292-f0f00644bb9b",
+        "packaging": "None",
+        "disambiguation": "96kHz/24bit",
+        "date": "2009",
+        "quality": "normal",
+        "country": "XW",
+        "release-events": [
+          {
+            "date": "2009",
+            "area": {
+              "type": null,
+              "disambiguation": "",
+              "sort-name": "[Worldwide]",
+              "name": "[Worldwide]",
+              "type-id": null,
+              "id": "525d4e18-3d00-31b9-a58b-a146a916de8f",
+              "iso-3166-1-codes": [
+                "XW"
+              ]
+            }
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "barcode": "",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe"
+      },
+      {
+        "date": "2026-01-30",
+        "country": "US",
+        "quality": "normal",
+        "id": "8f1870b6-e3b8-4d5b-82bb-fa123b51d454",
+        "packaging-id": null,
+        "disambiguation": "Walmart exclusive",
+        "packaging": null,
+        "barcode": "199584082417",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "release-events": [
+          {
+            "area": {
+              "disambiguation": "",
+              "type": null,
+              "type-id": null,
+              "id": "489ce91b-6658-3307-9877-795b68554c98",
+              "iso-3166-1-codes": [
+                "US"
+              ],
+              "sort-name": "United States",
+              "name": "United States"
+            },
+            "date": "2026-01-30"
+          }
+        ],
+        "status": "Official",
+        "text-representation": {
+          "language": "eng",
+          "script": null
+        }
+      },
+      {
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "title": "Number Ones",
+        "barcode": "199584082516",
+        "text-representation": {
+          "language": "eng",
+          "script": null
+        },
+        "status": "Official",
+        "release-events": [
+          {
+            "area": null,
+            "date": "2026-01-30"
+          }
+        ],
+        "country": null,
+        "quality": "normal",
+        "date": "2026-01-30",
+        "disambiguation": "Target exclusive",
+        "packaging": null,
+        "packaging-id": null,
+        "id": "bcfb182b-1c9d-4773-b75c-9111aed7d2df"
+      },
+      {
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "id": "6bd0c6f9-c8cf-411d-b9cb-2b7131e92c06",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "packaging": "Jewel Case",
+        "status": "Official",
+        "disambiguation": "with Sony Music Logo",
+        "barcode": "5099751380023",
+        "quality": "normal",
+        "title": "Number Ones",
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe"
+      }
+    ],
+    "primary-type": "Album",
+    "first-release-date": "2003-11-17",
+    "title": "Number Ones",
+    "secondary-type-ids": [
+      "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+    ],
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+  }
+}

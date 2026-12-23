@@ -1,0 +1,103 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "x-ratelimit-limit": "1900",
+    "transfer-encoding": "chunked",
+    "date": "Wed, 23 Dec 2026 21:20:49 GMT",
+    "x-ratelimit-reset": "1798060850",
+    "access-control-allow-origin": "*",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "116",
+    "content-type": "application/json; charset=utf-8",
+    "x-mb-gateway": "rudi",
+    "server": "Plack::Handler::Starlet",
+    "keep-alive": "timeout=15",
+    "etag": "W/\"5b4e2494fb7b9a6d3c0c48ba424cbc9d\"",
+    "x-runtime": "0.137949",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "disambiguation": "",
+    "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+    "secondary-types": [
+      "Compilation"
+    ],
+    "title": "California Girls",
+    "id": "31350e53-f7fb-330e-8758-a4d74be6aaca",
+    "first-release-date": "1997",
+    "secondary-type-ids": [
+      "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+    ],
+    "primary-type": "Album",
+    "releases": [
+      {
+        "barcode": "4013659033097",
+        "packaging-id": null,
+        "date": "1997",
+        "disambiguation": "",
+        "title": "California Girls",
+        "quality": "normal",
+        "country": "DE",
+        "id": "7967b364-499c-43ac-8f6f-e21d18eacc09",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "packaging": null,
+        "release-events": [
+          {
+            "area": {
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad",
+              "disambiguation": "",
+              "name": "Germany",
+              "sort-name": "Germany",
+              "type": null,
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "type-id": null
+            },
+            "date": "1997"
+          }
+        ],
+        "status": "Official"
+      },
+      {
+        "id": "73793cc8-9b19-445f-8c6b-1e52fbe6913f",
+        "text-representation": {
+          "language": "eng",
+          "script": "Latn"
+        },
+        "status-id": "4e304316-386d-3409-af2e-78857eec5cfe",
+        "packaging": "Jewel Case",
+        "release-events": [
+          {
+            "date": "2001",
+            "area": {
+              "sort-name": "Germany",
+              "type": null,
+              "iso-3166-1-codes": [
+                "DE"
+              ],
+              "type-id": null,
+              "disambiguation": "",
+              "name": "Germany",
+              "id": "85752fda-13c4-31a3-bee5-0e5cb1f51dad"
+            }
+          }
+        ],
+        "status": "Official",
+        "barcode": "4013659033097",
+        "packaging-id": "ec27701a-4a22-37f4-bfac-6616e0f9750a",
+        "disambiguation": "",
+        "date": "2001",
+        "title": "California Girls",
+        "country": "DE",
+        "quality": "normal"
+      }
+    ]
+  }
+}

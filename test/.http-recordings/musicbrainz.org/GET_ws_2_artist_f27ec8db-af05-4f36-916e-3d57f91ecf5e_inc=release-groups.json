@@ -1,0 +1,371 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "connection": "keep-alive",
+    "x-ratelimit-limit": "1900",
+    "transfer-encoding": "chunked",
+    "date": "Wed, 23 Dec 2026 20:54:43 GMT",
+    "x-ratelimit-reset": "1798059284",
+    "access-control-allow-origin": "*",
+    "content-encoding": "gzip",
+    "vary": "Accept-Encoding",
+    "x-ratelimit-remaining": "1491",
+    "content-type": "application/json; charset=utf-8",
+    "x-mb-gateway": "rudi",
+    "server": "Plack::Handler::Starlet",
+    "keep-alive": "timeout=15",
+    "etag": "W/\"c283fb4fded774dd520349c903b88c7b\"",
+    "x-runtime": "0.040278",
+    "x-cache-status": "MISS"
+  },
+  "body": {
+    "sort-name": "Jackson, Michael",
+    "gender-id": "36d3d30a-839d-3eda-8cb3-29be4384e4a9",
+    "disambiguation": "“King of Pop”",
+    "area": {
+      "disambiguation": "",
+      "iso-3166-1-codes": [
+        "US"
+      ],
+      "sort-name": "United States",
+      "type": null,
+      "id": "489ce91b-6658-3307-9877-795b68554c98",
+      "type-id": null,
+      "name": "United States"
+    },
+    "end-area": {
+      "type": null,
+      "type-id": null,
+      "id": "1f40c6e1-47ba-4e35-996f-fe6ee5840e62",
+      "name": "Los Angeles",
+      "disambiguation": "",
+      "sort-name": "Los Angeles"
+    },
+    "id": "f27ec8db-af05-4f36-916e-3d57f91ecf5e",
+    "life-span": {
+      "begin": "1958-08-29",
+      "end": "2009-06-25",
+      "ended": true
+    },
+    "country": "US",
+    "isnis": [
+      "000000011023081X"
+    ],
+    "begin-area": {
+      "name": "Gary",
+      "type-id": null,
+      "id": "34357067-8f7f-4c7a-8d5e-99b6e60f7891",
+      "type": null,
+      "sort-name": "Gary",
+      "disambiguation": ""
+    },
+    "ipis": [
+      "00002961801",
+      "00523553664"
+    ],
+    "gender": "Male",
+    "name": "Michael Jackson",
+    "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+    "type": "Person",
+    "release-groups": [
+      {
+        "disambiguation": "",
+        "title": "Got to Be There",
+        "first-release-date": "1972-01-24",
+        "primary-type": "Album",
+        "secondary-types": [],
+        "id": "97e0014d-a267-33a0-a868-bb4e2552918a",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": []
+      },
+      {
+        "disambiguation": "",
+        "primary-type": "Album",
+        "first-release-date": "1972-08-04",
+        "title": "Ben",
+        "secondary-types": [],
+        "id": "51343255-0ad3-3635-9aa2-548ba939b23e",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": []
+      },
+      {
+        "id": "06b064b9-01e7-32d8-b585-86404584e795",
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "disambiguation": "",
+        "secondary-types": [],
+        "first-release-date": "1973-04-13",
+        "primary-type": "Album",
+        "title": "Music & Me"
+      },
+      {
+        "first-release-date": "1975-01-16",
+        "primary-type": "Album",
+        "title": "Forever, Michael",
+        "secondary-types": [],
+        "disambiguation": "",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "id": "50b9d7de-9124-33c0-83a3-76722bf346e5"
+      },
+      {
+        "disambiguation": "",
+        "secondary-types": [],
+        "title": "Off the Wall",
+        "first-release-date": "1979-08-10",
+        "primary-type": "Album",
+        "id": "ee749c63-5699-38e0-b565-7e84414648d9",
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      {
+        "disambiguation": "",
+        "secondary-types": [],
+        "first-release-date": "1982-11-30",
+        "primary-type": "Album",
+        "title": "Thriller",
+        "id": "f32fab67-77dd-3937-addc-9062e28e4c37",
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      {
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "id": "a5711a77-42d1-3f4c-830c-e27a96f0800f",
+        "primary-type": "Album",
+        "first-release-date": "1987-08-25",
+        "title": "Bad",
+        "secondary-types": [],
+        "disambiguation": ""
+      },
+      {
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "id": "d6b52521-0dfa-390f-970f-790174c22752",
+        "primary-type": "Album",
+        "first-release-date": "1991-11-13",
+        "title": "Dangerous",
+        "secondary-types": [],
+        "disambiguation": ""
+      },
+      {
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "id": "2324e560-e8ba-302d-a43d-2ea5ec9c83f7",
+        "secondary-types": [],
+        "title": "HIStory: Past, Present and Future, Book I",
+        "primary-type": "Album",
+        "first-release-date": "1995-06-16",
+        "disambiguation": ""
+      },
+      {
+        "primary-type": "Album",
+        "first-release-date": "2001-10-29",
+        "title": "Invincible",
+        "secondary-types": [],
+        "disambiguation": "",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [],
+        "id": "c24c5313-da47-3155-8277-a6a1a4237966"
+      },
+      {
+        "disambiguation": "",
+        "first-release-date": "2010-12-10",
+        "primary-type": "Album",
+        "title": "Michael",
+        "secondary-types": [],
+        "id": "0656d7fa-0ed7-4d3f-887e-ed728697c5ad",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": []
+      },
+      {
+        "id": "c78abbe0-82a4-4868-9344-401ec34f5b69",
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "disambiguation": "",
+        "secondary-types": [],
+        "primary-type": "Album",
+        "first-release-date": "2014-05-09",
+        "title": "Xscape"
+      },
+      {
+        "secondary-types": [],
+        "first-release-date": "2018-03-21",
+        "primary-type": "Album",
+        "title": "Thriller 25 - Super Deluxe Edition",
+        "disambiguation": "",
+        "secondary-type-ids": [],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "id": "d09a04a4-9abc-46a9-825c-104d994dc10c"
+      },
+      {
+        "disambiguation": "",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "primary-type": "Album",
+        "first-release-date": "1976-10-26",
+        "title": "Joyful Jukebox Music",
+        "id": "9c7d3e7b-daab-485f-894b-a8f9dc8b1a4e",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc"
+      },
+      {
+        "id": "90915175-cc35-3970-99f5-8f279ab59585",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "disambiguation": "",
+        "title": "The Best of Michael Jackson",
+        "first-release-date": "1980-03",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ]
+      },
+      {
+        "disambiguation": "",
+        "title": "Michael Jackson",
+        "first-release-date": "1981",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "id": "46d28b2d-8d92-4d79-ac00-372457ba89af",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ]
+      },
+      {
+        "title": "One Day in Your Life",
+        "first-release-date": "1981",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "id": "0621bd78-b867-39ab-8606-9636bfd94447"
+      },
+      {
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "id": "22fc8d45-6802-46f8-8a78-6ae823a9ed92",
+        "title": "14 Greatest Hits With the Jackson 5",
+        "primary-type": "Album",
+        "first-release-date": "1983",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "disambiguation": ""
+      },
+      {
+        "title": "18 Greatest Hits",
+        "first-release-date": "1983",
+        "primary-type": "Album",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "id": "54e774a0-7091-31f6-8765-9de5735fcbb1"
+      },
+      {
+        "disambiguation": "",
+        "title": "18 Greatest Hits",
+        "primary-type": "Album",
+        "first-release-date": "1983",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "id": "6f33ff5d-025a-42d6-827e-6d5bb5a30b4a",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ]
+      },
+      {
+        "primary-type": "Album",
+        "first-release-date": "1983",
+        "title": "Great Songs and Performances That Inspired the Motown 25th Anniversary Television Special",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "disambiguation": "",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "id": "e6696f23-a356-4cff-a096-fdf2a1e1a358"
+      },
+      {
+        "disambiguation": "",
+        "first-release-date": "1984-05-08",
+        "primary-type": "Album",
+        "title": "Farewell My Summer Love",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "id": "500d9b05-68c3-3535-86e3-cf685869efc0",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ]
+      },
+      {
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "id": "609ff3ed-d9d1-4b1f-9608-df05b2d2942b",
+        "secondary-types": [
+          "Compilation"
+        ],
+        "primary-type": "Album",
+        "first-release-date": "1986-02-11",
+        "title": "Looking Back to Yesterday",
+        "disambiguation": ""
+      },
+      {
+        "secondary-types": [
+          "Compilation"
+        ],
+        "primary-type": "Album",
+        "first-release-date": "1986-07",
+        "title": "Got to Be There / Ben",
+        "disambiguation": "",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "id": "b513c135-b957-305b-9c5c-7f829d6195b3"
+      },
+      {
+        "id": "37906983-1005-36fb-b8e7-3a04687e6f4f",
+        "primary-type-id": "f529b476-6e62-324f-b0aa-1f3e33d313fc",
+        "secondary-type-ids": [
+          "dd2a21e1-0c00-3729-a7a0-de60b84eb5d1"
+        ],
+        "disambiguation": "",
+        "first-release-date": "1986-11-14",
+        "primary-type": "Album",
+        "title": "Anthology",
+        "secondary-types": [
+          "Compilation"
+        ]
+      }
+    ]
+  }
+}
