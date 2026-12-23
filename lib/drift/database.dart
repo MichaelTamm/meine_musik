@@ -75,16 +75,18 @@ class Database extends _$Database {
     });
   }
 
+  Future<ArtistSearchResult?> findArtistSearchResult(String name) {
+    return (select(artistSearchResults)..where((t) => t.name.equals(name))).getSingleOrNull();
+  }
+
+  Future<MusicBrainzArtist?> findArtistByMbid(String mbid) {
+    return (select(musicBrainzArtists)..where((t) => t.mbid.equals(mbid))).getSingleOrNull();
+  }
+
   Future<MusicBrainzArtist?> findArtistByName(String name) async {
-    MusicBrainzArtist? result;
-    final searchResult = (await (select(artistSearchResults)..where((t) => t.name.equals(name))).get()).firstOrNull;
-    if (searchResult != null) {
-      final mbid = searchResult.mbid;
-      if (mbid != null) {
-        result = (await (select(musicBrainzArtists)..where((t) => t.mbid.equals(mbid))).get()).firstOrNull;
-      }
-    }
-    return result;
+    final searchResult = await findArtistSearchResult(name);
+    final mbid = searchResult?.mbid;
+    return mbid == null ? null : findArtistByMbid(mbid);
   }
 
   Future<MusicBrainzRelease?> findReleaseBySongId(int songId) async {

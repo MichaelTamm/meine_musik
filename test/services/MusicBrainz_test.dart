@@ -1,5 +1,6 @@
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:meine_musik/drift/database.dart';
 import 'package:meine_musik/env.dart';
 import 'package:meine_musik/model/Playlist.dart';
@@ -377,7 +378,6 @@ void main() {
     await db.musicBrainzArtists.insertOne(
       MusicBrainzArtist(mbid: 'd3b2bec4-b70e-460e-b433-a865ceac2de8', name: 'Anastacia', type: 'Person').toCompanion(true),
     );
-    await db.artistSearchResults.insertOne(ArtistSearchResult(name: 'Anastacia', mbid: null).toCompanion(true));
     musicBrainz = MusicBrainz(RecordPlaybackHttpClient());
     final kuenstlerSongs = KuenstlerSongs('Anastacia', [
       AudioFile(
@@ -414,4 +414,18 @@ void main() {
     final artist = await musicBrainz.searchArtist(kuenstlerSongs.kuenstler, kuenstlerSongs);
     expect(artist?.mbid, equals('d3b2bec4-b70e-460e-b433-a865ceac2de8'));
   });
+
+  test('$MusicBrainz.searchArtist uses cached negative search result without HTTP call', () async {
+    await db.artistSearchResults.insertOne(ArtistSearchResult(name: 'Unknown Artist', mbid: null).toCompanion(true));
+    musicBrainz = MusicBrainz(_ThrowingHttpClient());
+    final artist = await musicBrainz.searchArtist('Unknown Artist', const []);
+    expect(artist, isNull);
+  });
+}
+
+class _ThrowingHttpClient extends http.BaseClient {
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    throw StateError('Unexpected HTTP request: ${request.url}');
+  }
 }

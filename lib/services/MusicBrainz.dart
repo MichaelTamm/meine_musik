@@ -23,23 +23,25 @@ class MusicBrainz {
     try {
       final future = _searchArtistCache.putIfAbsent(name, () async {
         cached = false;
-        var artist = await db.findArtistByName(name);
-        if (artist == null) {
-          artist = await _searchArtist(name, songs);
-          if (artist != null) {
-            await db.musicBrainzArtists.insertOne(artist.toCompanion(true), mode: InsertMode.insertOrIgnore);
-            if (artist.name != name) {
-              await db.artistSearchResults.insertOne(
-                ArtistSearchResult(name: artist.name, mbid: artist.mbid).toCompanion(true),
-                mode: InsertMode.insertOrIgnore,
-              );
-            }
-          }
-          await db.artistSearchResults.insertOne(
-            ArtistSearchResult(name: name, mbid: artist?.mbid).toCompanion(true),
-            mode: InsertMode.insertOrIgnore,
-          );
+        final cachedResult = await db.findArtistSearchResult(name);
+        if (cachedResult != null) {
+          final mbid = cachedResult.mbid;
+          return mbid == null ? null : await db.findArtistByMbid(mbid);
         }
+        final artist = await _searchArtist(name, songs);
+        if (artist != null) {
+          await db.musicBrainzArtists.insertOne(artist.toCompanion(true), mode: InsertMode.insertOrIgnore);
+          if (artist.name != name) {
+            await db.artistSearchResults.insertOne(
+              ArtistSearchResult(name: artist.name, mbid: artist.mbid).toCompanion(true),
+              mode: InsertMode.insertOrIgnore,
+            );
+          }
+        }
+        await db.artistSearchResults.insertOne(
+          ArtistSearchResult(name: name, mbid: artist?.mbid).toCompanion(true),
+          mode: InsertMode.insertOrIgnore,
+        );
         return artist;
       });
       final result = await future;
