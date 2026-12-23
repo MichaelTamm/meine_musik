@@ -1,13 +1,15 @@
 import 'dart:async';
 
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
+import 'package:drift_sqflite/drift_sqflite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meine_musik/drift/database.dart';
 import 'package:meine_musik/env.dart';
 import 'package:meine_musik/model/MeineMusikLogic.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart'
+    show databaseFactory, databaseFactoryFfiNoIsolate, inMemoryDatabasePath, sqfliteFfiInit;
 
 import 'mocks.dart';
 import 'testdata.dart';
@@ -18,11 +20,15 @@ late MeineMusikTestBinding binding;
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   binding = MeineMusikTestBinding();
   initTestdata();
+  sqfliteFfiInit();
+  databaseFactory = databaseFactoryFfiNoIsolate;
 
   setUp(() {
     debugPrintBuffer.clear();
     // See https://drift.simonbinder.eu/testing/ ...
-    db = Database(DatabaseConnection(NativeDatabase.memory(), closeStreamsSynchronously: true));
+    db = Database(
+      DatabaseConnection(SqfliteQueryExecutor(path: inMemoryDatabasePath, singleInstance: false), closeStreamsSynchronously: true),
+    );
     riverpodContainer = ProviderContainer.test();
     audioHandler = MockMeineMusikAudioHandler();
     logic = MeineMusikLogic();

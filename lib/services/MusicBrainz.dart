@@ -27,42 +27,18 @@ class MusicBrainz {
         if (artist == null) {
           artist = await _searchArtist(name, songs);
           if (artist != null) {
-            try {
-              await db.musicBrainzArtists.insertOne(artist.toCompanion(true));
-            } catch (error) {
-              if ('$error'.startsWith(
-                'SqliteException(1555):',
-              ) /* <-- SQLITE_CONSTRAINT_PRIMARYKEY, see https://sqlite.org/rescode.html#constraint_primarykey */ ) {
-                // Ignored.
-              } else {
-                rethrow;
-              }
-            }
+            await db.musicBrainzArtists.insertOne(artist.toCompanion(true), mode: InsertMode.insertOrIgnore);
             if (artist.name != name) {
-              try {
-                await db.artistSearchResults.insertOne(ArtistSearchResult(name: artist.name, mbid: artist.mbid).toCompanion(true));
-              } catch (error) {
-                if ('$error'.startsWith(
-                  'SqliteException(1555):',
-                ) /* <-- SQLITE_CONSTRAINT_PRIMARYKEY, see https://sqlite.org/rescode.html#constraint_primarykey */ ) {
-                  // Ignored.
-                } else {
-                  rethrow;
-                }
-              }
+              await db.artistSearchResults.insertOne(
+                ArtistSearchResult(name: artist.name, mbid: artist.mbid).toCompanion(true),
+                mode: InsertMode.insertOrIgnore,
+              );
             }
           }
-          try {
-            await db.artistSearchResults.insertOne(ArtistSearchResult(name: name, mbid: artist?.mbid).toCompanion(true));
-          } catch (error) {
-            if ('$error'.startsWith(
-              'SqliteException(1555):',
-            ) /* <-- SQLITE_CONSTRAINT_PRIMARYKEY, see https://sqlite.org/rescode.html#constraint_primarykey */ ) {
-              // Ignored.
-            } else {
-              rethrow;
-            }
-          }
+          await db.artistSearchResults.insertOne(
+            ArtistSearchResult(name: name, mbid: artist?.mbid).toCompanion(true),
+            mode: InsertMode.insertOrIgnore,
+          );
         }
         return artist;
       });

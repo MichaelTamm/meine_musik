@@ -1,4 +1,6 @@
+import 'package:drift/drift.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meine_musik/drift/database.dart';
 import 'package:meine_musik/env.dart';
 import 'package:meine_musik/model/Playlist.dart';
 import 'package:meine_musik/services/MeineMusikPigeonApi.dart';
@@ -369,5 +371,47 @@ void main() {
     ]);
     final release = await musicBrainz.searchRelease(album);
     expect(release?.mbid, equals('a4f1aecf-7bda-4120-a552-9afd8502a9da'));
+  });
+
+  test('$MusicBrainz.searchArtist ignores duplicate primary keys', () async {
+    await db.musicBrainzArtists.insertOne(
+      MusicBrainzArtist(mbid: 'd3b2bec4-b70e-460e-b433-a865ceac2de8', name: 'Anastacia', type: 'Person').toCompanion(true),
+    );
+    await db.artistSearchResults.insertOne(ArtistSearchResult(name: 'Anastacia', mbid: null).toCompanion(true));
+    musicBrainz = MusicBrainz(RecordPlaybackHttpClient());
+    final kuenstlerSongs = KuenstlerSongs('Anastacia', [
+      AudioFile(
+        id: 18250,
+        path: '/storage/0000-0000/Musik/Anastacia - Pieces of a Dream/d1t01. Anastacia - I’m Outta Love.mp3',
+        sizeInBytes: 4656721,
+        title: 'I’m Outta Love',
+        artist: 'Anastacia',
+        album: 'Pieces of a Dream',
+        trackNumber: 0,
+        durationInMilliseconds: 245446,
+      ),
+      AudioFile(
+        id: 18251,
+        path: '/storage/0000-0000/Musik/Anastacia - Pieces of a Dream/d1t02. Anastacia - Not That Kind.mp3',
+        sizeInBytes: 3727492,
+        title: 'Not That Kind',
+        artist: 'Anastacia',
+        album: 'Pieces of a Dream',
+        trackNumber: 0,
+        durationInMilliseconds: 203519,
+      ),
+      AudioFile(
+        id: 18252,
+        path: '/storage/0000-0000/Musik/Anastacia - Pieces of a Dream/d1t03. Anastacia - Cowboys & Kisses.mp3',
+        sizeInBytes: 5099883,
+        title: 'Cowboys & Kisses',
+        artist: 'Anastacia',
+        album: 'Pieces of a Dream',
+        trackNumber: 0,
+        durationInMilliseconds: 278778,
+      ),
+    ]);
+    final artist = await musicBrainz.searchArtist(kuenstlerSongs.kuenstler, kuenstlerSongs);
+    expect(artist?.mbid, equals('d3b2bec4-b70e-460e-b433-a865ceac2de8'));
   });
 }
