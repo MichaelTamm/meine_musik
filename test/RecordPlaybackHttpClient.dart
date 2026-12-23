@@ -33,11 +33,16 @@ class RecordPlaybackHttpClient implements http.Client {
       if (CI) {
         throw StateError('No http recording for GET $url -- will not record HTTP requests in CI environment.');
       }
-      final response = await _httpClient.get(url, headers: headers);
-      if (!dir.existsSync()) {
-        dir.createSync(recursive: true);
+      final response = await HttpOverrides.runWithHttpOverrides(() {
+        final client = http.Client();
+        return client.get(url, headers: headers).whenComplete(client.close);
+      }, _RealHttpOverrides());
+      if (response.statusCode != 503) {
+        if (!dir.existsSync()) {
+          dir.createSync(recursive: true);
+        }
+        _serializeResponse(file, response);
       }
-      _serializeResponse(file, response);
       return response;
     }
   }
@@ -111,3 +116,5 @@ class RecordPlaybackHttpClient implements http.Client {
     }
   }
 }
+
+class _RealHttpOverrides extends HttpOverrides {}

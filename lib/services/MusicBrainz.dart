@@ -127,6 +127,48 @@ class MusicBrainz {
       return MusicBrainzRelease(mbid: id, releaseGroupMbid: releaseGroupMbid, songIds: '|${album.map((song) => song.id).join('|')}|');
     }
 
+    Future<MusicBrainzRelease?> selectRelease(String releaseGroupId) async {
+      final data = await _apiClient.releaseGroups.get(releaseGroupId, inc: ['releases']);
+      final releases = (data['releases'] as List<dynamic>).cast<Map<String, dynamic>>();
+      final officialReleases = releases.where((it) => it['status'] == 'Official');
+      // 1st round: search for release with no disambiguation and country != "XW" ...
+      final candidates1 = officialReleases.where((it) {
+        final disambiguation = it['disambiguation'] as String?;
+        final country = it['country'] as String?;
+        return (disambiguation == null || disambiguation.isEmpty) && country != 'XW';
+      }).toList();
+      if (candidates1.length == 1) {
+        return toMusicBrainzRelease(candidates1[0], releaseGroupId);
+      } else if (candidates1.length > 1) {
+        // Prefer release with known packaging ...
+        final candidates1_ = candidates1.where((it) => it['packaging-id'] != null);
+        if (candidates1_.isNotEmpty) {
+          return toMusicBrainzRelease(candidates1_.first, releaseGroupId);
+        } else {
+          return toMusicBrainzRelease(candidates1[0], releaseGroupId);
+        }
+      }
+      // 2nd round: search for release with no disambiguation ...
+      final candidates2 = officialReleases.where((it) {
+        final disambiguation = it['disambiguation'] as String?;
+        return disambiguation == null || disambiguation.isEmpty;
+      }).toList();
+      if (candidates2.length == 1) {
+        return toMusicBrainzRelease(candidates2[0], releaseGroupId);
+      } else if (candidates2.length > 1) {
+        // Prefer release with known packaging ...
+        final candidates2_ = candidates2.where((it) => it['packaging-id'] != null);
+        if (candidates2_.isNotEmpty) {
+          return toMusicBrainzRelease(candidates2_.first, releaseGroupId);
+        } else {
+          return toMusicBrainzRelease(candidates2[0], releaseGroupId);
+        }
+      }
+      // Fallback ...
+      final fallback = officialReleases.firstOrNull ?? releases.firstOrNull;
+      return fallback == null ? null : toMusicBrainzRelease(fallback, releaseGroupId);
+    }
+
     if (kuenstler.isNotEmpty && kuenstler != 'verschiedene Künstler') {
       final songs = album.where((it) => logic.splitArtistStringHeuristic(it.artist).contains(kuenstler));
       MusicBrainzArtist? artist;
@@ -147,49 +189,14 @@ class MusicBrainz {
               debugPrint(
                 'Found release-group ${toDartString(title)} for $album in MusicBrainz database: https://musicbrainz.org/release-group/$releaseGroupId',
               );
-              final data = await _apiClient.releaseGroups.get(releaseGroupId, inc: ['releases']);
-              final releases = (data['releases'] as List<dynamic>).cast<Map<String, dynamic>>();
-              final officialReleases = releases.where((it) => it['status'] == 'Official');
-              // 1st round: search for release with no disambiguation and country != "XW" ...
-              final candidates1 = officialReleases.where((it) {
-                final disambiguation = it['disambiguation'] as String?;
-                final country = it['country'] as String?;
-                return (disambiguation == null || disambiguation.isEmpty) && country != 'XW';
-              }).toList();
-              if (candidates1.length == 1) {
-                return toMusicBrainzRelease(candidates1[0], releaseGroupId);
-              } else if (candidates1.length > 1) {
-                // Prefer release with known packaging ...
-                final candidates1_ = candidates1.where((it) => it['packaging-id'] != null);
-                if (candidates1_.isNotEmpty) {
-                  return toMusicBrainzRelease(candidates1_.first, releaseGroupId);
-                } else {
-                  return toMusicBrainzRelease(candidates1[0], releaseGroupId);
-                }
-              }
-              // 2nd round: search for release with no disambiguation
-              final candidates2 = officialReleases.where((it) {
-                final disambiguation = it['disambiguation'] as String?;
-                return disambiguation == null || disambiguation.isEmpty;
-              }).toList();
-              if (candidates2.length == 1) {
-                return toMusicBrainzRelease(candidates2[0], releaseGroupId);
-              } else if (candidates2.length > 1) {
-                // Prefer release with known packaging ...
-                final candidates2_ = candidates1.where((it) => it['packaging-id'] != null);
-                if (candidates2_.isNotEmpty) {
-                  return toMusicBrainzRelease(candidates2_.first, releaseGroupId);
-                } else {
-                  return toMusicBrainzRelease(candidates2[0], releaseGroupId);
-                }
-              }
-              // Fallback ...
-              return toMusicBrainzRelease(officialReleases.firstOrNull ?? releases.first, releaseGroupId);
+              return selectRelease(releaseGroupId);
             }
           }
         }
       }
-      final query = artist == null ? 'artistname:"$kuenstler" release:"${album.name}"' : 'arid:${artist.mbid} release:"${album.name}"';
+      final query = artist == null
+          ? 'artistname:"$kuenstler" AND release:"${album.name}"'
+          : 'arid:${artist.mbid} AND release:"${album.name}"';
       final data = await _apiClient.releaseGroups.search(query, limit: 10);
       final searchResult = data['release-groups'] as List<dynamic>;
       final normalizedAlbumName = album.name.normalize();
@@ -209,7 +216,7 @@ class MusicBrainz {
         debugPrint(
           'Found release-group ${toDartString(album.name)} by $kuenstler in MusicBrainz database: https://musicbrainz.org/release-group/$id',
         );
-        // TODO: ...
+        return selectRelease(id);
       } else {
         debugPrint('Found ${matches.length} matches for album ${toDartString(album.name)} by $kuenstler -- TODO: disambiguate');
         // TODO: ...

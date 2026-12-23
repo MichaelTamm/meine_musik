@@ -62,6 +62,7 @@ for the Pigeon-generated `AudioFile`.
   must use `testWidgets` with `tester.pumpAndSettle()` — not plain `test()`. Drift's stream mechanism uses internal timers to schedule
   the initial query; these timers only fire when the test framework pumps the scheduler, which `pumpAndSettle()` does but a plain
   `await` in `test()` does not.
+- Always use `RecordPlaybackHttpClient` (`test/RecordPlaybackHttpClient.dart`) by running the Flutter test to record HTTP responses under `test/.http-recordings/` — never use temporary scripts (e.g. Python or `curl`) written by an AI agent to record them.
 
 ## Version name and build number
 - The version name follows semantic versioning: MAJOR.MINOR.PATCH

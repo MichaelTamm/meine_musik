@@ -374,6 +374,64 @@ void main() {
     expect(release?.mbid, equals('a4f1aecf-7bda-4120-a552-9afd8502a9da'));
   });
 
+  test('$MusicBrainz.searchReleaseByAlbum (Michael Jackson - Number Ones)', () async {
+    musicBrainz = MusicBrainz(RecordPlaybackHttpClient());
+    final album = Album.fromNameAndSongs('Number Ones', [
+      AudioFile(
+        id: 19001,
+        path: '/storage/emulated/0/Music/Michael Jackson - Number Ones/01 - Michael Jackson - Don\'t Stop \'Til You Get Enough.mp3',
+        sizeInBytes: 0,
+        title: "Don't Stop 'Til You Get Enough",
+        artist: 'Michael Jackson',
+        album: 'Number Ones',
+        trackNumber: 1,
+        durationInMilliseconds: 235000,
+      ),
+      AudioFile(
+        id: 19002,
+        path: '/storage/emulated/0/Music/Michael Jackson - Number Ones/02 - Michael Jackson - Rock with You.mp3',
+        sizeInBytes: 0,
+        title: 'Rock with You',
+        artist: 'Michael Jackson',
+        album: 'Number Ones',
+        trackNumber: 2,
+        durationInMilliseconds: 202000,
+      ),
+      AudioFile(
+        id: 19003,
+        path: '/storage/emulated/0/Music/Michael Jackson - Number Ones/03 - Michael Jackson - Billie Jean.mp3',
+        sizeInBytes: 0,
+        title: 'Billie Jean',
+        artist: 'Michael Jackson',
+        album: 'Number Ones',
+        trackNumber: 3,
+        durationInMilliseconds: 294000,
+      ),
+      AudioFile(
+        id: 19004,
+        path: '/storage/emulated/0/Music/Michael Jackson - Number Ones/04 - Michael Jackson - Beat It.mp3',
+        sizeInBytes: 0,
+        title: 'Beat It',
+        artist: 'Michael Jackson',
+        album: 'Number Ones',
+        trackNumber: 4,
+        durationInMilliseconds: 258000,
+      ),
+      AudioFile(
+        id: 19005,
+        path: '/storage/emulated/0/Music/Michael Jackson - Number Ones/05 - Michael Jackson - Thriller.mp3',
+        sizeInBytes: 0,
+        title: 'Thriller',
+        artist: 'Michael Jackson',
+        album: 'Number Ones',
+        trackNumber: 5,
+        durationInMilliseconds: 312000,
+      ),
+    ]);
+    final release = await musicBrainz.searchRelease(album);
+    expect(release?.mbid, equals('34cd85e2-38c6-435e-b243-76aa203b0aef'));
+  });
+
   test('$MusicBrainz.searchArtist ignores duplicate primary keys', () async {
     await db.musicBrainzArtists.insertOne(
       MusicBrainzArtist(mbid: 'd3b2bec4-b70e-460e-b433-a865ceac2de8', name: 'Anastacia', type: 'Person').toCompanion(true),
