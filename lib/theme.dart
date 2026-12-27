@@ -10,7 +10,6 @@ const popupMenuItemPadding = EdgeInsets.only(left: 4, right: 12);
 
 final themeData = ThemeData(
   useMaterial3: true,
-  appBarTheme: AppBarTheme(toolbarHeight: 0),
   colorScheme: colorScheme,
   dividerTheme: DividerThemeData(space: 0),
   floatingActionButtonTheme: FloatingActionButtonThemeData(

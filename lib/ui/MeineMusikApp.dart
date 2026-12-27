@@ -110,7 +110,7 @@ class _MeineMusikScaffold extends HookConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          toolbarHeight: null,
+          toolbarHeight: 0,
           titleSpacing: 0,
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           bottom: TabBar(
