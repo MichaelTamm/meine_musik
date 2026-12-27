@@ -303,7 +303,7 @@ final class SongThumbnailProvider extends $FunctionalProvider<AsyncValue<Uint8Li
   }
 }
 
-String _$songThumbnailHash() => r'431c4ce52b64b089510ce0feff7528a93476a953';
+String _$songThumbnailHash() => r'888df4961e5978cebf96201d270626913d822d8f';
 
 final class SongThumbnailFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Uint8List?>, Song> {
   SongThumbnailFamily._()
@@ -354,7 +354,7 @@ final class AlbumCoverThumbnailProvider extends $FunctionalProvider<AsyncValue<U
   }
 }
 
-String _$albumCoverThumbnailHash() => r'0d7d6c7ce4b60b78f2e203bfc57bf34dae565e9e';
+String _$albumCoverThumbnailHash() => r'29afd7177f42ea0b65e6bcf060b4f178091eacf2';
 
 final class AlbumCoverThumbnailFamily extends $Family with $FunctionalFamilyOverride<FutureOr<Uint8List?>, Album> {
   AlbumCoverThumbnailFamily._()

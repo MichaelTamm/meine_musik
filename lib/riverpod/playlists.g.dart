@@ -71,6 +71,68 @@ final class AlleLiederProvider extends $FunctionalProvider<AsyncValue<AlleLieder
 
 String _$alleLiederHash() => r'4ea3cefb784bf34cf8e10f073c66254a1c90c1cc';
 
+@ProviderFor(albums)
+final albumsProvider = AlbumsProvider._();
+
+final class AlbumsProvider extends $FunctionalProvider<AsyncValue<List<Album>>, List<Album>, FutureOr<List<Album>>>
+    with $FutureModifier<List<Album>>, $FutureProvider<List<Album>> {
+  AlbumsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'albumsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$albumsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Album>> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Album>> create(Ref ref) {
+    return albums(ref);
+  }
+}
+
+String _$albumsHash() => r'd4ddc1e74856c690ab66cd26cf8518290f12e533';
+
+@ProviderFor(albumBySongId)
+final albumBySongIdProvider = AlbumBySongIdProvider._();
+
+final class AlbumBySongIdProvider extends $FunctionalProvider<AsyncValue<Map<int, Album>>, Map<int, Album>, FutureOr<Map<int, Album>>>
+    with $FutureModifier<Map<int, Album>>, $FutureProvider<Map<int, Album>> {
+  AlbumBySongIdProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'albumBySongIdProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$albumBySongIdHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<int, Album>> $createElement($ProviderPointer pointer) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<int, Album>> create(Ref ref) {
+    return albumBySongId(ref);
+  }
+}
+
+String _$albumBySongIdHash() => r'd78589648c239bf4606200890cc65043a3a2e225';
+
 @ProviderFor(favoriten)
 final favoritenProvider = FavoritenProvider._();
 

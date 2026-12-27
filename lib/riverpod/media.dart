@@ -14,6 +14,7 @@ import '../model/AudioFile.dart';
 import '../model/Playlist.dart';
 import '../model/Song.dart';
 import '../utils.dart';
+import 'playlists.dart';
 
 part 'media.g.dart';
 
@@ -148,27 +149,64 @@ Future<MusicBrainzArtist?> artist(Ref ref, KuenstlerSongs kuenstlerSongs) {
 
 @Riverpod(keepAlive: false)
 Future<Uint8List?> songThumbnail(Ref ref, Song song) async {
-  final albumCover = await nativeMethods.getAlbumCover(song.path);
-  // TODO: try to find album cover on the internet
-  return albumCover;
+  final embeddedCoverFuture = nativeMethods.getAlbumCover(song.path);
+  final albumBySongIdFuture = ref.watch(albumBySongIdProvider.future);
+  final embeddedCover = await embeddedCoverFuture;
+  if (embeddedCover != null) {
+    // Avoid an unhandled async error if we return before awaiting this future ...
+    albumBySongIdFuture.ignore();
+    return embeddedCover;
+  }
+  final albumBySongId = await albumBySongIdFuture;
+  final album = albumBySongId[song.id];
+  if (album == null) {
+    return null;
+  }
+  return _getAlbumCoverThumbnail(album, skipEmbeddedForSongId: song.id);
 }
 
 @Riverpod(keepAlive: false)
-Future<Uint8List?> albumCoverThumbnail(Ref ref, Album album) async {
-  var albumCover = await nativeMethods.getAlbumCover(album.first.path);
-  if (albumCover == null) {
-    final release = await musicBrainz.searchRelease(album);
-    if (release != null) {
-      final mbid = release.mbid;
-      final thumbnailsDir = Directory('${applicationCacheDirectory.path}/album-thumbnails');
-      albumCover = await _loadOrFetchThumbnail(
-        thumbnailsDir,
-        mbid,
-        fetch: () => coverArtArchive.getAlbumCoverThumbnail(mbid, releaseGroupMbid: release.releaseGroupMbid),
-      );
+Future<Uint8List?> albumCoverThumbnail(Ref ref, Album album) {
+  return _getAlbumCoverThumbnail(album);
+}
+
+final _inFlightAlbumCoverThumbnails = <Album, Future<Uint8List?>>{};
+
+Future<Uint8List?> _getAlbumCoverThumbnail(Album album, {int? skipEmbeddedForSongId}) {
+  final inFlight = _inFlightAlbumCoverThumbnails[album];
+  if (inFlight != null) {
+    return inFlight;
+  }
+  final future = _fetchAlbumCoverThumbnail(album, skipEmbeddedForSongId: skipEmbeddedForSongId);
+  _inFlightAlbumCoverThumbnails[album] = future;
+  return future.whenComplete(() {
+    if (identical(_inFlightAlbumCoverThumbnails[album], future)) {
+      _inFlightAlbumCoverThumbnails.remove(album);
+    }
+  });
+}
+
+Future<Uint8List?> _fetchAlbumCoverThumbnail(Album album, {int? skipEmbeddedForSongId}) async {
+  for (final song in album) {
+    if (song.id == skipEmbeddedForSongId) {
+      continue;
+    }
+    final embeddedCover = await nativeMethods.getAlbumCover(song.path);
+    if (embeddedCover != null) {
+      return embeddedCover;
     }
   }
-  return albumCover;
+  final release = await musicBrainz.searchRelease(album);
+  if (release != null) {
+    final mbid = release.mbid;
+    final thumbnailsDir = Directory('${applicationCacheDirectory.path}/album-thumbnails');
+    return _loadOrFetchThumbnail(
+      thumbnailsDir,
+      mbid,
+      fetch: () => coverArtArchive.getAlbumCoverThumbnail(mbid, releaseGroupMbid: release.releaseGroupMbid),
+    );
+  }
+  return null;
 }
 
 @Riverpod(keepAlive: false)

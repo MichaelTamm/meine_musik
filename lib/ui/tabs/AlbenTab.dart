@@ -16,28 +16,7 @@ import '../Thumbnail.dart';
 class AlbenTab extends ConsumerStatefulWidget {
   static final GlobalKey<NavigatorState> navigatorKey = GlobalKey(debugLabel: '$AlbenTab.navigatorKey');
 
-  static final viewDataProvider = FutureProvider<List<Album>>((ref) async {
-    final allSongs = await ref.watch(alleLiederProvider.future);
-    final songsByAlbumName = allSongs.groupBy((it) => it.album);
-    final viewData = <Album>[];
-    for (final mapEntry in songsByAlbumName.entries) {
-      final name = mapEntry.key;
-      // There might be multiple alben with the same name (e.g. "Greatest Hits") -- disambiguate by folder ...
-      final songsByDir = mapEntry.value.groupBy((it) => it.dir);
-      for (final songs in songsByDir.values) {
-        final songs_ = songs.sortBy((it) => it.trackNumber);
-        for (int i = 0; i < songs_.length; ++i) {
-          final song = songs_[i];
-          if (song.trackNumber == 0) {
-            song.trackNumber = i + 1;
-          }
-        }
-        viewData.add(Album.fromNameAndSongs(name, songs_));
-      }
-    }
-    ref.keepAlive();
-    return viewData;
-  }, name: '$AlbenTab.viewDataProvider');
+  static final viewDataProvider = albumsProvider;
 
   static final selectedAlbumProvider = StateProvider<Album?>((_) => null, name: '$AlbenTab.selectedAlbumProvider');
 

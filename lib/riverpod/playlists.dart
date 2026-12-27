@@ -41,6 +41,41 @@ Future<AlleLieder> alleLieder(Ref ref) async {
 }
 
 @Riverpod(keepAlive: true)
+Future<List<Album>> albums(Ref ref) async {
+  final allSongs = await ref.watch(alleLiederProvider.future);
+  final songsByAlbumName = allSongs.groupBy((it) => it.album);
+  final albums = <Album>[];
+  for (final mapEntry in songsByAlbumName.entries) {
+    final name = mapEntry.key;
+    // There might be multiple alben with the same name (e.g. "Greatest Hits") -- disambiguate by folder ...
+    final songsByDir = mapEntry.value.groupBy((it) => it.dir);
+    for (final songs in songsByDir.values) {
+      final songs_ = IterableUtils(songs).sortBy((it) => it.trackNumber);
+      for (int i = 0; i < songs_.length; ++i) {
+        final song = songs_[i];
+        if (song.trackNumber == 0) {
+          song.trackNumber = i + 1;
+        }
+      }
+      albums.add(Album.fromNameAndSongs(name, songs_));
+    }
+  }
+  return albums;
+}
+
+@Riverpod(keepAlive: true)
+Future<Map<int, Album>> albumBySongId(Ref ref) async {
+  final albums = await ref.watch(albumsProvider.future);
+  final albumBySongId = <int, Album>{};
+  for (final album in albums) {
+    for (final song in album) {
+      albumBySongId[song.id] = album;
+    }
+  }
+  return albumBySongId;
+}
+
+@Riverpod(keepAlive: true)
 Future<Favoriten> favoriten(Ref ref) async {
   final (localAudioFilesById, favorites) = await Futures.tuple2(
     ref.watch(localAudioFilesByIdProvider.future),
