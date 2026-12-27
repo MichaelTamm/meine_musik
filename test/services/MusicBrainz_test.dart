@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart' hide isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -647,11 +649,66 @@ void main() {
     final artist = await musicBrainz.searchArtist('Unknown Artist', const []);
     expect(artist, isNull);
   });
+
+  test('$MusicBrainz.searchArtist uses type of matched artist when disambiguating multiple matches', () async {
+    musicBrainz = MusicBrainz(
+      _FakeHttpClient((request) {
+        if (request.url.path.endsWith('/artist')) {
+          return http.Response(
+            jsonEncode({
+              'artists': [
+                {'id': 'mbid-1', 'name': 'Example', 'score': 100, 'type': 'Group'},
+                {'id': 'mbid-2', 'name': 'Example', 'score': 100, 'type': 'Person'},
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.url.path.endsWith('/work')) {
+          final artistId = request.url.queryParameters['artist'];
+          final works = artistId == 'mbid-2'
+              ? [
+                  {'title': 'My Song'},
+                ]
+              : <Map<String, dynamic>>[];
+          return http.Response(jsonEncode({'works': works}), 200);
+        }
+        throw StateError('Unexpected HTTP request: ${request.url}');
+      }),
+    );
+    final songs = [
+      AudioFile(
+        id: 1,
+        path: '/storage/0000-0000/Musik/Example - Album/01 - My Song.mp3',
+        sizeInBytes: 1000,
+        title: 'My Song',
+        artist: 'Example',
+        album: 'Album',
+        trackNumber: 1,
+        durationInMilliseconds: 180000,
+      ),
+    ];
+    final artist = await musicBrainz.searchArtist('Example', songs);
+    expect(artist?.mbid, equals('mbid-2'));
+    expect(artist?.type, equals('Person'));
+  });
 }
 
 class _ThrowingHttpClient extends http.BaseClient {
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) {
     throw StateError('Unexpected HTTP request: ${request.url}');
+  }
+}
+
+class _FakeHttpClient extends http.BaseClient {
+  _FakeHttpClient(this._handler);
+
+  final http.Response Function(http.BaseRequest request) _handler;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final response = _handler(request);
+    return http.StreamedResponse(Stream.value(response.bodyBytes), response.statusCode, headers: response.headers);
   }
 }

@@ -85,7 +85,7 @@ class MusicBrainz {
         final numFoundSongs = works.where((it) => normalizedSongTitles.contains((it['title'] as String).normalize())).length;
         if (numFoundSongs >= normalizedSongTitles.length * 0.5) {
           debugPrint('Found artist ${toDartString(name)} in MusicBrainz database: https://musicbrainz.org/artist/$id');
-          final artist = MusicBrainzArtist(mbid: id, name: match['name'] as String? ?? name, type: matches[0]['type'] as String? ?? '');
+          final artist = MusicBrainzArtist(mbid: id, name: match['name'] as String? ?? name, type: match['type'] as String? ?? '');
           return artist;
         }
       }
