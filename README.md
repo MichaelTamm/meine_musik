@@ -21,9 +21,12 @@ Prerequisites:
 
 1. Build and upload a new version to Shorebird, Google Play, and Sentry using fastlane:
 ```bash
+make clean && make && make lint && make test
 cd android
 gem install bundler # optional if bundler is not already installed
 bundle update --all # optional to update all gems to the latest version
+shorebird upgrade # optional to update shorebird
+bundle exec fastlane update_plugins # optional to update fastlane plugins
 bundle exec fastlane release
 ```
 This will:
