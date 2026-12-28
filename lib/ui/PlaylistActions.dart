@@ -43,7 +43,7 @@ class PlaylistActions extends ConsumerWidget {
               Icon(Icons.play_arrow_rounded),
               Icon(Icons.shuffle_rounded),
               SizedBox(width: 8),
-              Text('in zufälliger Reihenfolge\nabspielen'),
+              Flexible(child: Text('in zufälliger Reihenfolge abspielen')),
             ],
           ),
           value: () {
@@ -60,7 +60,7 @@ class PlaylistActions extends ConsumerWidget {
               Icon(Icons.add),
               Icon(Icons.format_list_numbered_rounded),
               SizedBox(width: 8),
-              Text('zur Wiedergabeliste hinzufügen'),
+              Flexible(child: Text('zur Wiedergabeliste hinzufügen')),
             ],
           ),
           value: () {
@@ -77,7 +77,7 @@ class PlaylistActions extends ConsumerWidget {
               Icon(Icons.add),
               Icon(Icons.shuffle_rounded),
               SizedBox(width: 8),
-              Text('in zufälliger Reihenfolge\nzur Wiedergabeliste hinzufügen'),
+              Flexible(child: Text('in zufälliger Reihenfolge zur Wiedergabeliste hinzufügen')),
             ],
           ),
           value: () {
@@ -90,7 +90,12 @@ class PlaylistActions extends ConsumerWidget {
             padding: popupMenuItemPadding,
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [SizedBox(width: 24), Icon(Icons.edit), SizedBox(width: 8), Text('Playlist umbenennen')],
+              children: [
+                SizedBox(width: 24),
+                Icon(Icons.edit),
+                SizedBox(width: 8),
+                Flexible(child: Text('Playlist umbenennen')),
+              ],
             ),
             value: () {
               debugPrint("Popup menu item 'Playlist umbenennen' selected for $playlist");
@@ -101,7 +106,12 @@ class PlaylistActions extends ConsumerWidget {
             padding: popupMenuItemPadding,
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children: [SizedBox(width: 24), Icon(Icons.delete_rounded), SizedBox(width: 8), Text('Playlist löschen')],
+              children: [
+                SizedBox(width: 24),
+                Icon(Icons.delete_rounded),
+                SizedBox(width: 8),
+                Flexible(child: Text('Playlist löschen')),
+              ],
             ),
             value: () {
               debugPrint("Popup menu item 'Playlist löschen' selected for $playlist");

@@ -66,7 +66,11 @@ class _SongActions extends StatelessWidget {
           padding: popupMenuItemPadding,
           child: Row(
             mainAxisSize: MainAxisSize.min,
-            children: [Icon(Icons.add), SizedBox(width: 8), Text('zur Wiedergabeliste hinzufügen')],
+            children: [
+              Icon(Icons.add),
+              SizedBox(width: 8),
+              Flexible(child: Text('zur Wiedergabeliste hinzufügen')),
+            ],
           ),
           value: () {
             debugPrint("Popup menu item 'zur Wiedergabeliste hinzufügen' selected for $song");
