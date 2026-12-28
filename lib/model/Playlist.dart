@@ -122,15 +122,19 @@ class Album extends Playlist {
 }
 
 class KuenstlerSongs extends Playlist {
-  KuenstlerSongs(super.name, super.songs) : super(upperTitle: 'Alle Lieder von');
+  KuenstlerSongs(super.name, super.songs, {this.kuenstlerMbid = ''}) : super(upperTitle: 'Alle Lieder von');
+
+  final String kuenstlerMbid;
 
   String get kuenstler => name;
 
   @override
-  bool operator ==(Object other) => other is KuenstlerSongs && name == other.name;
+  bool operator ==(Object other) =>
+      other is KuenstlerSongs &&
+      (kuenstlerMbid.isNotEmpty || other.kuenstlerMbid.isNotEmpty ? kuenstlerMbid == other.kuenstlerMbid : name == other.name);
 
   @override
-  int get hashCode => name.hashCode;
+  int get hashCode => kuenstlerMbid.isNotEmpty ? kuenstlerMbid.hashCode : name.hashCode;
 }
 
 class ManuallyCreatedPlaylist extends Playlist {

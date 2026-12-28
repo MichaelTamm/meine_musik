@@ -1,7 +1,10 @@
 import 'package:collection/collection.dart';
 
+import '../drift/database.dart';
+import '../utils.dart';
 import 'AudioFile.dart';
 import 'AudioFolder.dart';
+import 'Playlist.dart';
 import 'Song.dart';
 
 final _featuringRegExp = RegExp(r'(\s(ft\.|feat\.|featuring)\s)|,|(, and)');
@@ -102,4 +105,42 @@ class MeineMusikLogic {
       return 'verschiedene Künstler';
     }
   }
+
+  List<KuenstlerSongs> groupSongsByKuenstler(
+    Iterable<Song> songs, {
+    List<ArtistSearchResult> searchResults = const [],
+    List<MusicBrainzArtist> artists = const [],
+  }) {
+    final artistByMbid = {for (final artist in artists) artist.mbid: artist};
+    final mbidBySearchName = {for (final result in searchResults) result.name: result.mbid};
+    final songsByGroupKey = <String, _ArtistGroup>{};
+    for (final song in songs) {
+      // A song can be performed by multiple artists, therefore we need to split the `song.artist` string ...
+      for (final artistName in splitArtistStringHeuristic(song.artist)) {
+        final mbid = mbidBySearchName[artistName];
+        final artist = mbid == null ? null : artistByMbid[mbid];
+        final artistMbid = artist?.mbid ?? '';
+        final key = artistMbid.isNotEmpty ? artistMbid : artistName.normalize();
+        final group = songsByGroupKey.putIfAbsent(key, () => _ArtistGroup(artist?.name ?? artistName, mbid: artistMbid));
+        group.songsById.putIfAbsent(song.id, () => song);
+      }
+    }
+    return songsByGroupKey.values
+        .map(
+          (group) => KuenstlerSongs(
+            group.name,
+            group.songsById.values.sortBy((song) => song.title.normalize(), thenBy: (song) => song.id),
+            kuenstlerMbid: group.mbid,
+          ),
+        )
+        .sortBy((it) => it.kuenstler.normalize(), thenBy: (it) => it.kuenstlerMbid);
+  }
+}
+
+class _ArtistGroup {
+  _ArtistGroup(this.name, {this.mbid = ''});
+
+  final String name;
+  final String mbid;
+  final Map<int, Song> songsById = {};
 }

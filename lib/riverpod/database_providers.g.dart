@@ -102,3 +102,67 @@ final class FavoritesDatabaseRecordsProvider extends $FunctionalProvider<AsyncVa
 }
 
 String _$favoritesDatabaseRecordsHash() => r'2478abd6942de49ea3634e471c485f142197add0';
+
+@ProviderFor(artistSearchResultsDatabaseRecords)
+final artistSearchResultsDatabaseRecordsProvider = ArtistSearchResultsDatabaseRecordsProvider._();
+
+final class ArtistSearchResultsDatabaseRecordsProvider
+    extends $FunctionalProvider<AsyncValue<List<ArtistSearchResult>>, List<ArtistSearchResult>, Stream<List<ArtistSearchResult>>>
+    with $FutureModifier<List<ArtistSearchResult>>, $StreamProvider<List<ArtistSearchResult>> {
+  ArtistSearchResultsDatabaseRecordsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'artistSearchResultsDatabaseRecordsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$artistSearchResultsDatabaseRecordsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<ArtistSearchResult>> $createElement($ProviderPointer pointer) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<ArtistSearchResult>> create(Ref ref) {
+    return artistSearchResultsDatabaseRecords(ref);
+  }
+}
+
+String _$artistSearchResultsDatabaseRecordsHash() => r'c9e1ee52b6e1c592023e0c4398aff2f6ad9106c5';
+
+@ProviderFor(musicBrainzArtistsDatabaseRecords)
+final musicBrainzArtistsDatabaseRecordsProvider = MusicBrainzArtistsDatabaseRecordsProvider._();
+
+final class MusicBrainzArtistsDatabaseRecordsProvider
+    extends $FunctionalProvider<AsyncValue<List<MusicBrainzArtist>>, List<MusicBrainzArtist>, Stream<List<MusicBrainzArtist>>>
+    with $FutureModifier<List<MusicBrainzArtist>>, $StreamProvider<List<MusicBrainzArtist>> {
+  MusicBrainzArtistsDatabaseRecordsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'musicBrainzArtistsDatabaseRecordsProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$musicBrainzArtistsDatabaseRecordsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<MusicBrainzArtist>> $createElement($ProviderPointer pointer) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<MusicBrainzArtist>> create(Ref ref) {
+    return musicBrainzArtistsDatabaseRecords(ref);
+  }
+}
+
+String _$musicBrainzArtistsDatabaseRecordsHash() => r'c22f26e5dbbdf93be34480975ec0df31647c2197';

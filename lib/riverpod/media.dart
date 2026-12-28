@@ -144,6 +144,10 @@ Future<Map<int, AudioFile>> localAudioFilesById(Ref ref) async {
 
 @Riverpod(keepAlive: true)
 Future<MusicBrainzArtist?> artist(Ref ref, KuenstlerSongs kuenstlerSongs) {
+  final kuenstlerMbid = kuenstlerSongs.kuenstlerMbid;
+  if (kuenstlerMbid.isNotEmpty) {
+    return db.findArtistByMbid(kuenstlerMbid);
+  }
   return musicBrainz.searchArtist(kuenstlerSongs.kuenstler, kuenstlerSongs);
 }
 

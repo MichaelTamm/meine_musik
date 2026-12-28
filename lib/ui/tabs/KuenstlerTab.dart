@@ -6,7 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../env.dart';
 import '../../model/Playlist.dart';
-import '../../model/Song.dart';
+import '../../riverpod/database_providers.dart';
 import '../../riverpod/player_state.dart';
 import '../../riverpod/playlists.dart';
 import '../../theme.dart';
@@ -20,16 +20,12 @@ class KuenstlerTab extends ConsumerStatefulWidget {
   static final GlobalKey<NavigatorState> navigatorKey = GlobalKey(debugLabel: '$KuenstlerTab.navigatorKey');
 
   static final viewDataProvider = FutureProvider<List<KuenstlerSongs>>((ref) async {
-    final allSongs = await ref.watch(alleLiederProvider.future);
-    final songsByArtist = <String, List<Song>>{};
-    for (final song in allSongs) {
-      // A song can be performed by multiple artists, therefore we need to split the `song.artist` songs ...
-      for (final artists in logic.splitArtistStringHeuristic(song.artist)) {
-        songsByArtist.putIfAbsent(artists, () => []).add(song);
-      }
-    }
-    final viewData = songsByArtist.entries.map((it) => KuenstlerSongs(it.key, it.value)).toList(growable: false);
-    viewData.sort((a, b) => a.kuenstler.compareTo(b.kuenstler));
+    final (allSongs, searchResults, artists) = await Futures.tuple3(
+      ref.watch(alleLiederProvider.future),
+      ref.watch(artistSearchResultsDatabaseRecordsProvider.future),
+      ref.watch(musicBrainzArtistsDatabaseRecordsProvider.future),
+    );
+    final viewData = logic.groupSongsByKuenstler(allSongs, searchResults: searchResults, artists: artists);
     ref.keepAlive();
     return viewData;
   }, name: '$KuenstlerTab.viewDataProvider');
@@ -47,7 +43,6 @@ class _KuenstlerTabState extends ConsumerState<KuenstlerTab> with AutomaticKeepA
   @override
   Widget build(BuildContext context) {
     super.build(context); // ... needed by AutomaticKeepAliveClientMixin
-    final viewDataAsync = ref.watch(KuenstlerTab.viewDataProvider);
     final selectedKuenstler = ref.watch(KuenstlerTab.selectedKuenstlerProvider);
 
     return PopScope(
@@ -62,22 +57,16 @@ class _KuenstlerTabState extends ConsumerState<KuenstlerTab> with AutomaticKeepA
           // TODO: display Toast: "Drücke die Zurück-Taste noch einmal, um die App zu beenden."
         }
       },
-      child: viewDataAsync.when(
-        skipLoadingOnRefresh: false,
-        loading: LoadingIndicator.new,
-        data: (viewData) => Navigator(
-          key: KuenstlerTab.navigatorKey,
-          observers: [_UpdateSelectedKuenstlerObserver(context)],
-          initialRoute: '/',
-          onGenerateRoute: (settings) {
-            if (settings.name == '/') {
-              return MaterialPageRoute(builder: (_) => _AlleKuenstlerOverview(viewData), settings: settings);
-            }
-            throw ArgumentError('Unexpected settings: $settings');
-          },
-        ),
-        // TODO: proper error handling
-        error: (error, stack) => Container(),
+      child: Navigator(
+        key: KuenstlerTab.navigatorKey,
+        observers: [_UpdateSelectedKuenstlerObserver(context)],
+        initialRoute: '/',
+        onGenerateRoute: (settings) {
+          if (settings.name == '/') {
+            return MaterialPageRoute(builder: (_) => const _AlleKuenstlerOverview(), settings: settings);
+          }
+          throw ArgumentError('Unexpected settings: $settings');
+        },
       ),
     );
   }
@@ -104,29 +93,34 @@ class _UpdateSelectedKuenstlerObserver extends NavigatorObserver {
   }
 }
 
-class _AlleKuenstlerOverview extends StatelessWidget {
-  const _AlleKuenstlerOverview(this.data);
-
-  final List<KuenstlerSongs> data;
+class _AlleKuenstlerOverview extends ConsumerWidget {
+  const _AlleKuenstlerOverview();
 
   @override
-  Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: () async {
-        // [UX] Show refresh indicator for 300 ms ...
-        await Future.delayed(Duration(milliseconds: 300));
-        clearCaches();
-      },
-      child: ListView.builder(
-        // With the default ListView physics, RefreshIndicator won't trigger
-        // when the content is shorter than the viewport, therefore ...
-        physics: const AlwaysScrollableScrollPhysics(),
-        itemCount: data.length,
-        itemBuilder: (context, index) {
-          final kuenstlerSongs = data[index];
-          return _KuenstlerListTile(kuenstlerSongs, onTap: () => openKuenstler(kuenstlerSongs));
+  Widget build(BuildContext context, WidgetRef ref) {
+    final viewDataAsync = ref.watch(KuenstlerTab.viewDataProvider);
+    return viewDataAsync.when(
+      skipLoadingOnRefresh: false,
+      loading: LoadingIndicator.new,
+      data: (data) => RefreshIndicator(
+        onRefresh: () async {
+          // [UX] Show refresh indicator for 300 ms ...
+          await Future.delayed(Duration(milliseconds: 300));
+          clearCaches();
         },
+        child: ListView.builder(
+          // With the default ListView physics, RefreshIndicator won't trigger
+          // when the content is shorter than the viewport, therefore ...
+          physics: const AlwaysScrollableScrollPhysics(),
+          itemCount: data.length,
+          itemBuilder: (context, index) {
+            final kuenstlerSongs = data[index];
+            return _KuenstlerListTile(kuenstlerSongs, onTap: () => openKuenstler(kuenstlerSongs));
+          },
+        ),
       ),
+      // TODO: proper error handling
+      error: (error, stack) => Container(),
     );
   }
 
@@ -147,7 +141,7 @@ class _AlleKuenstlerOverview extends StatelessWidget {
 class _KuenstlerListTile extends ConsumerWidget {
   _KuenstlerListTile(this.kuenstlerSongs, {required this.onTap})
     : kuenstler = kuenstlerSongs.kuenstler,
-      super(key: Key(kuenstlerSongs.kuenstler));
+      super(key: Key(kuenstlerSongs.kuenstlerMbid.isNotEmpty ? kuenstlerSongs.kuenstlerMbid : kuenstlerSongs.kuenstler));
 
   final String kuenstler;
   final KuenstlerSongs kuenstlerSongs;

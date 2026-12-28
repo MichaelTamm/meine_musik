@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:meine_musik/drift/database.dart';
@@ -117,6 +117,17 @@ void main() {
     expect(result, equals(_jpegBytes));
     expect(callOrder, equals(['start:${song1.path}', 'end:${song1.path}', 'start:${song2.path}', 'end:${song2.path}']));
     verifyNever(() => mockMusicBrainz.searchRelease(any()));
+  });
+
+  test('artistProvider reads directly from db when KuenstlerSongs has an mbid', () async {
+    const expected = MusicBrainzArtist(mbid: '401c3991-b76b-499d-8082-9f2df958ef78', name: 'Phil Collins', type: 'Person');
+    await db.musicBrainzArtists.insertOne(expected.toCompanion(true));
+    final kuenstlerSongs = KuenstlerSongs('Phil Collins', [anAudioFile(artist: 'Phil Collins')], kuenstlerMbid: expected.mbid);
+
+    final result = await riverpodContainer.read(artistProvider(kuenstlerSongs).future);
+
+    expect(result, equals(expected));
+    verifyNever(() => mockMusicBrainz.searchArtist(any(), any()));
   });
 }
 

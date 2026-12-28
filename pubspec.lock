@@ -1140,10 +1140,11 @@ packages:
   spot:
     dependency: "direct dev"
     description:
-      name: spot
-      sha256: "11e0072dbf89e5abae6e276ed0ca56835d2d51931f6dd4caac810e8213170281"
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: "fix/flutter-sdk-root-nested-bin-cache"
+      resolved-ref: "588fa19c3bdcc55841445174bc45be53356b3e40"
+      url: "https://github.com/MichaelTamm/spot.git"
+    source: git
     version: "0.24.0"
   sqflite:
     dependency: transitive

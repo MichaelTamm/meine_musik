@@ -216,4 +216,19 @@ void main() {
     final children = await future.timeout(const Duration(seconds: 2));
     expect(children.map((it) => it.title), ['Alle Lieder', 'Favoriten', 'foo']);
   });
+
+  testWidgets("$MeineMusikAudioHandler.getChildren('Alben') completes without mounted UI", (tester) async {
+    await db.createPlaylist('foo');
+    final future = sut.getChildren('Alben');
+    await tester.pumpAndSettle();
+    final children = await future.timeout(const Duration(seconds: 2));
+    expect(children.map((it) => it.title), ['Album 1', 'Album 2']);
+  });
+
+  testWidgets("$MeineMusikAudioHandler.getChildren('Künstler') completes without mounted UI", (tester) async {
+    final future = sut.getChildren('Künstler');
+    await tester.pumpAndSettle();
+    final children = await future.timeout(const Duration(seconds: 2));
+    expect(children.map((it) => it.title), ['Artist X', 'Artist Y']);
+  });
 }

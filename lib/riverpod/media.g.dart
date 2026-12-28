@@ -252,7 +252,7 @@ final class ArtistProvider extends $FunctionalProvider<AsyncValue<MusicBrainzArt
   }
 }
 
-String _$artistHash() => r'01a313c6f76fe501f16a305c6a4c16b595060d13';
+String _$artistHash() => r'3eafed4b63dceeb306eef8d88de4bc33ba8c286b';
 
 final class ArtistFamily extends $Family with $FunctionalFamilyOverride<FutureOr<MusicBrainzArtist?>, KuenstlerSongs> {
   ArtistFamily._()

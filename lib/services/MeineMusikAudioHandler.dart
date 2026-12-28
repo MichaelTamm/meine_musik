@@ -125,7 +125,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
     }
     // 2. Ebene: Künstler ...
     if (parentMediaId == 'Künstler') {
-      final kuenstler = await riverpodContainer.read(KuenstlerTab.viewDataProvider.future);
+      final kuenstler = await _readKuenstler();
       return Future.wait(kuenstler.map((it) => it.toMediaItem()));
     }
     // 3. Ebene: Lieder einer Playlist ...
@@ -148,7 +148,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
     // 3. Ebene: Lieder eines Künstlers ...
     if (parentMediaId.startsWith('Künstler: ')) {
       final kuenstlerName = parentMediaId.substring('Künstler: '.length);
-      final kuenstler = await riverpodContainer.read(KuenstlerTab.viewDataProvider.future);
+      final kuenstler = await _readKuenstler();
       final kuenstlerSongs = kuenstler.firstWhereOrNull((it) => it.kuenstler == kuenstlerName);
       if (kuenstlerSongs != null) {
         return Future.wait(kuenstlerSongs.map((song) => song.toMediaItem()));
@@ -179,7 +179,7 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
       _player.playPlaylist(album);
     } else if (mediaId.startsWith('Künstler: ')) {
       final kuenstlerName = mediaId.substring('Künstler: '.length);
-      final kuenstlerSongsList = await riverpodContainer.read(KuenstlerTab.viewDataProvider.future);
+      final kuenstlerSongsList = await _readKuenstler();
       final kuenstlerSongs = kuenstlerSongsList.firstWhereOrNull((it) => it.kuenstler == kuenstlerName);
       if (kuenstlerSongs == null) {
         throw Exception('Künstler ${toDartString(kuenstlerName)} not found');
@@ -314,6 +314,17 @@ class MeineMusikAudioHandler extends BaseAudioHandler {
       sub.close();
     }
   }
+
+  Future<List<KuenstlerSongs>> _readKuenstler() async {
+    // Keep KuenstlerTab.viewDataProvider active while awaiting so Riverpod 3 doesn't pause
+    // the underlying Drift .watch() StreamProviders before their first event ...
+    final sub = riverpodContainer.listen(KuenstlerTab.viewDataProvider, (_, _) {});
+    try {
+      return await riverpodContainer.read(KuenstlerTab.viewDataProvider.future);
+    } finally {
+      sub.close();
+    }
+  }
 }
 
 extension on Playlist {
@@ -360,10 +371,9 @@ extension on KuenstlerSongs {
   }
 
   Future<Uri?> getArtUri() async {
-    final artist = await db.findArtistByName(kuenstler);
-    if (artist != null) {
-      final mbid = artist.mbid;
-      final thumbnailFile = _findThumbnailFile('artist-thumbnails', mbid);
+    final artistMbid = kuenstlerMbid.isNotEmpty ? kuenstlerMbid : (await db.findArtistByName(kuenstler))?.mbid ?? '';
+    if (artistMbid.isNotEmpty) {
+      final thumbnailFile = _findThumbnailFile('artist-thumbnails', artistMbid);
       if (thumbnailFile != null) {
         return _toContentUri(thumbnailFile);
       }

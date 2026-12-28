@@ -19,3 +19,13 @@ Stream<List<PlaylistItem>> playlistItemsDatabaseRecords(Ref _) {
 Stream<List<Favorite>> favoritesDatabaseRecords(Ref _) {
   return db.favorites.select().watch();
 }
+
+@Riverpod(keepAlive: true)
+Stream<List<ArtistSearchResult>> artistSearchResultsDatabaseRecords(Ref _) {
+  return db.artistSearchResults.select().watch();
+}
+
+@Riverpod(keepAlive: true)
+Stream<List<MusicBrainzArtist>> musicBrainzArtistsDatabaseRecords(Ref _) {
+  return db.musicBrainzArtists.select().watch();
+}

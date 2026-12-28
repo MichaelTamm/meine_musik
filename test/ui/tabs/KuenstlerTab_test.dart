@@ -1,5 +1,7 @@
+import 'package:drift/drift.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:meine_musik/drift/database.dart';
 import 'package:meine_musik/env.dart';
 import 'package:meine_musik/ui/tabs/AlbenTab.dart';
 import 'package:meine_musik/ui/tabs/KuenstlerTab.dart';
@@ -94,5 +96,23 @@ void main() {
     await tester.pumpAndSettle();
     spotText('Test Artist 1').existsOnce();
     spotText('Test Artist 2').existsOnce();
+  });
+
+  testWidgets('artists merge reactively when a matching MBID is stored in the database', (tester) async {
+    const mbid = '401c3991-b76b-499d-8082-9f2df958ef78';
+    when(() => nativeMethods.findAll())
+        .thenAnswer((_) async => [anAudioFile(id: 1, artist: 'Phil Collins'), anAudioFile(id: 2, artist: 'Phill Collins')]);
+    await tester.startApp();
+    await act.tapAndSettle(spot<TabBar>().spotText('Künstler'));
+    spot<ListTile>().existsExactlyNTimes(2);
+
+    await db.musicBrainzArtists.insertOne(const MusicBrainzArtist(mbid: mbid, name: 'Phil Collins', type: 'Person').toCompanion(true));
+    await db.artistSearchResults.insertOne(const ArtistSearchResult(name: 'Phil Collins', mbid: mbid).toCompanion(true));
+    await db.artistSearchResults.insertOne(const ArtistSearchResult(name: 'Phill Collins', mbid: mbid).toCompanion(true));
+    await tester.pumpAndSettle();
+
+    spot<ListTile>().existsExactlyNTimes(1);
+    spot<ListTile>().first().spotText('Phil Collins').existsOnce();
+    spot<ListTile>().first().spotText('2 Lieder').existsOnce();
   });
 }

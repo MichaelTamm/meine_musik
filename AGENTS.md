@@ -56,6 +56,7 @@ for the Pigeon-generated `AudioFile`.
 ### Key conventions
 
 - Prefer methods from `lib/utils.dart` over similar methods from Dart SDK or third party packages.
+- Prefer `String` over `String?` — the empty string (`''`) already encodes "no value".
 - Do not call `ref.watch(...)` after an `await` inside Riverpod providers — in Riverpod 3 this can throw `UnmountedRefException` if the provider was rebuilt or disposed during the async gap, and `riverpod_lint` does not flag it. Call all `ref.watch(...)` synchronously before awaiting (e.g. via `Futures.tuple2`/`Futures.tuple3`). Do not guard `ref.watch(...)` after an `await` with `ref.mounted`.
 - Use [spot](https://pub.dev/packages/spot) package for widget tests.
 - Tests that (transitively) read Riverpod providers backed by Drift `.watch()` streams (e.g. `playlistsProvider`, `favoritenProvider`)
