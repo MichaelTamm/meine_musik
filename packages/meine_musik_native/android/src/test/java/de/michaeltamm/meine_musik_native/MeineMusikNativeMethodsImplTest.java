@@ -54,4 +54,13 @@ public class MeineMusikNativeMethodsImplTest {
     assertEquals("CAFÉ’S & BÖ’S", MeineMusikNativeMethodsImpl._fixEncodingProblems("CAFÉ’S & BÖ’S"));
     assertEquals("Don’t stop – music 🎵", MeineMusikNativeMethodsImpl._fixEncodingProblems("Don’t stop – music 🎵"));
   }
+
+  @Test
+  public void trimsMetadataWhitespace() {
+    assertNull(MeineMusikNativeMethodsImpl._fixMetadata(null));
+    assertEquals("", MeineMusikNativeMethodsImpl._fixMetadata("   "));
+    assertEquals("Phil Collins", MeineMusikNativeMethodsImpl._fixMetadata("Phil Collins                  "));
+    assertEquals("Sussudio", MeineMusikNativeMethodsImpl._fixMetadata("  Sussudio                      "));
+    assertEquals("Schön", MeineMusikNativeMethodsImpl._fixMetadata(" SchÃ¶n   "));
+  }
 }

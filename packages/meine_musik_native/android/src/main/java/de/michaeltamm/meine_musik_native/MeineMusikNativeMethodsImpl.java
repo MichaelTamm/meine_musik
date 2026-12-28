@@ -98,9 +98,9 @@ public class MeineMusikNativeMethodsImpl implements MeineMusikPigeonApi.MeineMus
               audioFile.setId(cursor.getLong(0));
               audioFile.setPath(cursor.getString(1));
               audioFile.setSizeInBytes(cursor.getLong(2));
-              audioFile.setTitle(_fixEncodingProblems(cursor.getString(3)));
-              audioFile.setArtist(_fixEncodingProblems(cursor.getString(4)));
-              audioFile.setAlbum(_fixEncodingProblems(cursor.getString(5)));
+              audioFile.setTitle(_fixMetadata(cursor.getString(3)));
+              audioFile.setArtist(_fixMetadata(cursor.getString(4)));
+              audioFile.setAlbum(_fixMetadata(cursor.getString(5)));
               audioFile.setDurationInMilliseconds(cursor.getLong(6));
               audioFile.setTrackNumber(apiLevel < 30 ? 0 : _parseTrackNumber(cursor.getString(7)));
               audioFiles.add(audioFile);
@@ -139,6 +139,11 @@ public class MeineMusikNativeMethodsImpl implements MeineMusikPigeonApi.MeineMus
     } catch (NumberFormatException ignored) {
       return 0L;
     }
+  }
+
+  static String _fixMetadata(String s) {
+    final String fixed = _fixEncodingProblems(s);
+    return fixed == null ? null : fixed.trim();
   }
 
   static String _fixEncodingProblems(String s) {
